@@ -1,0 +1,8 @@
+{
+  "app.name": "Matrivani",
+  "home.talk": "Talk",
+  "home.talkHint": "Press and talk to me",
+  "home.sos": "SOS",
+  "home.sosHint": "Press for help when labour starts",
+  "safety.dangerSigns": "This can be a danger sign. Please go to the hospital now. Call the ambulance on {number}. Press the red SOS button to tell your ASHA and family."
+}
