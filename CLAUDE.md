@@ -16,13 +16,24 @@ registration, and raises an SOS at labour. Demo language: Assamese (fallback Hin
 No website: mobile app only. The ASHA dashboard lives in the same app behind an ASHA login.
 
 ## Current state
-Prompt 0 (project skeleton) is done: Expo SDK 58, React Native 0.88, React 19.3, npm, dev client.
-Next is Phase 1 (voice pipeline spike) in the brief. Home screen buttons are placeholders and
-every Edge Function returns 501.
+Prompt 0 (skeleton) and Phase 1 (voice pipeline spike) are written. Phase 1 still needs the
+on-phone test: 5 Assamese sentences through the debug screen (`src/app/debug/voice.tsx`, linked
+from home in `__DEV__` only; remove it in Phase 9). Home Talk/SOS buttons are still placeholders;
+`converse`, `sos` and `summary` still return 501.
 
+- Voice: `src/voice/recorder.ts` wraps expo-audio `useAudioStream` (int16, 16 kHz requested) and
+  builds the WAV in JS (`wav.ts`, resampling if the hardware rate differs); `silence.ts` stops
+  after 6 s without speech or 60 s total. `player.ts` writes base64 WAV to the cache and plays it.
+  `api.ts` calls `stt`/`tts` via `supabase.functions.invoke` and checks replies with zod.
+- `stt` (Wispr Flow REST) always returns `confidence: null`: Wispr gives no score, so under hard
+  rule 6 every voice answer must be read back and confirmed.
+- `tts` (Bhashini) caches the ULCA pipeline config per language in memory; needs
+  `BHASHINI_PIPELINE_ID` besides the user ID and key.
+- Local backend: Docker Desktop → `npx supabase start` → `npx supabase functions serve --env-file
+  supabase/functions/.env`. The phone reaches it at the Mac's LAN IP (`.env.local`).
 - i18n: `t(key, params?, lang?)` in `src/i18n/index.ts`; keys typed from `en.json`, `{name}`
   placeholders, falls back to English. `as.json`/`hi.json` are English placeholders marked `_todo`.
-- Supabase client (`src/lib/supabase.ts`) follows the Expo guide: `expo-sqlite` localStorage for
+- Supabase client: `getSupabase()` in `src/lib/supabase.ts` (created lazily) follows the Expo guide: `expo-sqlite` localStorage for
   the session, env vars `EXPO_PUBLIC_SUPABASE_URL` + `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
   All env vars are listed in `.env.example`; local values go in `.env.local` (git-ignored).
 - Supabase CLI is a devDependency: run it as `npx supabase …`.

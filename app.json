@@ -38,7 +38,13 @@
       ],
       "expo-sqlite",
       "expo-secure-store",
-      "expo-localization"
+      "expo-localization",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Matrivani listens when you press Talk so you can answer by speaking."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

@@ -1,3 +1,4 @@
+import { Link } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -17,6 +18,11 @@ export default function HomeScreen() {
         <TalkButton onPress={notImplemented} />
       </View>
       <SOSButton onPress={notImplemented} />
+      {__DEV__ && (
+        <Link href="/debug/voice" style={styles.devLink}>
+          {t('debug.voice.link')}
+        </Link>
+      )}
     </SafeAreaView>
   );
 }
@@ -38,5 +44,12 @@ const styles = StyleSheet.create({
   talk: {
     flex: 1,
     justifyContent: 'center',
+  },
+  devLink: {
+    marginTop: spacing.md,
+    padding: spacing.md,
+    color: colors.textMuted,
+    fontSize: fontSize.body,
+    textDecorationLine: 'underline',
   },
 });
