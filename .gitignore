@@ -33,13 +33,12 @@ yarn-error.*
 # local env files (keep .env.example tracked)
 .env
 .env*.local
-supabase/functions/.env
 
 # typescript
 *.tsbuildinfo
 
 example
 
-# generated native folders
-/ios
-/android
+# generated native folders (Continuous Native Generation)
+/apps/mobile/ios
+/apps/mobile/android

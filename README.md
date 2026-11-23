@@ -1,56 +1,100 @@
-# Welcome to your Expo app 👋
+# Matrivani
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A voice-first pregnancy companion for rural mothers in India. This repo holds the Android and iOS
+app and the Supabase backend behind it, as one npm-workspaces monorepo.
 
-## Get started
-
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+apps/mobile    Expo app (React Native, Expo Router, development builds)
+apps/backend   Supabase: config, migrations, seed, Edge Functions (Deno)
+.env           the one env file for everything (copy from .env.example, git-ignored)
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Run every command below from the repo root.
 
-### Other setup steps
+## First-time setup
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+npm install
+cp .env.example .env
+```
 
-## Learn more
+Fill in `.env`. Only `EXPO_PUBLIC_*` values go into the app; the API keys stay with the Edge
+Functions.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Backend (local)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Start Docker Desktop first.
 
-## Join the community
+```bash
+npm run backend:start
+```
 
-Join our community of developers creating universal apps.
+Copy the publishable key it prints into `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in `.env`, then
+serve the Edge Functions with the same `.env`:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npm run backend:functions
+```
+
+`npm run backend:reset` re-applies migrations and seed; `npm run backend:stop` shuts it down.
+
+## Android
+
+Needs Android Studio (SDK + emulator) or a phone with USB debugging.
+
+```bash
+npm run android
+```
+
+`npm run android:device` asks which connected phone to use.
+
+## iPhone
+
+**Local (Mac with full Xcode, not only the command line tools):**
+
+```bash
+npm run ios
+```
+
+`npm run ios:device` installs on a cabled iPhone (needs an Apple ID signed in to Xcode).
+
+**Cloud (no Xcode needed, Expo account required):** a simulator build, or an internal build for
+real iPhones (needs a paid Apple Developer account; register devices with
+`npx eas-cli@latest device:create`).
+
+```bash
+npm run build:dev:ios-simulator
+```
+
+```bash
+npm run build:dev:ios
+```
+
+Development builds load JavaScript from your machine, so after installing one, start Metro:
+
+```bash
+npm run dev
+```
+
+## Native folders
+
+`apps/mobile/android` and `apps/mobile/ios` are generated from `apps/mobile/app.json` and are
+git-ignored. Never edit them by hand; after changing `app.json` or adding a native package, run:
+
+```bash
+npm run prebuild
+```
+
+## Checks
+
+```bash
+npm run typecheck
+```
+
+```bash
+npm run lint
+```
+
+```bash
+npm test
+```

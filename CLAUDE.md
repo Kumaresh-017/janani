@@ -9,6 +9,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Repo folder is `janani`; Matrivani is the working product name.
 Full brief and phase-by-phase build prompts: https://claude.ai/artifact/9ExPQQMqycjGKQAPmun7i3
 
+## Monorepo
+npm workspaces (`apps/*`), one lockfile at the root. Run every command from the repo root.
+- `apps/mobile/`  Expo app (`@matrivani/mobile`). All `src/...` paths below are relative to it.
+- `apps/backend/` Supabase project (`@matrivani/backend`): `supabase/` with config, migrations,
+  seed and Edge Functions. Deno code, not part of the npm build; checked by the Supabase CLI.
+- One env file: `.env` at the repo root (template `.env.example`). The mobile scripts load it with
+  dotenv-cli (only `EXPO_PUBLIC_*` reaches the bundle); `backend:functions` passes it to the
+  functions with `--env-file`. There is no `.env.local` and no `supabase/functions/.env`.
+
 ## What this is
 A mobile app for rural pregnant women in India. The mother only speaks; the app builds her
 birth plan by conversation, shares it with her ASHA (village health worker), checks RCH
@@ -29,15 +38,15 @@ from home in `__DEV__` only; remove it in Phase 9). Home Talk/SOS buttons are st
   rule 6 every voice answer must be read back and confirmed.
 - `tts` (Bhashini) caches the ULCA pipeline config per language in memory; needs
   `BHASHINI_PIPELINE_ID` besides the user ID and key.
-- Local backend: Docker Desktop → `npx supabase start` → `npx supabase functions serve --env-file
-  supabase/functions/.env`. The phone reaches it at the Mac's LAN IP (`.env.local`).
+- Local backend: Docker Desktop → `npm run backend:start` → `npm run backend:functions`. The phone
+  reaches it at the Mac's LAN IP (`EXPO_PUBLIC_SUPABASE_URL` in the root `.env`).
 - i18n: `t(key, params?, lang?)` in `src/i18n/index.ts`; keys typed from `en.json`, `{name}`
   placeholders, falls back to English. `as.json`/`hi.json` are English placeholders marked `_todo`.
 - Supabase client: `getSupabase()` in `src/lib/supabase.ts` (created lazily) follows the Expo guide: `expo-sqlite` localStorage for
   the session, env vars `EXPO_PUBLIC_SUPABASE_URL` + `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
-  All env vars are listed in `.env.example`; local values go in `.env.local` (git-ignored).
-- Supabase CLI is a devDependency: run it as `npx supabase …`.
-- `supabase/functions/` is Deno: excluded from `tsc` and ESLint (Supabase CLI checks it).
+  All env vars are listed in the root `.env.example`; local values go in the root `.env`.
+- Supabase CLI is a devDependency of `apps/backend`: run it there as `npx supabase …`, or use the
+  root `backend:*` scripts.
 - Shared warm colours, spacing and `MIN_TOUCH_TARGET` (64) live in `src/theme`.
 
 ## Stack
@@ -48,7 +57,7 @@ from home in `__DEV__` only; remove it in Phase 9). Home Talk/SOS buttons are st
 - LLM: Anthropic Claude API from an Edge Function (model from env var LLM_MODEL)
 - Device: expo-notifications, expo-location, expo-sms, Linking (tel:) for the dialer
 
-## Folder layout
+## Folder layout (app paths under apps/mobile/, Supabase under apps/backend/)
 - src/app/             Expo Router screens (mother/, asha/, onboarding/) — routes live in src/app, per AGENTS.md
 - src/components/      UI components (large buttons, TalkButton, BirthPlanCard, SOSButton)
 - src/voice/           recording, playback, turn loop, client for the voice Edge Functions
@@ -62,15 +71,16 @@ from home in `__DEV__` only; remove it in Phase 9). Home Talk/SOS buttons are st
 
 Path aliases: `@/*` → `src/*`, `@/assets/*` → `assets/*`. React Compiler and typed routes are on (`app.json`).
 
-## Commands
-- npm run typecheck    tsc --noEmit
-- npm run lint
-- npm test             jest (safety rules, plan extraction, state ambulance lookup)
-- npx jest src/safety  run one test folder or file (tests: `__tests__/*-test.ts`)
+## Commands (from the repo root)
+- npm run typecheck / lint / test     run in every workspace that has the script
+- npm test -w @matrivani/mobile -- src/safety   one test folder or file (tests: `__tests__/*-test.ts`)
 - npm run format       prettier --write
-- npm run android      expo run:android, development build on a connected phone
-- npx supabase db reset          re-apply migrations + seed
-- npx supabase functions serve
+- npm run dev          Metro for an installed development build
+- npm run android      build + install the dev build (emulator or phone); `android:device` asks for a phone
+- npm run ios          build + run on the iOS simulator; `ios:device` for a cabled iPhone. Needs full Xcode
+- npm run prebuild     regenerate apps/mobile/android and ios from app.json (never edit them by hand)
+- npm run build:dev:ios-simulator | build:dev:ios | build:dev:android   EAS cloud dev builds (no Xcode needed)
+- npm run backend:start | backend:stop | backend:reset | backend:functions
 
 ## Hard rules (never break these)
 1. The app never diagnoses, assesses symptoms, or suggests medicines or doses.

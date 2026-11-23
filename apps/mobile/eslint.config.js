@@ -12,7 +12,6 @@ module.exports = defineConfig([
     },
   },
   {
-    // Edge Functions run on Deno and are checked by the Supabase CLI, not by the app tooling.
-    ignores: ['dist/*', 'supabase/functions/**'],
+    ignores: ['dist/*'],
   },
 ]);
