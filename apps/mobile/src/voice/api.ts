@@ -7,7 +7,7 @@ import { getSupabase } from '@/lib/supabase';
 
 const sttResponse = z.object({
   text: z.string(),
-  // Wispr Flow returns no confidence score, so this is null today (hard rule 6: read back).
+  // Sarvam returns no transcript confidence, so this is null today (hard rule 6: read back).
   confidence: z.number().min(0).max(1).nullable(),
   detectedLanguage: z.string().nullable(),
   latencyMs: z.number(),
@@ -43,6 +43,16 @@ export function transcribe(
   dictionary: string[] = [],
 ): Promise<Transcript> {
   return invoke('stt', { audio: wavBase64, language, dictionary }, sttResponse);
+}
+
+/**
+ * Languages the tts function can speak. Sarvam has no Assamese voice, so `tts` refuses 'as'
+ * (422 language_not_supported) and the app shows the text instead.
+ */
+export const SPOKEN_LANGUAGES: readonly Language[] = ['hi', 'en'];
+
+export function canSpeak(language: Language): boolean {
+  return SPOKEN_LANGUAGES.includes(language);
 }
 
 export function synthesize(text: string, language: Language): Promise<Speech> {

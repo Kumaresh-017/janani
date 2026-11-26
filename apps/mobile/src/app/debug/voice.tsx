@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { LANGUAGES, type Language, getLanguage, setLanguage, t } from '@/i18n';
 import { colors, fontSize, MIN_TOUCH_TARGET, spacing } from '@/theme';
-import { synthesize, transcribe } from '@/voice/api';
+import { canSpeak, synthesize, transcribe } from '@/voice/api';
 import { playBase64Wav } from '@/voice/player';
 import { type Recording, useRecorder } from '@/voice/recorder';
 
@@ -28,6 +28,7 @@ export default function VoiceDebugScreen() {
   const [stopReason, setStopReason] = useState<string | null>(null);
   const [timings, setTimings] = useState<Timings>({});
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
 
   function chooseLanguage(next: Language) {
     setLanguage(next);
@@ -37,6 +38,7 @@ export default function VoiceDebugScreen() {
   async function onPressIn() {
     if (status === 'working') return;
     setError(null);
+    setNotice(null);
     setTranscript(null);
     setStopReason(null);
     setTimings({});
@@ -69,6 +71,10 @@ export default function VoiceDebugScreen() {
       setTimings({ ...next });
       setTranscript(stt.text);
       if (!stt.text.trim()) return;
+      if (!canSpeak(language)) {
+        setNotice(t('voice.cannotSpeak'));
+        return;
+      }
 
       const tts = await synthesize(stt.text, language);
       next.ttsMs = tts.roundTripMs;
@@ -150,6 +156,8 @@ export default function VoiceDebugScreen() {
           serverMs={timings.ttsServerMs}
         />
         <TimingRow label={t('debug.voice.step.play')} ms={timings.playMs} />
+
+        {notice && <Text style={styles.muted}>{notice}</Text>}
 
         {error && (
           <Text style={styles.error} selectable>
