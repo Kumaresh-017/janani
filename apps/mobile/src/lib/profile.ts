@@ -8,6 +8,7 @@ export type Profile = {
   name: string;
   phone: string;
   language: Language;
+  greetingSeen?: boolean;
 };
 
 export async function loadProfile(): Promise<Profile | null> {

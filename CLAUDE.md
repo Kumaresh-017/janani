@@ -10,8 +10,10 @@ Repo folder is `janani`; Matrivani is the working product name.
 Full brief and phase-by-phase build prompts: https://claude.ai/artifact/9ExPQQMqycjGKQAPmun7i3
 
 ## Monorepo
+
 npm workspaces (`apps/*`), one lockfile at the root. Run every command from the repo root.
-- `apps/mobile/`  Expo app (`@matrivani/mobile`). All `src/...` paths below are relative to it.
+
+- `apps/mobile/` Expo app (`@matrivani/mobile`). All `src/...` paths below are relative to it.
 - `apps/backend/` Supabase project (`@matrivani/backend`): `supabase/` with config, migrations,
   seed and Edge Functions. Deno code, not part of the npm build; checked by the Supabase CLI.
 - One env file: `.env` at the repo root (template `.env.example`). The mobile scripts load it with
@@ -19,12 +21,14 @@ npm workspaces (`apps/*`), one lockfile at the root. Run every command from the 
   functions with `--env-file`. There is no `.env.local` and no `supabase/functions/.env`.
 
 ## What this is
+
 A mobile app for rural pregnant women in India. The mother only speaks; the app builds her
 birth plan by conversation, shares it with her ASHA (village health worker), checks RCH
 registration, and raises an SOS at labour. Demo language: Assamese (fallback Hindi, English).
 No website: mobile app only. The ASHA dashboard lives in the same app behind an ASHA login.
 
 ## Current state
+
 Prompt 0 (skeleton) and Phase 1 (voice pipeline spike) are written. Phase 1 still needs the
 on-phone test: 5 Assamese sentences through the debug screen (`src/app/debug/voice.tsx`, linked
 from home in `__DEV__` only; remove it in Phase 9). Home Talk/SOS buttons are still placeholders;
@@ -52,6 +56,7 @@ from home in `__DEV__` only; remove it in Phase 9). Home Talk/SOS buttons are st
 - Shared warm colours, spacing and `MIN_TOUCH_TARGET` (64) live in `src/theme`.
 
 ## Stack
+
 - App: React Native + Expo (TypeScript, strict), Expo Router, development builds (not Expo Go)
 - Backend: Supabase (Auth, Postgres with Row Level Security, Edge Functions in Deno/TypeScript)
 - Speech-to-text: Sarvam AI (Saaras), called only from an Edge Function. Audio: 16 kHz mono PCM WAV, base64
@@ -60,31 +65,34 @@ from home in `__DEV__` only; remove it in Phase 9). Home Talk/SOS buttons are st
 - Device: expo-notifications, expo-location, expo-sms, Linking (tel:) for the dialer
 
 ## Folder layout (app paths under apps/mobile/, Supabase under apps/backend/)
-- src/app/             Expo Router screens (mother/, asha/, onboarding/) — routes live in src/app, per AGENTS.md
-- src/components/      UI components (large buttons, TalkButton, BirthPlanCard, SOSButton)
-- src/voice/           recording, playback, turn loop, client for the voice Edge Functions
-- src/safety/          danger-sign keywords, fixed safety messages, rules (pure functions, unit tested)
-- src/i18n/            all user-facing strings and fixed messages, per language (as, hi, en)
-- src/lib/             supabase client, types generated from the DB
-- src/theme/           warm colours, spacing, MIN_TOUCH_TARGET
+
+- src/app/ Expo Router screens (mother/, asha/, onboarding/) — routes live in src/app, per AGENTS.md
+- src/components/ UI components (large buttons, TalkButton, BirthPlanCard, SOSButton)
+- src/voice/ recording, playback, turn loop, client for the voice Edge Functions
+- src/safety/ danger-sign keywords, fixed safety messages, rules (pure functions, unit tested)
+- src/i18n/ all user-facing strings and fixed messages, per language (as, hi, en)
+- src/lib/ supabase client, types generated from the DB
+- src/theme/ warm colours, spacing, MIN_TOUCH_TARGET
 - supabase/migrations/ SQL migrations (tables + RLS policies)
-- supabase/functions/  stt, tts, converse, sos, summary
-- supabase/seed.sql    one ASHA, five mothers (no transport, urgent, no RCH)
+- supabase/functions/ stt, tts, converse, sos, summary
+- supabase/seed.sql one ASHA, five mothers (no transport, urgent, no RCH)
 
 Path aliases: `@/*` → `src/*`, `@/assets/*` → `assets/*`. React Compiler and typed routes are on (`app.json`).
 
 ## Commands (from the repo root)
-- npm run typecheck / lint / test     run in every workspace that has the script
-- npm test -w @matrivani/mobile -- src/safety   one test folder or file (tests: `__tests__/*-test.ts`)
-- npm run format       prettier --write
-- npm run dev          Metro for an installed development build
-- npm run android      build + install the dev build (emulator or phone); `android:device` asks for a phone
-- npm run ios          build + run on the iOS simulator; `ios:device` for a cabled iPhone. Needs full Xcode
-- npm run prebuild     regenerate apps/mobile/android and ios from app.json (never edit them by hand)
-- npm run build:dev:ios-simulator | build:dev:ios | build:dev:android   EAS cloud dev builds (no Xcode needed)
+
+- npm run typecheck / lint / test run in every workspace that has the script
+- npm test -w @matrivani/mobile -- src/safety one test folder or file (tests: `__tests__/*-test.ts`)
+- npm run format prettier --write
+- npm run dev Metro for an installed development build
+- npm run android build + install the dev build (emulator or phone); `android:device` asks for a phone
+- npm run ios build + run on the iOS simulator; `ios:device` for a cabled iPhone. Needs full Xcode
+- npm run prebuild regenerate apps/mobile/android and ios from app.json (never edit them by hand)
+- npm run build:dev:ios-simulator | build:dev:ios | build:dev:android EAS cloud dev builds (no Xcode needed)
 - npm run backend:start | backend:stop | backend:reset | backend:functions
 
 ## Hard rules (never break these)
+
 1. The app never diagnoses, assesses symptoms, or suggests medicines or doses.
 2. Danger-sign detection is rule-based keyword matching in src/safety, NOT the LLM.
    On a match: stop the flow, play the fixed safety message + state ambulance number,
@@ -101,12 +109,14 @@ Path aliases: `@/*` → `src/*`, `@/assets/*` → `assets/*`. React Compiler and
 8. Every user-facing string goes through src/i18n. No hard-coded UI text.
 
 ## Conventions
+
 - TypeScript strict, no `any`. Functional components and hooks.
 - Large touch targets (min 64 dp), icons over text, warm colours. Must run on low-end Android.
 - Small commits, one feature each, message in imperative mood.
 - Before saying a task is done: run typecheck, lint and tests, and report the results.
 
 ## Known limits (be honest in code and demo)
+
 - iOS cannot send SMS or place calls silently: SOS opens the dialer; SMS is sent server-side.
 - Real SMS in India needs DLT registration: SMS_MODE=mock logs messages instead of sending.
 - Phone call mode is a simulated, text-free call screen; real phone-line calls are roadmap.

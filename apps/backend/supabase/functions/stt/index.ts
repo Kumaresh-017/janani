@@ -4,19 +4,19 @@
 // Sarvam returns no transcript confidence (only a language probability when auto-detecting), so
 // confidence is always null and the app must read every answer back (CLAUDE.md hard rule 6).
 // The API key comes from Supabase secrets only and is never logged.
-import "@supabase/functions-js/edge-runtime.d.ts";
-import { withSupabase } from "@supabase/server";
-import { z } from "zod";
+import '@supabase/functions-js/edge-runtime.d.ts';
+import { withSupabase } from '@supabase/server';
+import { z } from 'zod';
 
-const SARVAM_STT_URL = "https://api.sarvam.ai/speech-to-text";
-const DEFAULT_MODEL = "saaras:v4";
+const SARVAM_STT_URL = 'https://api.sarvam.ai/speech-to-text';
+const DEFAULT_MODEL = 'saaras:v4';
 
 // Sarvam uses BCP-47 codes; Assamese is supported for speech-to-text.
-const LANGUAGE_CODES = { as: "as-IN", hi: "hi-IN", en: "en-IN" } as const;
+const LANGUAGE_CODES = { as: 'as-IN', hi: 'hi-IN', en: 'en-IN' } as const;
 
 const requestSchema = z.object({
   audio: z.string().min(100),
-  language: z.enum(["as", "hi", "en"]),
+  language: z.enum(['as', 'hi', 'en']),
   // Sent as Sarvam `keyterms` (saaras:v4 only): at most 50 terms of 64 characters.
   dictionary: z.array(z.string().trim().min(1).max(64)).max(50).optional(),
 });
@@ -35,18 +35,18 @@ function base64ToBytes(base64: string): Uint8Array {
 }
 
 export default {
-  fetch: withSupabase({ auth: ["publishable", "secret"] }, async (req) => {
+  fetch: withSupabase({ auth: ['publishable', 'secret'] }, async (req) => {
     const started = Date.now();
-    const apiKey = Deno.env.get("SARVAM_API_KEY");
+    const apiKey = Deno.env.get('SARVAM_API_KEY');
     if (!apiKey) {
-      return Response.json({ error: "missing_config" }, { status: 500 });
+      return Response.json({ error: 'missing_config' }, { status: 500 });
     }
-    const model = Deno.env.get("SARVAM_STT_MODEL") || DEFAULT_MODEL;
+    const model = Deno.env.get('SARVAM_STT_MODEL') || DEFAULT_MODEL;
 
     const parsed = requestSchema.safeParse(await req.json().catch(() => null));
     if (!parsed.success) {
       return Response.json(
-        { error: "invalid_request", issues: parsed.error.issues },
+        { error: 'invalid_request', issues: parsed.error.issues },
         { status: 400 },
       );
     }
@@ -56,41 +56,41 @@ export default {
     try {
       wav = base64ToBytes(audio);
     } catch {
-      return Response.json({ error: "invalid_audio" }, { status: 400 });
+      return Response.json({ error: 'invalid_audio' }, { status: 400 });
     }
 
     const form = new FormData();
-    form.append("file", new Blob([wav], { type: "audio/wav" }), "speech.wav");
-    form.append("model", model);
-    form.append("mode", "transcribe");
-    form.append("language_code", LANGUAGE_CODES[language]);
-    if (dictionary.length > 0 && model === "saaras:v4") {
-      form.append("keyterms", JSON.stringify(dictionary));
+    form.append('file', new Blob([wav], { type: 'audio/wav' }), 'speech.wav');
+    form.append('model', model);
+    form.append('mode', 'transcribe');
+    form.append('language_code', LANGUAGE_CODES[language]);
+    if (dictionary.length > 0 && model === 'saaras:v4') {
+      form.append('keyterms', JSON.stringify(dictionary));
     }
 
     const upstream = await fetch(SARVAM_STT_URL, {
-      method: "POST",
-      headers: { "api-subscription-key": apiKey },
+      method: 'POST',
+      headers: { 'api-subscription-key': apiKey },
       body: form,
     });
     const upstreamMs = Date.now() - started;
 
     if (!upstream.ok) {
-      const detail = await upstream.text().catch(() => "");
+      const detail = await upstream.text().catch(() => '');
       console.error(
         `stt: sarvam ${upstream.status} after ${upstreamMs} ms: ${detail.slice(0, 300)}`,
       );
       return Response.json(
-        { error: "upstream_failed", upstreamStatus: upstream.status },
+        { error: 'upstream_failed', upstreamStatus: upstream.status },
         { status: 502 },
       );
     }
 
     const result = sarvamResponseSchema.safeParse(await upstream.json().catch(() => null));
     if (!result.success) {
-      console.error("stt: unexpected sarvam response shape");
+      console.error('stt: unexpected sarvam response shape');
       return Response.json(
-        { error: "upstream_invalid_response", upstreamStatus: upstream.status },
+        { error: 'upstream_invalid_response', upstreamStatus: upstream.status },
         { status: 502 },
       );
     }

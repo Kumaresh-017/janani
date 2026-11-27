@@ -3,9 +3,9 @@ import { useEffect, useState } from 'react';
 import { Animated, Pressable, StyleSheet, Text, View, useAnimatedValue } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { t } from '@/i18n';
-import { loadProfile } from '@/lib/profile';
-import { colors, fontSize, MIN_TOUCH_TARGET, spacing } from '@/theme';
+import { setLanguage, t } from '@/i18n';
+import { loadProfile, saveProfile } from '@/lib/profile';
+import { colors, fontSize, MIN_TOUCH_TARGET, radius, spacing } from '@/theme';
 import { transcribe } from '@/voice/api';
 import { useRecorder } from '@/voice/recorder';
 import { useWakeWord } from '@/voice/wakeWord';
@@ -15,12 +15,22 @@ type HomeState = 'idle' | 'recording' | 'transcribing';
 export default function HomeScreen() {
   const [appState, setAppState] = useState<HomeState>('idle');
   const [liveTranscript, setLiveTranscript] = useState('');
+  const [motherName, setMotherName] = useState('');
   const pulseAnim = useAnimatedValue(1);
 
   useEffect(() => {
     void (async () => {
       const profile = await loadProfile();
-      if (!profile) router.replace('/onboarding/register');
+      if (!profile) {
+        router.replace('/onboarding/register');
+        return;
+      }
+      setLanguage(profile.language);
+      setMotherName(profile.name.split(' ')[0]);
+      if (!profile.greetingSeen) {
+        await saveProfile({ ...profile, greetingSeen: true });
+        router.replace('/onboarding/greeting');
+      }
     })();
   }, []);
 
@@ -28,8 +38,8 @@ export default function HomeScreen() {
     if (appState === 'recording') {
       const loop = Animated.loop(
         Animated.sequence([
-          Animated.timing(pulseAnim, { toValue: 1.15, duration: 600, useNativeDriver: true }),
-          Animated.timing(pulseAnim, { toValue: 1, duration: 600, useNativeDriver: true }),
+          Animated.timing(pulseAnim, { toValue: 1.12, duration: 700, useNativeDriver: true }),
+          Animated.timing(pulseAnim, { toValue: 1, duration: 700, useNativeDriver: true }),
         ]),
       );
       loop.start();
@@ -83,7 +93,7 @@ export default function HomeScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* SOS — top-right corner */}
+      {/* SOS — top-right corner, always visible */}
       <Pressable
         onPress={handleSOS}
         accessibilityRole="button"
@@ -93,13 +103,31 @@ export default function HomeScreen() {
         <Text style={styles.sosLabel}>{t('home.sos')}</Text>
       </Pressable>
 
-      <Text style={styles.title}>{t('app.name')}</Text>
+      {/* Header */}
+      <View style={styles.header}>
+        <Text style={styles.appName}>{t('app.name')}</Text>
+        {motherName ? (
+          <Text style={styles.greeting}>{t('home.greeting', { name: motherName })}</Text>
+        ) : null}
+      </View>
 
-      {/* Live transcript */}
+      {/* Live transcript area */}
       <View style={styles.transcriptBox}>
-        {isRecording && <Text style={styles.transcriptStatus}>{t('home.listening')}</Text>}
-        {isTranscribing && <Text style={styles.transcriptStatus}>{t('home.transcribing')}</Text>}
-        {liveTranscript ? <Text style={styles.transcriptText}>{liveTranscript}</Text> : null}
+        {isRecording && (
+          <View style={styles.statusChip}>
+            <Text style={styles.statusText}>{t('home.listening')}</Text>
+          </View>
+        )}
+        {isTranscribing && (
+          <View style={[styles.statusChip, styles.statusChipAlt]}>
+            <Text style={styles.statusText}>{t('home.transcribing')}</Text>
+          </View>
+        )}
+        {liveTranscript ? (
+          <View style={styles.transcriptCard}>
+            <Text style={styles.transcriptText}>{liveTranscript}</Text>
+          </View>
+        ) : null}
       </View>
 
       {/* Talk button */}
@@ -115,6 +143,7 @@ export default function HomeScreen() {
               styles.talkBtn,
               (isRecording || pressed) && styles.talkBtnActive,
             ]}>
+            <Text style={styles.talkEmoji}>{isRecording ? '🎙️' : '🗣️'}</Text>
             <Text style={styles.talkLabel}>{t('home.talk')}</Text>
           </Pressable>
         </Animated.View>
@@ -130,15 +159,13 @@ export default function HomeScreen() {
   );
 }
 
-const TALK_SIZE = 200;
-const SOS_SIZE = 64;
+const TALK_SIZE = 196;
+const SOS_SIZE = 68;
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.background,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.xl,
   },
   sosBtn: {
     position: 'absolute',
@@ -150,48 +177,88 @@ const styles = StyleSheet.create({
     backgroundColor: colors.sos,
     alignItems: 'center',
     justifyContent: 'center',
-    elevation: 6,
-    zIndex: 10,
+    elevation: 8,
+    zIndex: 20,
+    // Sindoor-red glow
+    shadowColor: colors.sos,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.4,
+    shadowRadius: 8,
   },
-  sosBtnPressed: { backgroundColor: colors.sosPressed },
+  sosBtnPressed: { backgroundColor: colors.sosPressed, elevation: 4 },
   sosLabel: {
     color: colors.onAccent,
     fontSize: fontSize.body,
-    fontWeight: '700',
+    fontWeight: '800',
+    letterSpacing: 1,
   },
-  title: {
-    color: colors.text,
+  header: {
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.lg,
+    paddingBottom: spacing.md,
+    backgroundColor: colors.talk,
+    borderBottomLeftRadius: radius.lg,
+    borderBottomRightRadius: radius.lg,
+    // Leave space for SOS button
+    paddingRight: SOS_SIZE + spacing.lg,
+    elevation: 4,
+  },
+  appName: {
+    color: colors.onAccent,
     fontSize: fontSize.title,
-    fontWeight: '700',
-    alignSelf: 'center',
-    marginTop: spacing.sm,
+    fontWeight: '800',
+    letterSpacing: 0.5,
+  },
+  greeting: {
+    color: colors.onAccent,
+    fontSize: fontSize.body,
+    marginTop: spacing.xs,
+    opacity: 0.9,
   },
   transcriptBox: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: spacing.md,
-    gap: spacing.sm,
+    padding: spacing.lg,
+    gap: spacing.md,
   },
-  transcriptStatus: {
+  statusChip: {
+    backgroundColor: colors.talkLight,
+    borderRadius: radius.full,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
+    borderWidth: 1.5,
+    borderColor: colors.talk,
+  },
+  statusChipAlt: {
+    backgroundColor: colors.agentLight,
+    borderColor: colors.agent,
+  },
+  statusText: {
     fontSize: fontSize.body,
-    color: colors.textMuted,
+    color: colors.talk,
+    fontWeight: '600',
     fontStyle: 'italic',
+  },
+  transcriptCard: {
+    backgroundColor: colors.surface,
+    borderRadius: radius.lg,
+    padding: spacing.lg,
+    borderWidth: 1.5,
+    borderColor: colors.border,
+    width: '100%',
+    elevation: 2,
   },
   transcriptText: {
     fontSize: fontSize.label,
     color: colors.text,
     textAlign: 'center',
-    lineHeight: 32,
-    backgroundColor: colors.surface,
-    borderRadius: 12,
-    padding: spacing.md,
-    overflow: 'hidden',
+    lineHeight: 34,
   },
   talkArea: {
     alignItems: 'center',
     gap: spacing.sm,
-    marginBottom: spacing.lg,
+    paddingBottom: spacing.xxl,
   },
   talkBtn: {
     width: TALK_SIZE,
@@ -200,26 +267,35 @@ const styles = StyleSheet.create({
     backgroundColor: colors.talk,
     alignItems: 'center',
     justifyContent: 'center',
-    elevation: 4,
+    elevation: 6,
     minWidth: MIN_TOUCH_TARGET,
     minHeight: MIN_TOUCH_TARGET,
+    gap: spacing.xs,
+    // Saffron glow
+    shadowColor: colors.talk,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.35,
+    shadowRadius: 12,
   },
   talkBtnActive: { backgroundColor: colors.talkPressed },
+  talkEmoji: { fontSize: 48 },
   talkLabel: {
     color: colors.onAccent,
     fontSize: fontSize.button,
-    fontWeight: '700',
+    fontWeight: '800',
   },
   talkHint: {
     color: colors.textMuted,
     fontSize: fontSize.body,
     textAlign: 'center',
+    paddingHorizontal: spacing.lg,
   },
   devLink: {
     alignSelf: 'center',
     padding: spacing.md,
     color: colors.textMuted,
-    fontSize: fontSize.body,
+    fontSize: fontSize.small,
     textDecorationLine: 'underline',
+    marginBottom: spacing.md,
   },
 });
