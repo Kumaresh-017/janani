@@ -5,14 +5,22 @@ import en from './en.json';
 import hi from './hi.json';
 import ta from './ta.json';
 
-export type Language = 'as' | 'hi' | 'ta' | 'en';
+/** Languages with full or partial native translations. */
+export type Language = 'ta' | 'as' | 'hi' | 'en';
+
+/**
+ * Additional display language codes shown in the picker but backed by English strings.
+ * These let us store the user's preference for future TTS/STT support.
+ */
+export type DisplayLanguage = Language | 'te' | 'ml' | 'bn' | 'kn' | 'mr' | 'gu' | 'or' | 'other';
+
 export type TranslationKey = keyof typeof en;
 type Translations = Partial<Record<TranslationKey, string>>;
 
 export const LANGUAGES: readonly Language[] = ['ta', 'as', 'hi', 'en'];
 export const DEFAULT_LANGUAGE: Language = 'as';
 
-const translations: Record<Language, Translations> = { as, hi, ta, en };
+const translations: Record<Language, Translations> = { ta, as, hi, en };
 
 export function isLanguage(value: string | null | undefined): value is Language {
   return value != null && (LANGUAGES as readonly string[]).includes(value);
@@ -32,6 +40,14 @@ export function setLanguage(language: Language): void {
 
 export function getLanguage(): Language {
   return currentLanguage;
+}
+
+/**
+ * Maps a DisplayLanguage to the best supported Language for rendering.
+ * Display-only codes (te, ml, bn…) fall back to English.
+ */
+export function resolveLanguage(lang: DisplayLanguage): Language {
+  return isLanguage(lang) ? lang : 'en';
 }
 
 /**

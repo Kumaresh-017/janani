@@ -65,9 +65,9 @@ export function useWakeWord(onWake: () => void, enabled = true) {
   async function checkWakeWord(chunks: Int16Array[], sampleRate: number, channels: number) {
     try {
       const wavBase64 = chunksToWavBase64(chunks, sampleRate, channels);
-      const result = await transcribe(wavBase64, 'as', ['Janani', 'জানানি', 'ஜானி']);
+      const result = await transcribe(wavBase64, 'as', ['Janani', 'জানানি', 'ஜனனி']);
       const lower = result.text.toLowerCase();
-      if (lower.includes('janani') || lower.includes('জানানি') || lower.includes('ஜானி')) {
+      if (lower.includes('janani') || lower.includes('জানানি') || lower.includes('ஜனனி')) {
         onWakeRef.current();
       }
     } catch {

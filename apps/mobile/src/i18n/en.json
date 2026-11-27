@@ -57,5 +57,17 @@
   "register.locationDenied": "Location not available — please choose language",
   "register.submit": "Register",
   "register.nameRequired": "Please enter your name",
-  "register.phoneInvalid": "Please enter a valid 10-digit number"
+  "register.phoneInvalid": "Please enter a valid 10-digit number",
+
+  "onboard.step.language.title": "Which language do you speak?",
+  "onboard.step.language.subtitle": "I will talk to you in your language",
+  "onboard.step.language.continue": "Continue",
+  "onboard.step.name.prompt": "What is your name, dear?",
+  "onboard.step.name.hint": "Enter your full name",
+  "onboard.step.phone.prompt": "What is your phone number?",
+  "onboard.step.phone.hint": "10-digit mobile number",
+  "onboard.next": "Next →",
+  "onboard.finish": "Finish",
+  "onboard.other.language": "Other language",
+  "onboard.other.note": "English will be used for selected language"
 }

@@ -58,5 +58,17 @@
   "register.locationDenied": "लोकेशन नहीं मिली — कृपया भाषा चुनें",
   "register.submit": "पंजीकरण करें",
   "register.nameRequired": "कृपया अपना नाम दर्ज करें",
-  "register.phoneInvalid": "कृपया 10 अंकों का मान्य नंबर दर्ज करें"
+  "register.phoneInvalid": "कृपया 10 अंकों का मान्य नंबर दर्ज करें",
+
+  "onboard.step.language.title": "आप कौन सी भाषा बोलती हैं?",
+  "onboard.step.language.subtitle": "मैं आपसे आपकी भाषा में बात करूँगी",
+  "onboard.step.language.continue": "आगे बढ़ें",
+  "onboard.step.name.prompt": "आपका नाम क्या है, अम्मा?",
+  "onboard.step.name.hint": "अपना पूरा नाम लिखें",
+  "onboard.step.phone.prompt": "आपका फोन नंबर क्या है?",
+  "onboard.step.phone.hint": "10 अंकों का मोबाइल नंबर",
+  "onboard.next": "आगे →",
+  "onboard.finish": "पूरा करें",
+  "onboard.other.language": "अन्य भाषा",
+  "onboard.other.note": "चुनी गई भाषा के लिए अंग्रेज़ी उपयोग होगी"
 }

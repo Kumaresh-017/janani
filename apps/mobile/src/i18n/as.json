@@ -58,5 +58,17 @@
   "register.locationDenied": "অৱস্থান পোৱা নগ'ল — অনুগ্ৰহ কৰি ভাষা বাছক",
   "register.submit": "নিবন্ধন কৰক",
   "register.nameRequired": "অনুগ্ৰহ কৰি আপোনাৰ নাম দিয়ক",
-  "register.phoneInvalid": "অনুগ্ৰহ কৰি এটা বৈধ ১০-সংখ্যাৰ নম্বৰ দিয়ক"
+  "register.phoneInvalid": "অনুগ্ৰহ কৰি এটা বৈধ ১০-সংখ্যাৰ নম্বৰ দিয়ক",
+
+  "onboard.step.language.title": "আপুনি কোন ভাষাত কথা পাতে?",
+  "onboard.step.language.subtitle": "মই আপোনাৰ ভাষাত কথা পাতিম",
+  "onboard.step.language.continue": "আগবাঢ়ক",
+  "onboard.step.name.prompt": "আপোনাৰ নাম কি, মা?",
+  "onboard.step.name.hint": "আপোনাৰ সম্পূৰ্ণ নাম দিয়ক",
+  "onboard.step.phone.prompt": "আপোনাৰ ফোন নম্বৰ কি?",
+  "onboard.step.phone.hint": "১০-সংখ্যাৰ মোবাইল নম্বৰ",
+  "onboard.next": "পৰৱৰ্তী →",
+  "onboard.finish": "সম্পূৰ্ণ কৰক",
+  "onboard.other.language": "অন্য ভাষা",
+  "onboard.other.note": "নিৰ্বাচিত ভাষাৰ বাবে ইংৰাজী ব্যৱহাৰ কৰা হ'ব"
 }

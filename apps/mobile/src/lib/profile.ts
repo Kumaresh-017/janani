@@ -1,13 +1,13 @@
 import * as SecureStore from 'expo-secure-store';
 
-import type { Language } from '@/i18n';
+import type { DisplayLanguage } from '@/i18n';
 
 const KEY = 'janani_profile_v1';
 
 export type Profile = {
   name: string;
   phone: string;
-  language: Language;
+  language: DisplayLanguage;
   greetingSeen?: boolean;
 };
 

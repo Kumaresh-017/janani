@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { Animated, Pressable, StyleSheet, Text, View, useAnimatedValue } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { setLanguage, t } from '@/i18n';
+import { resolveLanguage, setLanguage, t } from '@/i18n';
 import { loadProfile, saveProfile } from '@/lib/profile';
 import { colors, fontSize, MIN_TOUCH_TARGET, radius, spacing } from '@/theme';
 import { transcribe } from '@/voice/api';
@@ -25,7 +25,7 @@ export default function HomeScreen() {
         router.replace('/onboarding/register');
         return;
       }
-      setLanguage(profile.language);
+      setLanguage(resolveLanguage(profile.language));
       setMotherName(profile.name.split(' ')[0]);
       if (!profile.greetingSeen) {
         await saveProfile({ ...profile, greetingSeen: true });
