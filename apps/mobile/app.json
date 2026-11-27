@@ -44,6 +44,12 @@
         {
           "microphonePermission": "Matrivani listens when you press Talk so you can answer by speaking."
         }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Matrivani uses your location once at registration to set your language automatically."
+        }
       ]
     ],
     "experiments": {

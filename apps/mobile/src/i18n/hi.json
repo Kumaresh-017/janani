@@ -23,5 +23,22 @@
   "debug.voice.stopReason": "Stopped by: {reason}",
   "debug.voice.error": "Error: {message}",
   "voice.micDenied": "Please allow the microphone so I can hear you.",
-  "voice.cannotSpeak": "Spoken replies are not ready for this language yet. Please read the text."
+  "voice.cannotSpeak": "Spoken replies are not ready for this language yet. Please read the text.",
+  "home.listening": "सुन रही हूँ…",
+  "home.transcribing": "लिख रही हूँ…",
+  "register.title": "मातृवाणी में आपका स्वागत है",
+  "register.subtitle": "अपना नाम और फोन नंबर बताएँ ताकि आपकी आशा आपसे जुड़ सके।",
+  "register.name": "आपका नाम",
+  "register.namePlaceholder": "जैसे पार्वती देवी",
+  "register.phone": "फोन नंबर",
+  "register.phonePlaceholder": "10 अंकों का मोबाइल नंबर",
+  "register.language": "भाषा",
+  "register.languageDetected": "आपकी लोकेशन से पहचानी गई",
+  "register.languageManual": "भाषा चुनें",
+  "register.locationFinding": "आपकी लोकेशन ढूँढ रहे हैं…",
+  "register.locationDone": "लोकेशन मिल गई",
+  "register.locationDenied": "लोकेशन नहीं मिली — कृपया भाषा चुनें",
+  "register.submit": "पंजीकरण करें",
+  "register.nameRequired": "कृपया अपना नाम दर्ज करें",
+  "register.phoneInvalid": "कृपया 10 अंकों का मान्य नंबर दर्ज करें"
 }
