@@ -1,6 +1,6 @@
 {
   "_todo": "Untranslated: every value below is English placeholder text and must be translated and checked by a native speaker.",
-  "app.name": "মাতৃবাণী",
+  "app.name": "জানানি",
   "app.tagline": "আপোনাৰ কণ্ঠস্বৰ, আপোনাৰ প্ৰসৱ পৰিকল্পনা",
 
   "home.talk": "কথা কওক",
@@ -44,7 +44,7 @@
   "voice.micDenied": "অনুগ্ৰহ কৰি মাইক্ৰ'ফোনৰ অনুমতি দিয়ক যাতে মই আপোনাক শুনিব পাৰো।",
   "voice.cannotSpeak": "এই ভাষাত কথিত উত্তৰ এতিয়াও প্ৰস্তুত হোৱা নাই। অনুগ্ৰহ কৰি লিখনি পঢ়ক।",
 
-  "register.title": "মাতৃবাণীলৈ স্বাগতম",
+  "register.title": "জানানিলৈ স্বাগতম",
   "register.subtitle": "আপোনাৰ নাম আৰু ফোন নম্বৰ দিয়ক যাতে আপোনাৰ আশা আপোনাৰ সৈতে যোগাযোগ কৰিব পাৰে।",
   "register.name": "আপোনাৰ নাম",
   "register.namePlaceholder": "যেনে পাৰ্বতী দেৱী",

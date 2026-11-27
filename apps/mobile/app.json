@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "janani",
+    "name": "Janani",
     "slug": "janani",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -14,7 +14,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#E8700A",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -31,7 +31,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#E8700A",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
@@ -42,13 +42,13 @@
       [
         "expo-audio",
         {
-          "microphonePermission": "Matrivani listens when you press Talk so you can answer by speaking."
+          "microphonePermission": "Janani listens when you press Talk so you can answer by speaking."
         }
       ],
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Matrivani uses your location once at registration to set your language automatically."
+          "locationWhenInUsePermission": "Janani uses your location once at registration to set your language automatically."
         }
       ]
     ],

@@ -1,5 +1,5 @@
 {
-  "app.name": "Matrivani",
+  "app.name": "Janani",
   "app.tagline": "Your voice, your birth plan",
 
   "home.talk": "Talk",
@@ -43,7 +43,7 @@
   "voice.micDenied": "Please allow the microphone so I can hear you.",
   "voice.cannotSpeak": "Spoken replies are not ready for this language yet. Please read the text.",
 
-  "register.title": "Welcome to Matrivani",
+  "register.title": "Welcome to Janani",
   "register.subtitle": "Tell me your name and phone number so your ASHA can reach you.",
   "register.name": "Your name",
   "register.namePlaceholder": "e.g. Parvati Devi",

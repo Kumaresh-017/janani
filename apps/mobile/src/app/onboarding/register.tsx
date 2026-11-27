@@ -20,6 +20,7 @@ import { saveProfile } from '@/lib/profile';
 import { colors, fontSize, MIN_TOUCH_TARGET, radius, spacing } from '@/theme';
 
 const LANGUAGE_LABELS: Record<Language, string> = {
+  ta: 'தமிழ்',
   as: 'অসমীয়া',
   hi: 'हिन्दी',
   en: 'English',

@@ -2,7 +2,7 @@ import * as SecureStore from 'expo-secure-store';
 
 import type { Language } from '@/i18n';
 
-const KEY = 'matrivani_profile_v1';
+const KEY = 'janani_profile_v1';
 
 export type Profile = {
   name: string;

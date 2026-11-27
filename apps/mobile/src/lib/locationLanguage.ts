@@ -5,6 +5,10 @@ import type { Language } from '@/i18n';
  * the app's supported languages. Defaults to Assamese (the demo language).
  */
 const STATE_LANGUAGE: Record<string, Language> = {
+  // Tamil-speaking states
+  'Tamil Nadu': 'ta',
+  Puducherry: 'ta',
+
   // Assamese-speaking states
   Assam: 'as',
   'Arunachal Pradesh': 'as',
@@ -14,6 +18,7 @@ const STATE_LANGUAGE: Record<string, Language> = {
   Mizoram: 'as',
   Tripura: 'as',
   Sikkim: 'as',
+
   // Hindi belt
   'Uttar Pradesh': 'hi',
   Bihar: 'hi',

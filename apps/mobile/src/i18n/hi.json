@@ -1,6 +1,6 @@
 {
   "_todo": "Untranslated: every value below is English placeholder text and must be translated and checked by a native speaker.",
-  "app.name": "मातृवाणी",
+  "app.name": "जानी",
   "app.tagline": "आपकी आवाज़, आपकी प्रसव योजना",
 
   "home.talk": "बोलें",
@@ -44,7 +44,7 @@
   "voice.micDenied": "कृपया माइक्रोफ़ोन की अनुमति दें ताकि मैं आपको सुन सकूँ।",
   "voice.cannotSpeak": "इस भाषा में बोले गए जवाब अभी तैयार नहीं हैं। कृपया लिखावट पढ़ें।",
 
-  "register.title": "मातृवाणी में आपका स्वागत है",
+  "register.title": "जानी में आपका स्वागत है",
   "register.subtitle": "अपना नाम और फोन नंबर बताएँ ताकि आपकी आशा आपसे जुड़ सके।",
   "register.name": "आपका नाम",
   "register.namePlaceholder": "जैसे पार्वती देवी",
