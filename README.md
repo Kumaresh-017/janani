@@ -11,6 +11,47 @@ apps/backend   Supabase: config, migrations, seed, Edge Functions (Deno)
 
 Run every command below from the repo root.
 
+## Web prototype (one command, no keys)
+
+The hackathon prototype is the same app built for the web. It speaks **English only for now**;
+every page says so, and the other Indian languages come in the full version.
+
+```bash
+docker compose up --build
+```
+
+Open <http://localhost:8080> in **Chrome or Edge** and allow the microphone. Speech recognition
+and the spoken replies use the browser's own speech engine, so no API key, backend or `.env` is
+needed. Data stays in the browser (`localStorage`): five seeded mothers plus the mother who
+talks on this device.
+
+What it shows:
+
+- **I am a mother:** Janani asks for her name, how she feels and her month of pregnancy, then the
+  five birth-plan items (transport, companion, money, hospital, blood donor). Every answer is
+  read back and saved only after she says yes. "I don't know" gets a practical follow-up, and a
+  second one leaves the item to the ASHA.
+- **Safety:** danger signs (bleeding, fits, severe headache, high fever, baby not moving) are
+  matched by keyword rules in `apps/mobile/src/safety`, never by AI. The conversation stops, the
+  fixed safety message with the ambulance number (108) plays, and SOS opens. Medicine questions
+  are never answered.
+- **SOS:** one confirmation, then the dialer opens with 108 and the mother is flagged urgent.
+- **I am an ASHA:** her mothers, urgent ones first, with weeks left, plan progress (3/5) and
+  flags (SOS, urgent, needs a visit, no RCH number, no transport).
+
+Prototype limits: no ASHA login, no real SMS or push (alerts show on the dashboard), and the
+microphone needs `localhost` or HTTPS (a plain `http://` LAN address is blocked by browsers).
+
+Without Docker:
+
+```bash
+npm install
+```
+
+```bash
+npm run web
+```
+
 ## First-time setup
 
 ```bash

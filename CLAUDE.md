@@ -25,7 +25,27 @@ npm workspaces (`apps/*`), one lockfile at the root. Run every command from the 
 A mobile app for rural pregnant women in India. The mother only speaks; the app builds her
 birth plan by conversation, shares it with her ASHA (village health worker), checks RCH
 registration, and raises an SOS at labour. Demo language: Assamese (fallback Hindi, English).
-No website: mobile app only. The ASHA dashboard lives in the same app behind an ASHA login.
+Mobile app first. The ASHA dashboard lives in the same app behind an ASHA login (not built yet).
+
+## Web prototype (hackathon build)
+
+The hackathon requires one-command `docker compose up` and no secret keys, so the same Expo app
+also builds for the web (`app.json` web output `single`, served by nginx; see `Dockerfile`).
+The web prototype is **English only**, with a banner on every page saying all languages come in
+the full version (`PrototypeBanner`, `prototype.*` i18n keys). It needs no backend:
+
+- Speech: `src/voice/speech.web.ts` (browser Web Speech API + speechSynthesis); native uses
+  `speech.ts` (recorder + Sarvam `stt`/`tts`). Both export `useSpeech()` (`speechTypes.ts`).
+- Conversation: `src/birthplan/flow.ts`, a pure scripted state machine (no LLM): name, feeling,
+  month, the five plan items, read-back. Every answer is confirmed before saving.
+- Safety: `src/safety/rules.ts` keyword lists (English filled in, other languages fall back to
+  English), `ambulance.ts` (108 default).
+- Data: `src/lib/mothers.ts`, five seed mothers plus the device's mother in `kv` storage
+  (`kv.web.ts` = localStorage). No ASHA login, no real SMS.
+- Routes: `/` (`src/screens/home.tsx` native, `home.web.tsx` landing), `/mother/talk`, `/asha`.
+- Web-only shims: `.web.ts` files next to `kv`, `authStorage` (expo-sqlite's web build needs
+  wasm and COOP/COEP headers) and `speech`. `useAudioStream` and `expo-file-system` are stubs
+  on web, so the native recorder/player do not work there.
 
 ## Current state
 

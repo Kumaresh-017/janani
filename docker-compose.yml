@@ -1,0 +1,8 @@
+# Start the Janani web prototype with one command:  docker compose up --build
+# Then open http://localhost:8080 in Chrome or Edge.
+services:
+  web:
+    build: .
+    ports:
+      - '8080:80'
+    restart: unless-stopped
