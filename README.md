@@ -1,141 +1,73 @@
-# Matrivani
+# Janani — जननी
 
-A voice-first pregnancy companion for rural mothers in India. This repo holds the Android and iOS
-app and the Supabase backend behind it, as one npm-workspaces monorepo.
+A voice-first pregnancy companion for rural mothers in India. Janani helps mothers build their birth plan through a guided voice conversation, shares it with their ASHA (village health worker), and raises an SOS at the start of labour.
 
 ```
-apps/mobile    Expo app (React Native, Expo Router, development builds)
-apps/backend   Supabase: config, migrations, seed, Edge Functions (Deno)
-.env           the one env file for everything (copy from .env.example, git-ignored)
+apps/web       React + Vite web prototype (5 languages, no API keys needed)
+assets/        Logo, avatar images, pre-recorded English audio
+docker/        nginx config for the production container
 ```
 
-Run every command below from the repo root.
+Run all commands from the repo root.
 
-## Web prototype (one command, no keys)
-
-The hackathon prototype is the same app built for the web. It speaks **English only for now**;
-every page says so, and the other Indian languages come in the full version.
+## Quick start (Docker)
 
 ```bash
 docker compose up --build
 ```
 
-Open <http://localhost:8080> in **Chrome or Edge** and allow the microphone. Speech recognition
-and the spoken replies use the browser's own speech engine, so no API key, backend or `.env` is
-needed. Data stays in the browser (`localStorage`): five seeded mothers plus the mother who
-talks on this device.
+Open <http://localhost:8080> in **Chrome or Edge** and allow the microphone. No API keys, no backend, no `.env` needed. All data stays in the browser (`localStorage`).
 
-What it shows:
-
-- **I am a mother:** Janani asks for her name, how she feels and her month of pregnancy, then the
-  five birth-plan items (transport, companion, money, hospital, blood donor). Every answer is
-  read back and saved only after she says yes. "I don't know" gets a practical follow-up, and a
-  second one leaves the item to the ASHA.
-- **Safety:** danger signs (bleeding, fits, severe headache, high fever, baby not moving) are
-  matched by keyword rules in `apps/mobile/src/safety`, never by AI. The conversation stops, the
-  fixed safety message with the ambulance number (108) plays, and SOS opens. Medicine questions
-  are never answered.
-- **SOS:** one confirmation, then the dialer opens with 108 and the mother is flagged urgent.
-- **I am an ASHA:** her mothers, urgent ones first, with weeks left, plan progress (3/5) and
-  flags (SOS, urgent, needs a visit, no RCH number, no transport).
-
-Prototype limits: no ASHA login, no real SMS or push (alerts show on the dashboard), and the
-microphone needs `localhost` or HTTPS (a plain `http://` LAN address is blocked by browsers).
-
-Without Docker:
+## Quick start (local dev)
 
 ```bash
 npm install
-```
-
-```bash
-npm run web
-```
-
-## First-time setup
-
-```bash
-npm install
-cp .env.example .env
-```
-
-Fill in `.env`. Only `EXPO_PUBLIC_*` values go into the app; the API keys stay with the Edge
-Functions.
-
-## Backend (local)
-
-Start Docker Desktop first.
-
-```bash
-npm run backend:start
-```
-
-Copy the publishable key it prints into `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in `.env`, then
-serve the Edge Functions with the same `.env`:
-
-```bash
-npm run backend:functions
-```
-
-`npm run backend:reset` re-applies migrations and seed; `npm run backend:stop` shuts it down.
-
-## Android
-
-Needs Android Studio (SDK + emulator) or a phone with USB debugging.
-
-```bash
-npm run android
-```
-
-`npm run android:device` asks which connected phone to use.
-
-## iPhone
-
-**Local (Mac with full Xcode, not only the command line tools):**
-
-```bash
-npm run ios
-```
-
-`npm run ios:device` installs on a cabled iPhone (needs an Apple ID signed in to Xcode).
-
-**Cloud (no Xcode needed, Expo account required):** a simulator build, or an internal build for
-real iPhones (needs a paid Apple Developer account; register devices with
-`npx eas-cli@latest device:create`).
-
-```bash
-npm run build:dev:ios-simulator
-```
-
-```bash
-npm run build:dev:ios
-```
-
-Development builds load JavaScript from your machine, so after installing one, start Metro:
-
-```bash
 npm run dev
 ```
 
-## Native folders
+Then open <http://localhost:5173>.
 
-`apps/mobile/android` and `apps/mobile/ios` are generated from `apps/mobile/app.json` and are
-git-ignored. Never edit them by hand; after changing `app.json` or adding a native package, run:
+## What the prototype does
 
-```bash
-npm run prebuild
-```
+**As a mother:**
+- Select language (Hindi, Marathi, Gujarati, Tamil, or English) — auto-detected from GPS
+- Voice-guided onboarding collects: name, phone, pregnancy weeks, transport, companion (name + relation), money, hospital, blood donor, and RCH card registration
+- Birth plan stored locally; shown on the home screen with progress
+- SOS button raises an alert and opens the 108 dialler
+
+**As an ASHA worker:**
+- Dashboard lists all mothers, urgent cases first
+- Shows weeks remaining, plan progress (x/5), and flags (SOS, urgent, no RCH, no transport)
+- Tap a card to expand full plan details including RCH number
+- **Call button** appears on each card where a phone number is stored
+
+**Safety (rule-based, no AI):**
+- Danger signs (bleeding, fits, severe headache, high fever, baby not moving) are matched by keyword rules in `apps/web/src/safety`, never by the LLM
+- On a match: conversation stops, fixed safety message plays with ambulance number (108), SOS opens
+
+## Languages
+
+| Language | Code | Pre-recorded audio |
+|---|---|---|
+| English | `en` | Browser TTS (female voice preferred) |
+| Hindi | `hi` | gTTS female MP3s |
+| Marathi | `mr` | gTTS female MP3s |
+| Gujarati | `gu` | gTTS female MP3s |
+| Tamil | `ta` | gTTS female MP3s |
+
+All voices are female. Browser TTS falls back to `speechSynthesis` with female voice selection and pitch 1.15.
+
+## Prototype limits
+
+- Talk (weekly conversation) and Listen-to-plan are disabled — marked "Key not set" — pending API key integration
+- No ASHA login (open dashboard)
+- No real SMS or push notifications (alerts show on dashboard only)
+- Microphone requires `localhost` or HTTPS
 
 ## Checks
 
 ```bash
 npm run typecheck
-```
-
-```bash
 npm run lint
-```
-
-```bash
 npm test
 ```

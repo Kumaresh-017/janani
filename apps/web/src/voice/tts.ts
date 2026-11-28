@@ -82,7 +82,10 @@ let currentAudio: HTMLAudioElement | null = null;
 
 function pickVoice(bcp47: string): SpeechSynthesisVoice | null {
   const voices = speechSynthesis.getVoices();
+  const isFemale = (v: SpeechSynthesisVoice) => /female|woman|girl|zira|samantha|moira|karen|victoria|veena|google\s+(hindi|tamil|marathi|gujarati|en)/i.test(v.name) && !/male|man\b/i.test(v.name);
   return (
+    voices.find((v) => v.lang === bcp47 && isFemale(v)) ??
+    voices.find((v) => v.lang.startsWith(bcp47.slice(0, 2)) && isFemale(v)) ??
     voices.find((v) => v.lang === bcp47) ??
     voices.find((v) => v.lang.startsWith(bcp47.slice(0, 2))) ??
     null
@@ -117,6 +120,7 @@ export async function speakText(text: string, lang: Language): Promise<void> {
     const utter = new SpeechSynthesisUtterance(text);
     const bcp47 = lang === 'en' ? 'en-IN' : lang === 'hi' ? 'hi-IN' : lang === 'gu' ? 'gu-IN' : lang === 'mr' ? 'mr-IN' : 'ta-IN';
     utter.lang = bcp47;
+    utter.pitch = 1.15;  // slightly higher pitch as female hint for browsers without named female voices
     const voice = pickVoice(bcp47);
     if (voice) utter.voice = voice;
     const timer = setTimeout(resolve, Math.max(text.length * 80, 2000));

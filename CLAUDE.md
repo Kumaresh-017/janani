@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 @AGENTS.md
 
-# Matrivani – voice-first pregnancy companion (Android + iOS)
+# Janani – voice-first pregnancy companion
 
-Repo folder is `janani`; Matrivani is the working product name.
+Product name is **Janani** (जननी). Repo folder is `janani`.
 Full brief and phase-by-phase build prompts: https://claude.ai/artifact/9ExPQQMqycjGKQAPmun7i3
 
 ## Monorepo
@@ -127,6 +127,11 @@ Path aliases: `@/*` → `src/*`, `@/assets/*` → `assets/*`. React Compiler and
    warm elder-sister tone, and returns JSON:
    {reply, extracted: {field, value, confidence}, flags: []}. Validate it with zod.
 8. Every user-facing string goes through src/i18n. No hard-coded UI text.
+9. **Always use a female voice.** Pre-recorded audio (gTTS) is female by default. For browser
+   `speechSynthesis`, always call `pickVoice()` in `apps/web/src/voice/tts.ts` which filters for
+   female voice names first (Samantha, Zira, Veena, Google Hindi/Tamil, etc.) and sets pitch 1.15
+   as a fallback hint. Never set `utter.pitch` below 1.0. Never use a voice whose name contains
+   "male" or "man". This applies to all languages and all new audio generation.
 
 ## Conventions
 
