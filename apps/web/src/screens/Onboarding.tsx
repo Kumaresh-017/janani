@@ -199,25 +199,28 @@ export function Onboarding() {
   function handleSafety(text: string): boolean {
     const match = checkSafety(text, lang, q.key);
     if (!match) return false;
+    // The words that triggered the rule are not an answer to this question: clear the field.
+    const cleared = { ...values, [q.key]: '' };
+    setValues(cleared);
     if (match === 'danger') {
       cancelSpeech();
-      saveMother(values, (m) => withAlert(m, 'danger', text));
+      saveMother(cleared, (m) => withAlert(m, 'danger', text));
       setDanger(true);
       void speak('safety.dangerSigns', lang, { number: '108' });
       return true;
     }
     if (match === 'sos') {
-      saveMother(values);
+      saveMother(cleared);
       nav('/sos');
       return true;
     }
     if (match === 'selfHarm') {
-      saveMother(values, (m) => withAlert(m, 'selfHarm', text));
+      saveMother(cleared, (m) => withAlert(m, 'selfHarm', text));
       void say(t('flow.lowMood', {}, lang));
       return true;
     }
     // A medicine question: never answer it, tell the ASHA instead.
-    saveMother(values, (m) => ({ ...m, flags: { ...m.flags, askedMedical: true } }));
+    saveMother(cleared, (m) => ({ ...m, flags: { ...m.flags, askedMedical: true } }));
     void say(t('flow.medical', {}, lang));
     return true;
   }
