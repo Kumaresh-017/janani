@@ -28,7 +28,7 @@ const en = {
   'onb.skip': 'Skip',
   'onb.required': 'This field is required',
   'onb.ask.phone': 'What is your mobile number?',
-  'onb.ask.pregnancy': 'How many weeks pregnant are you?',
+  'onb.ask.pregnancy': 'Which week of pregnancy are you in?',
   'onb.ask.companionName': 'What is the name of the person who will accompany you to the hospital?',
   'onb.ask.companionRelation': 'What is their relation to you? (e.g. husband, mother-in-law)',
   'onb.ask.companionRelationNamed': 'What is {name}\'s relation to you? (e.g. husband, mother-in-law)',
@@ -226,6 +226,11 @@ const en = {
   'role.asha': '👩‍⚕️ ASHA',
   'view.mobile': '📱 Mobile',
   'view.desktop': '🖥️ Desktop',
+
+  // Added in prototype/judge-fixes
+  'onb.err.weeks': 'Please say the week number, from 4 to 42. For example: 28.',
+  'onb.weeksReadback': '{weeks} weeks',
+  'onb.ask.companionPhone.generic': 'What is their phone number?',
 };
 
 export default en;

@@ -25,7 +25,7 @@ const ta = {
   'onb.skip': 'தவிர்க்கவும்',
   'onb.required': 'இந்த தகவல் அவசியம்',
   'onb.ask.phone': 'உங்கள் மொபைல் எண் என்ன?',
-  'onb.ask.pregnancy': 'நீங்கள் எத்தனை வாரம் கர்ப்பமாக இருக்கிறீர்கள்?',
+  'onb.ask.pregnancy': 'நீங்கள் கர்ப்பத்தின் எத்தனையாவது வாரத்தில் இருக்கிறீர்கள்?',
   'onb.ask.companionName': 'மருத்துவமனையில் உங்களுடன் வரும் நபரின் பெயர் என்ன?',
   'onb.ask.companionRelation': 'அவர்கள் உங்களுக்கு என்ன உறவினர்? (எ.கா. கணவர், மாமியார்)',
   'onb.ask.companionRelationNamed': '{name} உங்களுக்கு என்ன உறவினர்? (எ.கா. கணவர், மாமியார்)',
@@ -207,5 +207,10 @@ const ta = {
   'talk.openAsha': '🩺 ASHA டாஷ்போர்டு',
   'role.mother': '🤰 தாய்',
   'role.asha': '👩‍⚕️ ASHA',
+
+  // Added in prototype/judge-fixes
+  'onb.err.weeks': 'வார எண்ணைச் சொல்லுங்கள், 4 முதல் 42 வரை. எ.கா. 28.',
+  'onb.weeksReadback': '{weeks} வாரங்கள்',
+  'onb.ask.companionPhone.generic': 'அவர்களின் தொலைபேசி எண் என்ன?',
 };
 export default ta;

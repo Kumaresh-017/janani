@@ -1,5 +1,5 @@
 import type { TranslationKey } from '../i18n';
-import { parseName, parsePregnancy, parseYesNo } from './answers';
+import { parseName, parsePregnancy, parseWeeks, parseYesNo } from './answers';
 
 /**
  * Indian mobile number: optional +91 / 91 / 0 prefix, then 10 digits starting 6–9.
@@ -16,7 +16,7 @@ export function isValidPhone(text: string | undefined | null): boolean {
   return !!text && normalizePhone(text) !== null;
 }
 
-export type FieldKind = 'name' | 'phone' | 'pregnancy' | 'yesno' | 'rch' | 'text';
+export type FieldKind = 'name' | 'phone' | 'pregnancy' | 'weeks' | 'yesno' | 'rch' | 'text';
 
 /** Returns an i18n key describing what is wrong, or null when the answer is fine. */
 export function validateField(kind: FieldKind, text: string): TranslationKey | null {
@@ -27,6 +27,8 @@ export function validateField(kind: FieldKind, text: string): TranslationKey | n
       return parseName(v) ? null : 'onb.err.name';
     case 'phone':
       return normalizePhone(v) ? null : 'onb.err.phone';
+    case 'weeks':
+      return parseWeeks(v) != null ? null : 'onb.err.weeks';
     case 'pregnancy':
       return parsePregnancy(v) ? null : 'onb.err.pregnancy';
     case 'yesno':

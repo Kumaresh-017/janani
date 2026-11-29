@@ -28,7 +28,7 @@ const mr = {
   'onb.skip': 'वगळा',
   'onb.required': 'ही माहिती आवश्यक आहे',
   'onb.ask.phone': 'तुमचा मोबाइल नंबर काय आहे?',
-  'onb.ask.pregnancy': 'तुम्ही किती आठवड्यांच्या गर्भवती आहात?',
+  'onb.ask.pregnancy': 'तुम्ही गर्भधारणेच्या कोणत्या आठवड्यात आहात?',
   'onb.ask.companionName': 'रुग्णालयात तुमच्यासोबत येणाऱ्या व्यक्तीचे नाव काय आहे?',
   'onb.ask.companionRelation': 'त्यांचे तुमच्याशी नाते काय? (उदा. नवरा, सासू)',
   'onb.ask.companionRelationNamed': '{name} यांचे तुमच्याशी नाते काय? (उदा. नवरा, सासू)',
@@ -218,6 +218,11 @@ const mr = {
   'talk.openAsha': '🩺 आशा डॅशबोर्ड उघडा',
   'role.mother': '🤰 आई',
   'role.asha': '👩‍⚕️ आशा',
+
+  // Added in prototype/judge-fixes
+  'onb.err.weeks': 'कृपया आठवड्यांची संख्या सांगा, 4 ते 42. उदा. 28.',
+  'onb.weeksReadback': '{weeks} आठवडे',
+  'onb.ask.companionPhone.generic': 'त्यांचा फोन नंबर काय आहे?',
 };
 
 export default mr;

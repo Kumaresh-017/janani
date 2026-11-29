@@ -28,7 +28,7 @@ const hi = {
   'onb.skip': 'छोड़ें',
   'onb.required': 'यह जानकारी ज़रूरी है',
   'onb.ask.phone': 'आपका मोबाइल नंबर क्या है?',
-  'onb.ask.pregnancy': 'आप कितने सप्ताह की गर्भवती हैं?',
+  'onb.ask.pregnancy': 'आप गर्भावस्था के किस सप्ताह में हैं?',
   'onb.ask.companionName': 'अस्पताल में आपके साथ जाने वाले व्यक्ति का नाम क्या है?',
   'onb.ask.companionRelation': 'उनका आपसे क्या रिश्ता है? (जैसे पति, सास)',
   'onb.ask.companionRelationNamed': '{name} का आपसे क्या रिश्ता है? (जैसे पति, सास)',
@@ -218,6 +218,11 @@ const hi = {
   'talk.openAsha': '🩺 आशा डैशबोर्ड खोलें',
   'role.mother': '🤰 माँ',
   'role.asha': '👩‍⚕️ आशा',
+
+  // Added in prototype/judge-fixes
+  'onb.err.weeks': 'कृपया सप्ताह की संख्या बताइए, 4 से 42 तक। जैसे: 28।',
+  'onb.weeksReadback': '{weeks} सप्ताह',
+  'onb.ask.companionPhone.generic': 'उनका फ़ोन नंबर क्या है?',
 };
 
 export default hi;

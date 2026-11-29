@@ -25,7 +25,7 @@ const gu = {
   'onb.skip': 'છોડો',
   'onb.required': 'આ માહિતી જરૂરી છે',
   'onb.ask.phone': 'તમારો મોબાઇલ નંબર શું છે?',
-  'onb.ask.pregnancy': 'તમે કેટલા અઠવાડિયાનાં ગર્ભવતી છો?',
+  'onb.ask.pregnancy': 'તમે ગર્ભાવસ્થાના કયા અઠવાડિયામાં છો?',
   'onb.ask.companionName': 'હોસ્પિટલમાં તમારી સાથે આવનારા વ્યક્તિનું નામ શું છે?',
   'onb.ask.companionRelation': 'તેઓ તમારા શું સગા છે? (દા.ત. પતિ, સાસુ)',
   'onb.ask.companionRelationNamed': '{name} તમારા શું સગા છે? (દા.ત. પતિ, સાસુ)',
@@ -207,5 +207,10 @@ const gu = {
   'talk.openAsha': '🩺 આશા ડેશબોર્ડ ખોલો',
   'role.mother': '🤰 માતા',
   'role.asha': '👩‍⚕️ આશા',
+
+  // Added in prototype/judge-fixes
+  'onb.err.weeks': 'કૃપા કરી અઠવાડિયાની સંખ્યા કહો, 4 થી 42. જેમ કે: 28.',
+  'onb.weeksReadback': '{weeks} અઠવાડિયા',
+  'onb.ask.companionPhone.generic': 'તેઓનો ફોન નંબર શો છે?',
 };
 export default gu;

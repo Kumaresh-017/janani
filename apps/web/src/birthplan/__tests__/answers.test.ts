@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { monthFromWeeks, parseName, parsePregnancy, parseYesNo, weeksPregnant } from '../answers';
+import { monthFromWeeks, parseName, parsePregnancy, parseWeeks, parseYesNo, weeksPregnant } from '../answers';
 
 describe('parseYesNo', () => {
   it.each([
@@ -54,5 +54,18 @@ describe('parseName', () => {
   });
   it.each(['1', '12345', 'a', 'Sunita2'])('rejects %s', (text) => {
     expect(parseName(text)).toBeNull();
+  });
+});
+
+describe('parseWeeks (onboarding records weeks only)', () => {
+  it.each([
+    ['28', 28], ['28 weeks', 28], ['week 28', 28], ['28th week', 28], ['28 सप्ताह', 28],
+    ['28 हफ्ते', 28], ['28 आठवडे', 28], ['28 અઠવાડિયા', 28], ['28 வாரங்கள்', 28], ['4', 4], ['42', 42],
+  ])('%s → %i', (text, weeks) => {
+    expect(parseWeeks(text)).toBe(weeks);
+  });
+
+  it.each(['7 months', '7 महीने', 'seventh month', '3', '43', '99', 'soon', ''])('rejects %s', (text) => {
+    expect(parseWeeks(text)).toBeNull();
   });
 });

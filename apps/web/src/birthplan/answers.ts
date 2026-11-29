@@ -76,6 +76,18 @@ function inRange(a: PregnancyAnswer): PregnancyAnswer | null {
   return a.value >= 1 && a.value <= 9 ? a : null;
 }
 
+/**
+ * Weeks of pregnancy only (onboarding always records weeks): "28", "28 weeks", "week 28", "28 सप्ताह".
+ * Answers in months are rejected so she is asked again for the week. Valid range 4–42.
+ */
+export function parseWeeks(text: string): number | null {
+  if (new RegExp(`${B}(?:${MONTH_WORDS.join('|')})${E}`, 'iu').test(text)) return null;
+  const m = text.match(NUM_THEN(WEEK_WORDS)) ?? text.match(UNIT_THEN(WEEK_WORDS)) ?? text.trim().match(/^(\d{1,2})(?:st|nd|rd|th)?$/iu);
+  if (!m) return null;
+  const v = parseInt(m[1], 10);
+  return v >= 4 && v <= 42 ? v : null;
+}
+
 export function parsePregnancy(text: string): PregnancyAnswer | null {
   const wm = text.match(NUM_THEN(WEEK_WORDS)) ?? text.match(UNIT_THEN(WEEK_WORDS));
   if (wm) return inRange({ unit: 'week', value: parseInt(wm[1], 10) });
