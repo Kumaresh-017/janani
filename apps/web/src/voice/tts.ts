@@ -23,7 +23,6 @@ const AUDIO_MAP: Partial<Record<Language, Partial<Record<TranslationKey, AudioFi
     'onb.ask.rchNumber':           'ta_onb_rch_number.mp3',
     'meet.intro':                  'ta_meet_01.mp3',
     'lang.question':               'ta_lang_01.mp3',
-    'sos.sent.title':              'ta_sos_01.mp3',
     'safety.dangerSigns':          'ta_sos_02.mp3',
   },
   hi: {
@@ -41,7 +40,6 @@ const AUDIO_MAP: Partial<Record<Language, Partial<Record<TranslationKey, AudioFi
     'onb.ask.rchHave':             'hi_onb_rch_have.mp3',
     'onb.ask.rchNumber':           'hi_onb_rch_number.mp3',
     'meet.intro':                  'hi_meet_01.mp3',
-    'sos.sent.title':              'hi_sos_01.mp3',
     'safety.dangerSigns':          'hi_sos_02.mp3',
   },
   gu: {
@@ -59,7 +57,6 @@ const AUDIO_MAP: Partial<Record<Language, Partial<Record<TranslationKey, AudioFi
     'onb.ask.rchHave':             'gu_onb_rch_have.mp3',
     'onb.ask.rchNumber':           'gu_onb_rch_number.mp3',
     'meet.intro':                  'gu_meet_01.mp3',
-    'sos.sent.title':              'gu_sos_01.mp3',
     'safety.dangerSigns':          'gu_sos_02.mp3',
   },
   mr: {
@@ -77,7 +74,6 @@ const AUDIO_MAP: Partial<Record<Language, Partial<Record<TranslationKey, AudioFi
     'onb.ask.rchHave':             'mr_onb_rch_have.mp3',
     'onb.ask.rchNumber':           'mr_onb_rch_number.mp3',
     'meet.intro':                  'mr_meet_01.mp3',
-    'sos.sent.title':              'mr_sos_01.mp3',
     'safety.dangerSigns':          'mr_sos_02.mp3',
   },
 };
