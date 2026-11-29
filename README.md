@@ -33,10 +33,11 @@ Then open <http://localhost:5173>.
 - Select language (Hindi, Marathi, Gujarati, Tamil, or English) — auto-detected from GPS
 - Voice-guided onboarding collects: name, phone, pregnancy weeks, transport, companion (name + relation), money, hospital, blood donor, and RCH card registration
 - Birth plan stored locally; shown on the home screen with progress
-- SOS button raises an alert and opens the 108 dialler
+- SOS (labour, bleeding, fits, baby not moving) marks her urgent on the ASHA dashboard and puts Call 108 first. It does not call an ambulance for her
 
 **As an ASHA worker:**
-- Dashboard lists all mothers, urgent cases first
+- Dashboard lists all mothers: unseen SOS first, then other alerts newest first
+- Each alert shows the mother's own words (or SOS), how long ago, a map link when location is known, and a "Mark as seen" button
 - Shows weeks remaining, plan progress (x/5), and flags (SOS, urgent, no RCH, no transport)
 - Tap a card to expand full plan details including RCH number
 - **Call button** appears on each card where a phone number is stored
@@ -59,7 +60,7 @@ All voices are female. Browser TTS falls back to `speechSynthesis` with female v
 
 ## Prototype limits
 
-- Talk (weekly conversation) and Listen-to-plan are disabled — marked "Key not set" — pending API key integration
+- Talk (weekly conversation) is a **scripted** demo (no LLM): it asks only what is missing, reads every answer back, and stops on danger signs. The AI conversation and Listen-to-plan need a key and are marked "Key not set"
 - No ASHA login (open dashboard)
 - No real SMS or push notifications (alerts show on dashboard only)
 - Microphone requires `localhost` or HTTPS

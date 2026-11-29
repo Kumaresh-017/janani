@@ -8,7 +8,7 @@ function readLang(): Language {
   try {
     const v = localStorage.getItem(LANG_KEY);
     if (v && LANGS.includes(v as Language)) return v as Language;
-  } catch {}
+  } catch { /* storage unavailable: fall back to English */ }
   return 'en';
 }
 
@@ -21,7 +21,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   function setLang(l: Language) {
     setLangState(l);
-    try { localStorage.setItem(LANG_KEY, l); } catch {}
+    try { localStorage.setItem(LANG_KEY, l); } catch { /* storage unavailable: keep in memory only */ }
   }
 
   return <Ctx.Provider value={{ lang, setLang, viewMode, setViewMode }}>{children}</Ctx.Provider>;
