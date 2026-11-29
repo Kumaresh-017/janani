@@ -1,5 +1,6 @@
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useApp } from './AppContext';
+import { t } from './i18n';
 import { colors } from './theme';
 
 const HIDE_ROLE_PILL = new Set(['/', '/language', '/meet', '/onboarding', '/call']);
@@ -20,7 +21,7 @@ const pillBtn = (active: boolean): React.CSSProperties => ({
 });
 
 function FloatingPills() {
-  const { viewMode, setViewMode } = useApp();
+  const { viewMode, setViewMode, lang } = useApp();
   const loc = useLocation();
   const nav = useNavigate();
   const isAsha = loc.pathname === '/asha';
@@ -36,7 +37,7 @@ function FloatingPills() {
               const active = role === 'asha' ? isAsha : !isAsha;
               return (
                 <button key={role} onClick={() => nav(role === 'asha' ? '/asha' : '/home')} style={pillBtn(active)}>
-                  {role === 'mother' ? '🤰 Mother' : '👩‍⚕️ ASHA'}
+                  {t(role === 'mother' ? 'role.mother' : 'role.asha', {}, lang)}
                 </button>
               );
             })}
@@ -49,7 +50,7 @@ function FloatingPills() {
         <div style={pillWrap}>
           {(['mobile', 'desktop'] as const).map((m) => (
             <button key={m} onClick={() => setViewMode(m)} style={pillBtn(viewMode === m)}>
-              {m === 'mobile' ? '📱' : '🖥️'} {m === 'mobile' ? 'Mobile' : 'Desktop'}
+              {t(m === 'mobile' ? 'view.mobile' : 'view.desktop', {}, lang)}
             </button>
           ))}
         </div>

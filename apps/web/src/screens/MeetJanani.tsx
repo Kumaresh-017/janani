@@ -1,12 +1,22 @@
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../AppContext';
 import { Avatar } from '../components/Avatar';
 import { LANG_META, t } from '../i18n';
 import { colors } from '../theme';
+import { cancelSpeech, speak } from '../voice/tts';
 
 export function MeetJanani() {
   const nav = useNavigate();
   const { lang } = useApp();
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => () => cancelSpeech(), []);
+
+  async function listenIntro() {
+    setPlaying(true);
+    await speak('meet.intro', lang);
+    setPlaying(false);
+  }
 
   return (
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '10px 26px 28px', textAlign: 'center', background: 'linear-gradient(#FFF7EE 0,#FFF7EE 70%,#F8E9D8 100%)', animation: 'jnIn 0.4s ease both' }}>
@@ -38,14 +48,14 @@ export function MeetJanani() {
       </div>
 
       <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, width: '100%' }}>
-        <button onClick={() => nav('/onboarding')} style={{ position: 'relative', width: 84, height: 84, borderRadius: '50%', border: 'none', background: colors.green, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 0 0 12px rgba(35,122,35,0.12),0 10px 24px rgba(35,122,35,0.35)' }}>
+        <button onClick={() => { cancelSpeech(); nav('/onboarding'); }} aria-label={t('meet.startSpeak', {}, lang)} style={{ position: 'relative', width: 84, height: 84, borderRadius: '50%', border: 'none', background: colors.green, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 0 0 12px rgba(35,122,35,0.12),0 10px 24px rgba(35,122,35,0.35)' }}>
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round">
             <rect x="9" y="3" width="6" height="11" rx="3" />
             <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
           </svg>
         </button>
         <div style={{ fontFamily: 'Mukta', fontSize: 17, fontWeight: 600, color: colors.navy }}>{t('meet.startSpeak', {}, lang)}</div>
-        <button onClick={() => nav('/onboarding')} style={{ border: 'none', background: '#F3E8DB', borderRadius: 18, padding: '8px 16px', fontFamily: 'Mukta', fontSize: 13, fontWeight: 600, color: colors.saffron, cursor: 'pointer' }}>
+        <button onClick={() => void listenIntro()} disabled={playing} style={{ border: 'none', background: '#F3E8DB', borderRadius: 18, padding: '8px 16px', fontFamily: 'Mukta', fontSize: 13, fontWeight: 600, color: colors.saffron, cursor: 'pointer' }}>
           ◀︎) {t('meet.listen', {}, lang)}
         </button>
       </div>

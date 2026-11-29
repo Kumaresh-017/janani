@@ -51,7 +51,7 @@ export function BirthPlan() {
         <button disabled style={{ marginTop: 4, height: 52, border: 'none', borderRadius: 26, background: colors.creamBorder, color: colors.textMuted, fontFamily: 'Mukta', fontSize: 16, fontWeight: 600, cursor: 'not-allowed', opacity: 0.65 }}>
           ◀︎) {t('plan.listen', {}, lang)}
         </button>
-        <div style={{ textAlign: 'center', fontFamily: 'Mukta', fontSize: 11, color: colors.saffron, fontWeight: 600 }}>⚙️ Key not set · Coming soon</div>
+        <div style={{ textAlign: 'center', fontFamily: 'Mukta', fontSize: 11, color: colors.saffron, fontWeight: 600 }}>{t('home.keyNotSet', {}, lang)}</div>
         <div style={{ fontFamily: 'Mukta', fontSize: 12, lineHeight: 1.4, color: colors.textMuted, textAlign: 'center' }}>
           {t('plan.voiceNote', {}, lang)}
         </div>
