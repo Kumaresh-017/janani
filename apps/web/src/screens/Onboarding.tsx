@@ -5,7 +5,7 @@ import { Avatar } from '../components/Avatar';
 import { MicButton } from '../components/MicButton';
 import { t } from '../i18n';
 import { isSupported, listen } from '../voice/recognition';
-import { cancelSpeech, speak } from '../voice/tts';
+import { cancelSpeech, speak, speakText } from '../voice/tts';
 import { saveDeviceMother, type MotherRecord } from '../lib/mothers';
 import { emptyPlan } from '../birthplan/flow';
 import { colors } from '../theme';
@@ -14,29 +14,36 @@ type Mode = 'intro' | 'asking' | 'listening' | 'speaking' | 'done';
 
 type QuestionKey =
   | 'name' | 'phone' | 'pregnancy'
-  | 'transport' | 'companionName' | 'companionRelation'
+  | 'transport' | 'companionName' | 'companionRelation' | 'companionPhone'
   | 'money' | 'hospital' | 'bloodDonor'
   | 'rchHave' | 'rchNumber';
 
 interface Question {
   key: QuestionKey;
-  ttsKey: Parameters<typeof speak>[0];
+  ttsKey: Parameters<typeof speak>[0] | null; // null = use speakText with label directly
   label: string;
   placeholder: string;
   inputType: 'text' | 'tel' | 'yesno';
   required: boolean;
 }
 
-function buildQuestions(lang: ReturnType<typeof useApp>['lang']): Question[] {
+function isYes(val: string, lang: ReturnType<typeof useApp>['lang']): boolean {
+  const v = val.trim().toLowerCase();
+  return v === 'yes' || v === t('onb.yes', {}, lang).toLowerCase() || /^(हाँ|हां|हो|ஆம்|હા)$/i.test(val.trim());
+}
+
+function buildQuestions(lang: ReturnType<typeof useApp>['lang'], values: Record<QuestionKey, string>): Question[] {
   const ph = (en: string, hi: string, mr: string, gu: string, ta: string) =>
     lang === 'hi' ? hi : lang === 'mr' ? mr : lang === 'gu' ? gu : lang === 'ta' ? ta : en;
+  const cName = values.companionName.trim();
   return [
     { key: 'name', ttsKey: 'flow.ask.name', label: t('flow.ask.name', {}, lang), placeholder: ph('e.g. Sunita Devi', 'जैसे: सुनीता देवी', 'उदा: सुनीता देवी', 'દા.ત. સુનીતા દેવી', 'எ.கா. சுனிதா தேவி'), inputType: 'text', required: true },
     { key: 'phone', ttsKey: 'onb.ask.phone', label: t('onb.ask.phone', {}, lang), placeholder: ph('10-digit number', '10 अंकों का नंबर', '10 अंकी नंबर', '10 અંકનો નંબર', '10 இலக்க எண்'), inputType: 'tel', required: true },
     { key: 'pregnancy', ttsKey: 'onb.ask.pregnancy', label: t('onb.ask.pregnancy', {}, lang), placeholder: ph('e.g. 28 weeks', 'जैसे: 28 सप्ताह', 'उदा: 28 आठवडे', 'ઉ.દ.: 28 અઠવાડિયા', 'எ.கா.: 28 வாரங்கள்'), inputType: 'text', required: false },
     { key: 'transport', ttsKey: 'flow.ask.transport', label: t('flow.ask.transport', {}, lang), placeholder: ph('e.g. auto, husband\'s bike, ambulance', 'जैसे: ऑटो, पति की गाड़ी', 'उदा: रिक्षा, नवऱ्याची गाडी', 'ઉ.દ.: ઓટો, ખાનગી ગાડી', 'எ.கா.: ஆட்டோ, கணவர் வாகனம்'), inputType: 'text', required: false },
-    { key: 'companionName', ttsKey: 'flow.ask.companion', label: t('flow.ask.companion', {}, lang), placeholder: ph('Name of person', 'साथ जाने वाले का नाम', 'सोबत येणाऱ्याचे नाव', 'સાથે આવનારનું નામ', 'உடன் வருபவர் பெயர்'), inputType: 'text', required: false },
-    { key: 'companionRelation', ttsKey: 'onb.ask.companionRelation', label: t('onb.ask.companionRelation', {}, lang), placeholder: ph('e.g. husband, mother-in-law', 'जैसे: पति, सास', 'उदा: नवरा, सासू', 'ઉ.દ.: પતિ, સાસુ', 'எ.கா.: கணவர், மாமியார்'), inputType: 'text', required: false },
+    { key: 'companionName', ttsKey: 'onb.ask.companionName', label: t('onb.ask.companionName', {}, lang), placeholder: ph('e.g. Ramesh', 'जैसे: रमेश', 'उदा: रमेश', 'ઉ.દ.: રમેશ', 'எ.கா.: ரமேஷ்'), inputType: 'text', required: false },
+    { key: 'companionRelation', ttsKey: null, label: cName ? t('onb.ask.companionRelationNamed', { name: cName }, lang) : t('onb.ask.companionRelation', {}, lang), placeholder: ph('e.g. husband, mother-in-law', 'जैसे: पति, सास', 'उदा: नवरा, सासू', 'ઉ.દ.: પતિ, સાસુ', 'எ.கா.: கணவர், மாமியார்'), inputType: 'text', required: false },
+    { key: 'companionPhone', ttsKey: null, label: cName ? t('onb.ask.companionPhone', { name: cName }, lang) : ph('What is their phone number?', 'उनका फ़ोन नंबर क्या है?', 'त्यांचा फोन नंबर काय आहे?', 'તેઓનો ફોન નંબર શો છે?', 'அவர்களின் தொலைபேசி எண் என்ன?'), placeholder: ph('10-digit number', '10 अंकों का नंबर', '10 अंकी नंबर', '10 અંકનો નંબર', '10 இலக்க எண்'), inputType: 'tel', required: false },
     { key: 'money', ttsKey: 'flow.ask.money', label: t('flow.ask.money', {}, lang), placeholder: ph('e.g. savings, JSY scheme', 'जैसे: बचत, JSY योजना', 'उदा: बचत, JSY योजना', 'ઉ.દ.: બચત, JSY', 'எ.கா.: சேமிப்பு, JSY'), inputType: 'text', required: false },
     { key: 'hospital', ttsKey: 'flow.ask.hospital', label: t('flow.ask.hospital', {}, lang), placeholder: ph('e.g. District Hospital, PHC', 'जैसे: जिला अस्पताल', 'उदा: जिल्हा रुग्णालय', 'ઉ.દ.: જિલ્લા હોસ્પિટલ', 'எ.கா.: மாவட்ட மருத்துவமனை'), inputType: 'text', required: false },
     { key: 'bloodDonor', ttsKey: 'flow.ask.bloodDonor', label: t('flow.ask.bloodDonor', {}, lang), placeholder: ph('Name of donor', 'रक्तदाता का नाम', 'रक्तदात्याचे नाव', 'રક્તદાતાનું નામ', 'இரத்ததானி பெயர்'), inputType: 'text', required: false },
@@ -52,7 +59,7 @@ export function Onboarding() {
   const [mode, setMode] = useState<Mode>('intro');
   const [values, setValues] = useState<Record<QuestionKey, string>>({
     name: '', phone: '', pregnancy: '',
-    transport: '', companionName: '', companionRelation: '',
+    transport: '', companionName: '', companionRelation: '', companionPhone: '',
     money: '', hospital: '', bloodDonor: '',
     rchHave: '', rchNumber: '',
   });
@@ -61,7 +68,7 @@ export function Onboarding() {
   const [touched, setTouched] = useState(false);
   const runId = useRef(0);
 
-  const questions = buildQuestions(lang);
+  const questions = buildQuestions(lang, values);
   const q = questions[step];
   const val = values[q.key];
   const isLast = step === questions.length - 1;
@@ -74,7 +81,11 @@ export function Onboarding() {
     const id = runId.current;
     async function intro() {
       setMode('speaking');
-      await speak(q.ttsKey, lang);
+      if (q.ttsKey) {
+        await speak(q.ttsKey, lang);
+      } else {
+        await speakText(q.label, lang);
+      }
       if (runId.current !== id) return;
       setMode('asking');
     }
@@ -82,6 +93,17 @@ export function Onboarding() {
     return () => { runId.current += 1; cancelSpeech(); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step]);
+
+  function isValidAnswer(key: QuestionKey, text: string): boolean {
+    const t = text.trim();
+    if (!t) return false;
+    if (key === 'name') return t.length >= 2 && /\p{L}/u.test(t);
+    if (key === 'phone') return /\d{6,}/.test(t.replace(/\D/g, ''));
+    if (key === 'pregnancy') return /\d/.test(t);
+    if (key === 'rchHave') return /yes|no|हाँ|नहीं|हो|नाही|હા|ના|ஆம்|இல்லை/i.test(t);
+    if (key === 'rchNumber') return t.length >= 3;
+    return t.length >= 2; // transport, companion, money, hospital, bloodDonor
+  }
 
   async function startListening() {
     if (!isSupported) { setShowText(true); return; }
@@ -92,22 +114,44 @@ export function Onboarding() {
     const { text } = await listen(lang, setPartial);
     if (runId.current !== id) return;
     setPartial('');
-    if (text) setValues((v) => ({ ...v, [q.key]: text }));
-    setMode('asking');
+    if (!text) { setMode('asking'); return; }
+    setValues((v) => ({ ...v, [q.key]: text }));
+    if (isValidAnswer(q.key, text)) {
+      // Brief pause so the user sees their answer, then auto-advance
+      setMode('asking');
+      setTimeout(() => {
+        if (runId.current === id) advanceWithValue(q.key, text);
+      }, 800);
+    } else {
+      // Answer didn't look valid — show text input for correction
+      setMode('asking');
+      setShowText(true);
+    }
   }
 
   function setValue(v: string) {
     setValues((prev) => ({ ...prev, [q.key]: v }));
   }
 
+  function advanceWithValue(key: QuestionKey, val: string) {
+    // Used after voice input to advance with the freshly captured value
+    const updated = { ...values, [key]: val };
+    if (q.required && !updated[key].trim()) { setTouched(true); return; }
+    doAdvance(updated);
+  }
+
   function advance() {
     setTouched(true);
     if (q.required && !values[q.key].trim()) return;
+    doAdvance(values);
+  }
+
+  function doAdvance(vals: Record<QuestionKey, string>) {
     if (!isLast) {
       // Skip rchNumber if user said they don't have an RCH card
       const nextStep = step + 1;
       const nextKey = questions[nextStep]?.key;
-      if (nextKey === 'rchNumber' && values.rchHave.toLowerCase() !== 'yes' && values.rchHave !== t('onb.yes', {}, lang)) {
+      if (nextKey === 'rchNumber' && !isYes(vals.rchHave, lang)) {
         setStep(nextStep + 1 < questions.length ? nextStep + 1 : nextStep);
       } else {
         setStep(nextStep);
@@ -131,7 +175,7 @@ export function Onboarding() {
 
   function finish() {
     const v = values;
-    const companion = [v.companionName, v.companionRelation].filter(Boolean).join(' · ');
+    const companion = [v.companionName, v.companionRelation, v.companionPhone].filter(Boolean).join(' · ');
     const p = emptyPlan();
     if (v.transport) p.transport = { status: 'confirmed', value: v.transport };
     if (companion) p.companion = { status: 'confirmed', value: companion };
