@@ -2,7 +2,7 @@ import type { Language } from '../i18n';
 import { containsPhrase } from './match';
 
 const DANGER: Record<Language, string[]> = {
-  en: ['bleeding', 'blood', 'fit', 'convulsion', 'seizure', 'severe headache', 'vision blurred', 'blurred vision', 'swollen face', 'swelling face', 'not moving', 'baby not moving', 'no movement', 'high fever', 'very hot', 'burning fever', 'water broke', 'waters broke', 'fluid leaking', 'leaking fluid', 'unconscious', 'fainted', 'collapsed'],
+  en: ['bleeding', 'blood', 'fits', 'having a fit', 'had a fit', 'convulsion', 'convulsions', 'seizure', 'severe headache', 'vision blurred', 'blurred vision', 'swollen face', 'swelling face', 'not moving', 'baby not moving', 'no movement', 'high fever', 'very hot', 'burning fever', 'water broke', 'waters broke', 'fluid leaking', 'leaking fluid', 'unconscious', 'fainted', 'collapsed'],
   hi: ['खून', 'रक्त', 'दौरा', 'दौरे', 'तेज़ सिरदर्द', 'धुंधला', 'सूजन', 'हिल नहीं रहा', 'नहीं हिल रहा', 'तेज़ बुखार', 'पानी आ रहा', 'पानी आया', 'बेहोश', 'गिर गई'],
   mr: ['रक्त', 'रक्तस्राव', 'झटका', 'तीव्र डोकेदुखी', 'हलत नाही', 'अधिक ताप', 'पाणी सुटले', 'बेशुद्ध', 'कोसळले'],
   gu: ['લોહી', 'રક્ત', 'આંચકી', 'તીવ્ર માથાનો દુ:ખાવો', 'હલતું નથી', 'અધિક તાવ', 'પાણી આવ્યું', 'બેભાન', 'પડી ગઈ'],
@@ -53,3 +53,25 @@ export const isSosRequest = (t: string, l: Language = 'en') => check(t, l, SOS_R
 export const isMedicalQuestion = (t: string, l: Language = 'en') => check(t, l, MEDICAL);
 export const isLowMood = (t: string, l: Language = 'en') => check(t, l, LOW_MOOD);
 export const isSelfHarm = (t: string, l: Language = 'en') => check(t, l, SELF_HARM);
+
+// Words for "blood" are expected answers to the blood-donor question ("my brother will give blood"),
+// so they must not count as a danger sign there. "Bleeding" and every other danger phrase still do.
+const BLOOD_WORDS = ['blood', 'खून', 'रक्त', 'લોહી', 'રક્ત', 'இரத்தம்'];
+
+/** Text to run the safety rules on, for a given question. */
+export function safetyText(text: string, question?: string): string {
+  if (question !== 'bloodDonor') return text;
+  return BLOOD_WORDS.reduce((s, w) => s.replace(new RegExp(`(^|\\s)${w}(?=\\s|$|[.,!?।])`, 'giu'), '$1'), text);
+}
+
+export type SafetyMatch = 'danger' | 'sos' | 'selfHarm' | 'medical' | null;
+
+/** First safety rule that matches, most serious first. Rule-based only, never the LLM. */
+export function checkSafety(text: string, lang: Language = 'en', question?: string): SafetyMatch {
+  const s = safetyText(text, question);
+  if (isDangerSign(s, lang)) return 'danger';
+  if (isSosRequest(s, lang)) return 'sos';
+  if (isSelfHarm(s, lang)) return 'selfHarm';
+  if (isMedicalQuestion(s, lang)) return 'medical';
+  return null;
+}

@@ -3,14 +3,18 @@ import { useNavigate } from 'react-router-dom';
 import { useApp } from '../AppContext';
 import { Avatar } from '../components/Avatar';
 import { MicButton } from '../components/MicButton';
-import { t } from '../i18n';
+import { type Language, type TranslationKey, t } from '../i18n';
 import { isSupported, listen } from '../voice/recognition';
 import { cancelSpeech, speak, speakText } from '../voice/tts';
-import { saveDeviceMother, type MotherRecord } from '../lib/mothers';
+import { loadDeviceMother, saveDeviceMother, withAlert, type MotherRecord } from '../lib/mothers';
 import { emptyPlan } from '../birthplan/flow';
+import { monthFromWeeks, parseName, parsePregnancy, parseYesNo, weeksPregnant } from '../birthplan/answers';
+import { type FieldKind, normalizePhone, validateField } from '../birthplan/validate';
+import { checkSafety } from '../safety/rules';
 import { colors } from '../theme';
+import { DangerOverlay } from './DangerOverlay';
 
-type Mode = 'intro' | 'asking' | 'listening' | 'speaking' | 'done';
+type Mode = 'asking' | 'listening' | 'speaking' | 'confirming';
 
 type QuestionKey =
   | 'name' | 'phone' | 'pregnancy'
@@ -18,206 +22,305 @@ type QuestionKey =
   | 'money' | 'hospital' | 'bloodDonor'
   | 'rchHave' | 'rchNumber';
 
+type Values = Record<QuestionKey, string>;
+
 interface Question {
   key: QuestionKey;
-  ttsKey: Parameters<typeof speak>[0] | null; // null = use speakText with label directly
+  ttsKey: TranslationKey | null; // null = speak the label text directly
   label: string;
+  hint?: string;
   placeholder: string;
+  kind: FieldKind;
   inputType: 'text' | 'tel' | 'yesno';
   required: boolean;
 }
 
-function isYes(val: string, lang: ReturnType<typeof useApp>['lang']): boolean {
-  const v = val.trim().toLowerCase();
-  return v === 'yes' || v === t('onb.yes', {}, lang).toLowerCase() || /^(हाँ|हां|हो|ஆம்|હા)$/i.test(val.trim());
-}
+const EMPTY: Values = {
+  name: '', phone: '', pregnancy: '',
+  transport: '', companionName: '', companionRelation: '', companionPhone: '',
+  money: '', hospital: '', bloodDonor: '',
+  rchHave: '', rchNumber: '',
+};
 
-function buildQuestions(lang: ReturnType<typeof useApp>['lang'], values: Record<QuestionKey, string>): Question[] {
+function buildQuestions(lang: Language, values: Values): Question[] {
   const ph = (en: string, hi: string, mr: string, gu: string, ta: string) =>
     lang === 'hi' ? hi : lang === 'mr' ? mr : lang === 'gu' ? gu : lang === 'ta' ? ta : en;
   const cName = values.companionName.trim();
+  const phonePh = ph('10-digit number', '10 अंकों का नंबर', '10 अंकी नंबर', '10 અંકનો નંબર', '10 இலக்க எண்');
   return [
-    { key: 'name', ttsKey: 'flow.ask.name', label: t('flow.ask.name', {}, lang), placeholder: ph('e.g. Sunita Devi', 'जैसे: सुनीता देवी', 'उदा: सुनीता देवी', 'દા.ત. સુનીતા દેવી', 'எ.கா. சுனிதா தேவி'), inputType: 'text', required: true },
-    { key: 'phone', ttsKey: 'onb.ask.phone', label: t('onb.ask.phone', {}, lang), placeholder: ph('10-digit number', '10 अंकों का नंबर', '10 अंकी नंबर', '10 અંકનો નંબર', '10 இலக்க எண்'), inputType: 'tel', required: true },
-    { key: 'pregnancy', ttsKey: 'onb.ask.pregnancy', label: t('onb.ask.pregnancy', {}, lang), placeholder: ph('e.g. 28 weeks', 'जैसे: 28 सप्ताह', 'उदा: 28 आठवडे', 'ઉ.દ.: 28 અઠવાડિયા', 'எ.கா.: 28 வாரங்கள்'), inputType: 'text', required: false },
-    { key: 'transport', ttsKey: 'flow.ask.transport', label: t('flow.ask.transport', {}, lang), placeholder: ph('e.g. auto, husband\'s bike, ambulance', 'जैसे: ऑटो, पति की गाड़ी', 'उदा: रिक्षा, नवऱ्याची गाडी', 'ઉ.દ.: ઓટો, ખાનગી ગાડી', 'எ.கா.: ஆட்டோ, கணவர் வாகனம்'), inputType: 'text', required: false },
-    { key: 'companionName', ttsKey: 'onb.ask.companionName', label: t('onb.ask.companionName', {}, lang), placeholder: ph('e.g. Ramesh', 'जैसे: रमेश', 'उदा: रमेश', 'ઉ.દ.: રમેશ', 'எ.கா.: ரமேஷ்'), inputType: 'text', required: false },
-    { key: 'companionRelation', ttsKey: null, label: cName ? t('onb.ask.companionRelationNamed', { name: cName }, lang) : t('onb.ask.companionRelation', {}, lang), placeholder: ph('e.g. husband, mother-in-law', 'जैसे: पति, सास', 'उदा: नवरा, सासू', 'ઉ.દ.: પતિ, સાસુ', 'எ.கா.: கணவர், மாமியார்'), inputType: 'text', required: false },
-    { key: 'companionPhone', ttsKey: null, label: cName ? t('onb.ask.companionPhone', { name: cName }, lang) : ph('What is their phone number?', 'उनका फ़ोन नंबर क्या है?', 'त्यांचा फोन नंबर काय आहे?', 'તેઓનો ફોન નંબર શો છે?', 'அவர்களின் தொலைபேசி எண் என்ன?'), placeholder: ph('10-digit number', '10 अंकों का नंबर', '10 अंकी नंबर', '10 અંકનો નંબર', '10 இலக்க எண்'), inputType: 'tel', required: false },
-    { key: 'money', ttsKey: 'flow.ask.money', label: t('flow.ask.money', {}, lang), placeholder: ph('e.g. savings, JSY scheme', 'जैसे: बचत, JSY योजना', 'उदा: बचत, JSY योजना', 'ઉ.દ.: બચત, JSY', 'எ.கா.: சேமிப்பு, JSY'), inputType: 'text', required: false },
-    { key: 'hospital', ttsKey: 'flow.ask.hospital', label: t('flow.ask.hospital', {}, lang), placeholder: ph('e.g. District Hospital, PHC', 'जैसे: जिला अस्पताल', 'उदा: जिल्हा रुग्णालय', 'ઉ.દ.: જિલ્લા હોસ્પિટલ', 'எ.கா.: மாவட்ட மருத்துவமனை'), inputType: 'text', required: false },
-    { key: 'bloodDonor', ttsKey: 'flow.ask.bloodDonor', label: t('flow.ask.bloodDonor', {}, lang), placeholder: ph('Name of donor', 'रक्तदाता का नाम', 'रक्तदात्याचे नाव', 'રક્તદાતાનું નામ', 'இரத்ததானி பெயர்'), inputType: 'text', required: false },
-    { key: 'rchHave', ttsKey: 'onb.ask.rchHave', label: t('onb.ask.rchHave', {}, lang), placeholder: '', inputType: 'yesno', required: false },
-    { key: 'rchNumber', ttsKey: 'onb.ask.rchNumber', label: t('onb.ask.rchNumber', {}, lang), placeholder: ph('e.g. MH123456789', 'जैसे: MH123456789', 'उदा: MH123456789', 'ઉ.દ.: MH123456789', 'எ.கா.: MH123456789'), inputType: 'text', required: false },
+    { key: 'name', ttsKey: 'flow.ask.name', label: t('flow.ask.name', {}, lang), placeholder: ph('e.g. Sunita Devi', 'जैसे: सुनीता देवी', 'उदा: सुनीता देवी', 'દા.ત. સુનીતા દેવી', 'எ.கா. சுனிதா தேவி'), kind: 'name', inputType: 'text', required: true },
+    { key: 'phone', ttsKey: 'onb.ask.phone', label: t('onb.ask.phone', {}, lang), placeholder: phonePh, kind: 'phone', inputType: 'tel', required: true },
+    { key: 'pregnancy', ttsKey: 'flow.ask.pregnancy', label: t('flow.ask.pregnancy', {}, lang), placeholder: ph('e.g. 7th month', 'जैसे: सातवाँ महीना', 'उदा: सातवा महिना', 'દા.ત. સાતમો મહિનો', 'எ.கா. ஏழாம் மாதம்'), kind: 'pregnancy', inputType: 'text', required: false },
+    { key: 'transport', ttsKey: 'flow.ask.transport', label: t('flow.ask.transport', {}, lang), placeholder: ph('e.g. auto, husband\'s bike, ambulance', 'जैसे: ऑटो, पति की गाड़ी', 'उदा: रिक्षा, नवऱ्याची गाडी', 'ઉ.દ.: ઓટો, ખાનગી ગાડી', 'எ.கா.: ஆட்டோ, கணவர் வாகனம்'), kind: 'text', inputType: 'text', required: false },
+    { key: 'companionName', ttsKey: 'onb.ask.companionName', label: t('onb.ask.companionName', {}, lang), placeholder: ph('e.g. Ramesh', 'जैसे: रमेश', 'उदा: रमेश', 'ઉ.દ.: રમેશ', 'எ.கா.: ரமேஷ்'), kind: 'name', inputType: 'text', required: false },
+    { key: 'companionRelation', ttsKey: null, label: cName ? t('onb.ask.companionRelationNamed', { name: cName }, lang) : t('onb.ask.companionRelation', {}, lang), placeholder: ph('e.g. husband, mother-in-law', 'जैसे: पति, सास', 'उदा: नवरा, सासू', 'ઉ.દ.: પતિ, સાસુ', 'எ.கா.: கணவர், மாமியார்'), kind: 'text', inputType: 'text', required: false },
+    { key: 'companionPhone', ttsKey: null, label: cName ? t('onb.ask.companionPhone', { name: cName }, lang) : ph('What is their phone number?', 'उनका फ़ोन नंबर क्या है?', 'त्यांचा फोन नंबर काय आहे?', 'તેઓનો ફોન નંબર શો છે?', 'அவர்களின் தொலைபேசி எண் என்ன?'), placeholder: phonePh, kind: 'phone', inputType: 'tel', required: false },
+    { key: 'money', ttsKey: 'flow.ask.money', label: t('flow.ask.money', {}, lang), placeholder: ph('e.g. savings, JSY scheme', 'जैसे: बचत, JSY योजना', 'उदा: बचत, JSY योजना', 'ઉ.દ.: બચત, JSY', 'எ.கா.: சேமிப்பு, JSY'), kind: 'text', inputType: 'text', required: false },
+    { key: 'hospital', ttsKey: 'flow.ask.hospital', label: t('flow.ask.hospital', {}, lang), placeholder: ph('e.g. District Hospital, PHC', 'जैसे: जिला अस्पताल', 'उदा: जिल्हा रुग्णालय', 'ઉ.દ.: જિલ્લા હોસ્પિટલ', 'எ.கா.: மாவட்ட மருத்துவமனை'), kind: 'text', inputType: 'text', required: false },
+    { key: 'bloodDonor', ttsKey: 'flow.ask.bloodDonor', label: t('flow.ask.bloodDonor', {}, lang), hint: t('onb.why.bloodDonor', {}, lang), placeholder: ph('Name of donor', 'रक्तदाता का नाम', 'रक्तदात्याचे नाव', 'રક્તદાતાનું નામ', 'இரத்ததானி பெயர்'), kind: 'text', inputType: 'text', required: false },
+    { key: 'rchHave', ttsKey: 'onb.ask.rchHave', label: t('onb.ask.rchHave', {}, lang), placeholder: '', kind: 'yesno', inputType: 'yesno', required: false },
+    { key: 'rchNumber', ttsKey: 'onb.ask.rchNumber', label: t('onb.ask.rchNumber', {}, lang), placeholder: ph('e.g. 123456789012', 'जैसे: 123456789012', 'उदा: 123456789012', 'ઉ.દ.: 123456789012', 'எ.கா. 123456789012'), kind: 'rch', inputType: 'text', required: false },
   ];
+}
+
+/** Questions that apply given the answers so far: no companion details without a companion, no RCH number without a card. */
+function visibleQuestions(all: Question[], values: Values): Question[] {
+  return all.filter((q) => {
+    if (q.key === 'companionRelation' || q.key === 'companionPhone') return !!values.companionName.trim();
+    if (q.key === 'rchNumber') return parseYesNo(values.rchHave) === 'yes';
+    return true;
+  });
+}
+
+function buildMother(v: Values, prev: MotherRecord | null): MotherRecord {
+  const relation = v.companionRelation.trim();
+  const companion = v.companionName.trim() ? `${v.companionName.trim()}${relation ? ` (${relation})` : ''}` : '';
+  const p = emptyPlan();
+  if (v.transport.trim()) p.transport = { status: 'confirmed', value: v.transport.trim() };
+  if (companion) p.companion = { status: 'confirmed', value: companion };
+  if (v.money.trim()) p.money = { status: 'confirmed', value: v.money.trim() };
+  if (v.hospital.trim()) p.hospital = { status: 'confirmed', value: v.hospital.trim() };
+  if (v.bloodDonor.trim()) p.bloodDonor = { status: 'confirmed', value: v.bloodDonor.trim() };
+  const preg = parsePregnancy(v.pregnancy);
+  const rchNumber = parseYesNo(v.rchHave) === 'yes' ? v.rchNumber.trim() : '';
+
+  return {
+    id: prev?.id ?? 'device-' + Date.now(),
+    name: parseName(v.name) ?? prev?.name ?? 'Mother',
+    village: prev?.village ?? '',
+    phone: normalizePhone(v.phone) ?? undefined,
+    rchNumber: rchNumber || undefined,
+    companionName: v.companionName.trim() || undefined,
+    companionPhone: normalizePhone(v.companionPhone) ?? undefined,
+    weeksPregnant: preg ? weeksPregnant(preg) : null,
+    plan: p,
+    flags: {
+      urgent: prev?.flags.urgent ?? false,
+      sos: prev?.flags.sos ?? false,
+      needsVisit: prev?.flags.needsVisit ?? false,
+      rchMissing: !rchNumber,
+      noTransport: !v.transport.trim(),
+      askedMedical: prev?.flags.askedMedical ?? false,
+      planNeedsReview: false,
+    },
+    alert: prev?.alert,
+    location: prev?.location,
+    updatedAt: new Date().toISOString(),
+    thisDevice: true,
+  };
+}
+
+/** How an answer is read back to the mother before it is saved. */
+function readback(q: Question, text: string, lang: Language): string {
+  if (q.kind === 'pregnancy') {
+    const p = parsePregnancy(text);
+    if (p) {
+      const weeks = weeksPregnant(p);
+      return t('onb.pregnancyReadback', { month: p.unit === 'month' ? p.value : monthFromWeeks(weeks), weeks }, lang);
+    }
+  }
+  if (q.kind === 'phone') {
+    const d = normalizePhone(text);
+    if (d) return `${d.slice(0, 5)} ${d.slice(5)}`;
+  }
+  if (q.kind === 'yesno') {
+    const yn = parseYesNo(text);
+    if (yn !== 'unclear') return t(yn === 'yes' ? 'onb.yes' : 'onb.no', {}, lang);
+  }
+  return text.trim();
 }
 
 export function Onboarding() {
   const nav = useNavigate();
   const { lang } = useApp();
-  const [step, setStep] = useState(0);
-  const [mode, setMode] = useState<Mode>('intro');
-  const [values, setValues] = useState<Record<QuestionKey, string>>({
-    name: '', phone: '', pregnancy: '',
-    transport: '', companionName: '', companionRelation: '', companionPhone: '',
-    money: '', hospital: '', bloodDonor: '',
-    rchHave: '', rchNumber: '',
-  });
-  const [showText, setShowText] = useState(!isSupported);
+  const [values, setValues] = useState<Values>(EMPTY);
+  const [stepKey, setStepKey] = useState<QuestionKey>('name');
+  const [mode, setMode] = useState<Mode>('asking');
+  // Once the mother chooses to type, keep the text box open on every question.
+  const [preferText, setPreferText] = useState(!isSupported);
   const [partial, setPartial] = useState('');
-  const [touched, setTouched] = useState(false);
+  const [error, setError] = useState<TranslationKey | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [candidate, setCandidate] = useState('');
+  const [danger, setDanger] = useState(false);
   const runId = useRef(0);
+  const motherRef = useRef<MotherRecord | null>(loadDeviceMother());
 
-  const questions = buildQuestions(lang, values);
-  const q = questions[step];
+  const all = buildQuestions(lang, values);
+  const visible = visibleQuestions(all, values);
+  const idx = Math.max(0, visible.findIndex((q) => q.key === stepKey));
+  const q = visible[idx];
   const val = values[q.key];
-  const isLast = step === questions.length - 1;
-  const missingRequired = q.required && !val.trim();
+  const isLast = idx === visible.length - 1;
+  const showText = preferText && q.inputType !== 'yesno' && mode !== 'confirming';
 
   useEffect(() => {
-    setTouched(false);
-    if (q.inputType === 'yesno') setShowText(true);
+    setError(null);
+    setNotice(null);
+    setCandidate('');
     runId.current += 1;
     const id = runId.current;
     async function intro() {
       setMode('speaking');
-      if (q.ttsKey) {
-        await speak(q.ttsKey, lang);
-      } else {
-        await speakText(q.label, lang);
-      }
+      if (q.ttsKey) await speak(q.ttsKey, lang);
+      else await speakText(q.label, lang);
       if (runId.current !== id) return;
       setMode('asking');
     }
     void intro();
     return () => { runId.current += 1; cancelSpeech(); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step]);
+  }, [stepKey]);
 
-  function isValidAnswer(key: QuestionKey, text: string): boolean {
-    const t = text.trim();
-    if (!t) return false;
-    if (key === 'name') return t.length >= 2 && /\p{L}/u.test(t);
-    if (key === 'phone') return /\d{6,}/.test(t.replace(/\D/g, ''));
-    if (key === 'pregnancy') return /\d/.test(t);
-    if (key === 'rchHave') return /yes|no|हाँ|नहीं|हो|नाही|હા|ના|ஆம்|இல்லை/i.test(t);
-    if (key === 'rchNumber') return t.length >= 3;
-    return t.length >= 2; // transport, companion, money, hospital, bloodDonor
+  function setValue(v: string) {
+    setError(null);
+    setValues((prev) => ({ ...prev, [q.key]: v }));
+  }
+
+  function saveMother(v: Values, update?: (m: MotherRecord) => MotherRecord): MotherRecord {
+    let m = buildMother(v, motherRef.current);
+    if (update) m = update(m);
+    motherRef.current = m;
+    saveDeviceMother(m);
+    return m;
+  }
+
+  async function say(text: string) {
+    setNotice(text);
+    setMode('speaking');
+    await speakText(text, lang);
+    setMode('asking');
+  }
+
+  /**
+   * Safety rules run on every answer, spoken or typed, before anything else.
+   * Returns true when the answer was handled as a safety event and must not be saved.
+   */
+  function handleSafety(text: string): boolean {
+    const match = checkSafety(text, lang, q.key);
+    if (!match) return false;
+    if (match === 'danger') {
+      cancelSpeech();
+      saveMother(values, (m) => withAlert(m, 'danger', text));
+      setDanger(true);
+      void speak('safety.dangerSigns', lang, { number: '108' });
+      return true;
+    }
+    if (match === 'sos') {
+      saveMother(values);
+      nav('/sos');
+      return true;
+    }
+    if (match === 'selfHarm') {
+      saveMother(values, (m) => withAlert(m, 'selfHarm', text));
+      void say(t('flow.lowMood', {}, lang));
+      return true;
+    }
+    // A medicine question: never answer it, tell the ASHA instead.
+    saveMother(values, (m) => ({ ...m, flags: { ...m.flags, askedMedical: true } }));
+    void say(t('flow.medical', {}, lang));
+    return true;
+  }
+
+  function goTo(nextValues: Values, direction: 1 | -1) {
+    const vis = visibleQuestions(buildQuestions(lang, nextValues), nextValues);
+    const i = vis.findIndex((x) => x.key === q.key);
+    const next = vis[i + direction];
+    if (next) setStepKey(next.key);
+    else if (direction === 1) finish(nextValues);
+    else nav('/meet');
+  }
+
+  /** Check and save one answer, then move on. Empty optional answers count as a skip. */
+  function submit(text: string) {
+    const v = text.trim();
+    if (!v) {
+      if (q.required) { setError('onb.required'); return; }
+      goTo({ ...values, [q.key]: '' }, 1);
+      return;
+    }
+    if (handleSafety(v)) return;
+    const err = validateField(q.kind, v);
+    if (err) {
+      setError(err);
+      setValues((prev) => ({ ...prev, [q.key]: v }));
+      return;
+    }
+    const nextValues = { ...values, [q.key]: q.kind === 'yesno' ? parseYesNo(v) : v };
+    setValues(nextValues);
+    goTo(nextValues, 1);
   }
 
   async function startListening() {
-    if (!isSupported) { setShowText(true); return; }
+    if (!isSupported) { setPreferText(true); return; }
     runId.current += 1;
     const id = runId.current;
+    setError(null);
+    setNotice(null);
     setMode('listening');
     setPartial('');
     const { text } = await listen(lang, setPartial);
     if (runId.current !== id) return;
     setPartial('');
     if (!text) { setMode('asking'); return; }
-    setValues((v) => ({ ...v, [q.key]: text }));
-    if (isValidAnswer(q.key, text)) {
-      // Brief pause so the user sees their answer, then auto-advance
+    if (handleSafety(text)) return;
+    const err = validateField(q.kind, text);
+    if (err) {
+      // Show what was heard so she (or whoever is helping) can correct it.
+      setValues((prev) => ({ ...prev, [q.key]: text }));
+      setError(err);
+      setPreferText(true);
       setMode('asking');
-      setTimeout(() => {
-        if (runId.current === id) advanceWithValue(q.key, text);
-      }, 800);
-    } else {
-      // Answer didn't look valid — show text input for correction
-      setMode('asking');
-      setShowText(true);
+      return;
     }
+    // Speech has no reliable confidence score, so every voice answer is read back before it is saved.
+    setCandidate(text);
+    setMode('confirming');
+    await speak('onb.confirm.say', lang, { value: readback(q, text, lang) });
   }
 
-  function setValue(v: string) {
-    setValues((prev) => ({ ...prev, [q.key]: v }));
+  function confirmCandidate() {
+    cancelSpeech();
+    setMode('asking');
+    submit(candidate);
   }
 
-  function advanceWithValue(key: QuestionKey, val: string) {
-    // Used after voice input to advance with the freshly captured value
-    const updated = { ...values, [key]: val };
-    if (q.required && !updated[key].trim()) { setTouched(true); return; }
-    doAdvance(updated);
-  }
-
-  function advance() {
-    setTouched(true);
-    if (q.required && !values[q.key].trim()) return;
-    doAdvance(values);
-  }
-
-  function doAdvance(vals: Record<QuestionKey, string>) {
-    if (!isLast) {
-      // Skip rchNumber if user said they don't have an RCH card
-      const nextStep = step + 1;
-      const nextKey = questions[nextStep]?.key;
-      if (nextKey === 'rchNumber' && !isYes(vals.rchHave, lang)) {
-        setStep(nextStep + 1 < questions.length ? nextStep + 1 : nextStep);
-      } else {
-        setStep(nextStep);
-      }
-      const nq = questions[step + 1];
-      setShowText(!isSupported || nq?.inputType === 'yesno');
-    } else {
-      finish();
-    }
+  function retry() {
+    cancelSpeech();
+    setCandidate('');
+    void startListening();
   }
 
   function skip() {
-    if (q.required) return; // can't skip mandatory fields
-    if (!isLast) {
-      const nextStep = step + 1;
-      const nq = questions[nextStep];
-      setStep(nextStep);
-      setShowText(!isSupported || nq?.inputType === 'yesno');
-    } else finish();
+    if (q.required) return;
+    goTo({ ...values, [q.key]: '' }, 1);
   }
 
-  function finish() {
-    const v = values;
-    const companion = [v.companionName, v.companionRelation, v.companionPhone].filter(Boolean).join(' · ');
-    const p = emptyPlan();
-    if (v.transport) p.transport = { status: 'confirmed', value: v.transport };
-    if (companion) p.companion = { status: 'confirmed', value: companion };
-    if (v.money) p.money = { status: 'confirmed', value: v.money };
-    if (v.hospital) p.hospital = { status: 'confirmed', value: v.hospital };
-    if (v.bloodDonor) p.bloodDonor = { status: 'confirmed', value: v.bloodDonor };
+  function back() {
+    cancelSpeech();
+    goTo(values, -1);
+  }
 
-    const mother: MotherRecord = {
-      id: 'device-' + Date.now(),
-      name: v.name || 'Mother',
-      village: 'Unknown',
-      phone: v.phone || undefined,
-      rchNumber: v.rchNumber || undefined,
-      weeksPregnant: parsePregnancyWeeks(v.pregnancy),
-      plan: p,
-      flags: {
-        urgent: false, sos: false,
-        needsVisit: false, rchMissing: !v.name,
-        noTransport: !v.transport, askedMedical: false, planNeedsReview: false,
-      },
-      updatedAt: new Date().toISOString(),
-      thisDevice: true,
-    };
-    saveDeviceMother(mother);
+  function finish(v: Values) {
+    saveMother(v);
     nav('/home');
   }
 
   const avatarState = mode === 'speaking' ? 'speaking' : mode === 'listening' ? 'listening' : 'welcoming';
-  const showError = touched && missingRequired;
 
   return (
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: '4px 20px 22px', background: 'linear-gradient(#FFF7EE,#FCEBDA)', position: 'relative', animation: 'jnIn 0.3s ease both' }}>
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 44 }}>
-        <button onClick={() => step > 0 ? (setStep(step - 1), setShowText(!isSupported)) : nav('/meet')} style={{ width: 40, height: 40, borderRadius: '50%', border: 'none', background: '#fff', cursor: 'pointer', fontSize: 20, color: colors.navy, boxShadow: '0 2px 8px rgba(12,45,85,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>‹</button>
+        <button onClick={back} aria-label="Back" style={{ width: 40, height: 40, borderRadius: '50%', border: 'none', background: '#fff', cursor: 'pointer', fontSize: 20, color: colors.navy, boxShadow: '0 2px 8px rgba(12,45,85,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>‹</button>
         <div style={{ textAlign: 'center' }}>
           <div style={{ fontFamily: 'Mukta', fontSize: 16, fontWeight: 600, color: colors.navy }}>{t('onb.title', {}, lang)}</div>
           <div style={{ display: 'flex', gap: 4, alignItems: 'center', justifyContent: 'center', marginTop: 4 }}>
-            {questions.map((_, i) => (
-              <span key={i} style={{ width: i === step ? 18 : 6, height: 6, borderRadius: 3, background: i <= step ? colors.navy : colors.creamBorder, transition: 'all 0.3s' }} />
+            {visible.map((_, i) => (
+              <span key={i} style={{ width: i === idx ? 18 : 6, height: 6, borderRadius: 3, background: i <= idx ? colors.navy : colors.creamBorder, transition: 'all 0.3s' }} />
             ))}
           </div>
+          <div style={{ fontFamily: 'Mukta', fontSize: 11, color: colors.textMuted, marginTop: 2 }}>{t('onb.progress', { n: idx + 1, total: visible.length }, lang)}</div>
         </div>
         {!q.required ? (
           <button onClick={skip} style={{ border: 'none', background: 'none', cursor: 'pointer', fontFamily: 'Mukta', fontSize: 13, color: colors.textMuted }}>{t('onb.skip', {}, lang)}</button>
@@ -227,79 +330,89 @@ export function Onboarding() {
       </div>
 
       {/* Avatar + question */}
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, marginTop: 18 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, marginTop: 14 }}>
         <Avatar state={avatarState} size={100} />
         <div style={{ background: '#fff', borderRadius: '18px 18px 18px 4px', padding: '12px 16px', boxShadow: '0 4px 14px rgba(12,45,85,0.06)', textAlign: 'center', animation: 'jnRise 0.3s ease both' }}>
           <div style={{ fontFamily: 'Mukta', fontSize: 17, fontWeight: 600, color: colors.navy, lineHeight: 1.4 }}>{q.label}</div>
-          {q.required && <div style={{ fontFamily: 'Mukta', fontSize: 11, color: colors.saffron, marginTop: 2 }}>★ Required</div>}
+          {q.hint && <div style={{ fontFamily: 'Mukta', fontSize: 13, color: colors.textMuted, lineHeight: 1.4, marginTop: 4 }}>{q.hint}</div>}
+          {q.required && <div style={{ fontFamily: 'Mukta', fontSize: 11, color: colors.saffron, marginTop: 2 }}>{t('onb.requiredMark', {}, lang)}</div>}
         </div>
+        {notice && (
+          <div role="status" style={{ background: colors.orangeLight, borderRadius: 14, padding: '10px 14px', fontFamily: 'Mukta', fontSize: 14, lineHeight: 1.4, color: colors.saffronDeep, textAlign: 'center' }}>{notice}</div>
+        )}
       </div>
 
       {/* Partial transcript */}
       {partial && <div style={{ marginTop: 10, textAlign: 'center', fontFamily: 'Mukta', fontSize: 14, color: colors.text, opacity: 0.7 }}>{partial}</div>}
 
-      {/* Answer value */}
-      {val && !showText && <div style={{ marginTop: 10, textAlign: 'center', fontFamily: 'Mukta', fontSize: 16, fontWeight: 600, color: colors.navy }}>{val}</div>}
+      {/* Answer heard by voice, before typing is chosen */}
+      {val && !showText && mode !== 'confirming' && q.inputType !== 'yesno' && (
+        <div style={{ marginTop: 10, textAlign: 'center', fontFamily: 'Mukta', fontSize: 16, fontWeight: 600, color: colors.navy }}>{val}</div>
+      )}
 
       {/* Controls */}
       <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
-        {!showText && (
+        {mode === 'confirming' ? (
+          <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div style={{ textAlign: 'center', fontFamily: 'Mukta', fontSize: 14, color: colors.textMuted }}>{t('onb.confirm.title', {}, lang)}</div>
+            <div style={{ textAlign: 'center', fontFamily: 'Mukta', fontSize: 20, fontWeight: 700, color: colors.navy, background: '#fff', borderRadius: 16, padding: '12px 14px' }}>{readback(q, candidate, lang)}</div>
+            <div style={{ display: 'flex', gap: 12 }}>
+              <button onClick={retry} style={{ flex: 1, height: 64, border: `2px solid ${colors.creamDeep}`, borderRadius: 32, background: '#fff', color: colors.navy, fontFamily: 'Mukta', fontSize: 17, fontWeight: 600, cursor: 'pointer' }}>{t('onb.confirm.again', {}, lang)}</button>
+              <button onClick={confirmCandidate} style={{ flex: 1, height: 64, border: 'none', borderRadius: 32, background: colors.green, color: '#fff', fontFamily: 'Mukta', fontSize: 17, fontWeight: 600, cursor: 'pointer', boxShadow: '0 8px 18px rgba(35,122,35,0.28)' }}>{t('onb.confirm.yes', {}, lang)}</button>
+            </div>
+          </div>
+        ) : (
           <>
-            <div style={{ fontFamily: 'Mukta', fontSize: 13, color: colors.textMuted }}>{mode === 'listening' ? t('talk.listening', {}, lang) : t('onb.hint', {}, lang)}</div>
-            <MicButton state={mode === 'listening' ? 'listening' : mode === 'speaking' ? 'speaking' : 'idle'} onPress={startListening} />
-            <button onClick={() => setShowText(true)} style={{ border: 'none', background: 'none', cursor: 'pointer', fontFamily: 'Mukta', fontSize: 13, color: colors.saffron, textDecoration: 'underline' }}>{t('onb.typeInstead', {}, lang)}</button>
+            {!showText && (
+              <>
+                <div style={{ fontFamily: 'Mukta', fontSize: 13, color: colors.textMuted }}>{mode === 'listening' ? t('talk.listening', {}, lang) : t('onb.hint', {}, lang)}</div>
+                <MicButton state={mode === 'listening' ? 'listening' : mode === 'speaking' ? 'speaking' : 'idle'} onPress={startListening} />
+                {q.inputType !== 'yesno' && (
+                  <button onClick={() => setPreferText(true)} style={{ border: 'none', background: 'none', cursor: 'pointer', fontFamily: 'Mukta', fontSize: 13, color: colors.saffron, textDecoration: 'underline' }}>{t('onb.typeInstead', {}, lang)}</button>
+                )}
+              </>
+            )}
+
+            {q.inputType === 'yesno' && (
+              <div style={{ display: 'flex', gap: 12, width: '100%' }}>
+                {(['yes', 'no'] as const).map((opt) => {
+                  const active = parseYesNo(val) === opt;
+                  return (
+                    <button key={opt} onClick={() => setValue(opt)} style={{ flex: 1, height: 64, border: `2px solid ${active ? colors.green : colors.creamDeep}`, borderRadius: 32, background: active ? colors.greenLight : '#fff', color: active ? colors.green : colors.navy, fontFamily: 'Mukta', fontSize: 17, fontWeight: 600, cursor: 'pointer', transition: 'all 0.2s' }}>
+                      {t(opt === 'yes' ? 'onb.yes' : 'onb.no', {}, lang)}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {showText && (
+              <input
+                autoFocus
+                value={val}
+                onChange={(e) => setValue(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && submit(val)}
+                placeholder={q.placeholder}
+                type={q.inputType}
+                inputMode={q.inputType === 'tel' ? 'tel' : 'text'}
+                aria-invalid={!!error}
+                style={{ width: '100%', height: 54, borderRadius: 16, border: `1.5px solid ${error ? colors.red : colors.creamDeep}`, padding: '0 16px', fontFamily: 'Mukta', fontSize: 17, color: colors.navy, background: '#fff', outline: 'none', boxSizing: 'border-box' }}
+              />
+            )}
+            {error && (
+              <div role="alert" style={{ width: '100%', fontFamily: 'Mukta', fontSize: 13, color: colors.redText, paddingLeft: 4 }}>{t(error, {}, lang)}</div>
+            )}
+
+            <button
+              onClick={() => submit(val)}
+              style={{ width: '100%', height: 64, border: 'none', borderRadius: 32, background: colors.green, color: '#fff', fontFamily: 'Mukta', fontSize: 17, fontWeight: 600, cursor: 'pointer', boxShadow: '0 8px 18px rgba(35,122,35,0.28)', transition: 'all 0.2s' }}>
+              {isLast ? t('onb.finish', {}, lang) : t('onb.next', {}, lang)}
+            </button>
           </>
         )}
-
-        {showText && q.inputType === 'yesno' && (
-          <div style={{ display: 'flex', gap: 12, width: '100%' }}>
-            {(['yes', 'no'] as const).map((opt) => {
-              const label = opt === 'yes' ? t('onb.yes', {}, lang) : t('onb.no', {}, lang);
-              const active = val.toLowerCase() === opt || val === label;
-              return (
-                <button key={opt} onClick={() => { setValue(opt); }} style={{ flex: 1, height: 54, border: `2px solid ${active ? colors.green : colors.creamDeep}`, borderRadius: 27, background: active ? colors.greenLight : '#fff', color: active ? colors.green : colors.navy, fontFamily: 'Mukta', fontSize: 17, fontWeight: 600, cursor: 'pointer', transition: 'all 0.2s' }}>
-                  {label}
-                </button>
-              );
-            })}
-          </div>
-        )}
-
-        {showText && q.inputType !== 'yesno' && (
-          <div style={{ width: '100%' }}>
-            <input
-              autoFocus
-              value={val}
-              onChange={(e) => setValue(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && advance()}
-              placeholder={q.placeholder}
-              type={q.inputType}
-              style={{ width: '100%', height: 50, borderRadius: 16, border: `1.5px solid ${showError ? colors.red : colors.creamDeep}`, padding: '0 16px', fontFamily: 'Mukta', fontSize: 16, color: colors.navy, background: '#fff', outline: 'none', boxSizing: 'border-box' }}
-            />
-            {showError && (
-              <div style={{ fontFamily: 'Mukta', fontSize: 12, color: colors.red, marginTop: 4, paddingLeft: 4 }}>{t('onb.required', {}, lang)}</div>
-            )}
-          </div>
-        )}
-
-        <button
-          onClick={advance}
-          disabled={showError}
-          style={{ width: '100%', height: 54, border: 'none', borderRadius: 27, background: (touched && missingRequired) ? colors.creamBorder : colors.green, color: (touched && missingRequired) ? colors.textMuted : '#fff', fontFamily: 'Mukta', fontSize: 17, fontWeight: 600, cursor: (touched && missingRequired) ? 'not-allowed' : 'pointer', boxShadow: (touched && missingRequired) ? 'none' : '0 8px 18px rgba(35,122,35,0.28)', transition: 'all 0.2s' }}>
-          {isLast ? t('onb.finish', {}, lang) : t('onb.next', {}, lang)}
-        </button>
       </div>
+
+      {danger && <DangerOverlay name={parseName(values.name)} onClose={() => setDanger(false)} />}
     </div>
   );
-}
-
-function parsePregnancyWeeks(text: string): number | null {
-  if (!text) return null;
-  // Explicit "week" keyword in any language
-  const weekMatch = /(\d+)\s*week/i.exec(text) ?? /(\d+)\s*सप्ताह/i.exec(text) ?? /(\d+)\s*आठवड/i.exec(text) ?? /(\d+)\s*અઠવ/i.exec(text) ?? /(\d+)\s*வாரம்/i.exec(text);
-  if (weekMatch) return parseInt(weekMatch[1]);
-  // Bare number → treat as weeks directly
-  const numMatch = /\b(\d{1,2})\b/.exec(text);
-  if (numMatch) return parseInt(numMatch[1]);
-  return null;
 }
