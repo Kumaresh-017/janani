@@ -9,7 +9,7 @@ import { checkSafety } from '../safety/rules';
 import { colors } from '../theme';
 import { type FlowResult, type FlowState, type Say, confirmedCount, hear, initialStateFrom, repeat, start } from '../birthplan/flow';
 import { isSupported, listen } from '../voice/recognition';
-import { cancelSpeech, speakText } from '../voice/tts';
+import { cancelSpeech, speak } from '../voice/tts';
 import { DangerOverlay } from './DangerOverlay';
 
 // Extend mothers.ts with fromFlow helper inline
@@ -46,12 +46,16 @@ function fromFlowState(state: FlowState, prev: MotherRecord | null): MotherRecor
 type Mode = 'idle' | 'speaking' | 'listening' | 'thinking' | 'paused' | 'finished' | 'stopped';
 type Line = { id: number; who: 'janani' | 'you'; text: string };
 
-function renderSay(say: Say, lang: Parameters<typeof t>[2]): string {
+function sayParams(say: Say, lang: Parameters<typeof t>[2]): Record<string, string | number> {
   const params: Record<string, string | number> = {};
   for (const [k, v] of Object.entries(say.params ?? {})) {
     params[k] = typeof v === 'object' ? t(v.key, undefined, lang) : v;
   }
-  return t(say.key, params, lang);
+  return params;
+}
+
+function renderSay(say: Say, lang: Parameters<typeof t>[2]): string {
+  return t(say.key, sayParams(say, lang), lang);
 }
 
 const PLAN_LABELS: Record<string, string> = { transport: '🚗', companion: '👤', money: '💰', hospital: '🏥', bloodDonor: '🩸' };
@@ -108,7 +112,8 @@ export function Talk() {
       for (const say of result.say) {
         const text = renderSay(say, lang);
         addLine('janani', text);
-        await speakText(text, lang);
+        // Recorded voice when this exact text was recorded, browser voice otherwise.
+        await speak(say.key, lang, sayParams(say, lang));
         if (runId.current !== id) return;
       }
       if (result.event === 'danger') { setMode('stopped'); setDanger(true); return; }

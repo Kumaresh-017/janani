@@ -5,10 +5,10 @@ import { Avatar } from '../components/Avatar';
 import { MicButton } from '../components/MicButton';
 import { type Language, type TranslationKey, t } from '../i18n';
 import { isSupported, listen } from '../voice/recognition';
-import { cancelSpeech, speak, speakText } from '../voice/tts';
+import { cancelSpeech, speak } from '../voice/tts';
 import { loadDeviceMother, saveDeviceMother, withAlert, type MotherRecord } from '../lib/mothers';
 import { emptyPlan } from '../birthplan/flow';
-import { monthFromWeeks, parseName, parsePregnancy, parseYesNo, weeksPregnant } from '../birthplan/answers';
+import { parseName, parseWeeks, parseYesNo } from '../birthplan/answers';
 import { type FieldKind, normalizePhone, validateField } from '../birthplan/validate';
 import { checkSafety } from '../safety/rules';
 import { colors } from '../theme';
@@ -26,9 +26,10 @@ type Values = Record<QuestionKey, string>;
 
 interface Question {
   key: QuestionKey;
-  ttsKey: TranslationKey | null; // null = speak the label text directly
+  ttsKey: TranslationKey; // recorded phrase spoken for this question
   label: string;
   hint?: string;
+  hintKey?: TranslationKey;
   placeholder: string;
   kind: FieldKind;
   inputType: 'text' | 'tel' | 'yesno';
@@ -50,14 +51,14 @@ function buildQuestions(lang: Language, values: Values): Question[] {
   return [
     { key: 'name', ttsKey: 'flow.ask.name', label: t('flow.ask.name', {}, lang), placeholder: ph('e.g. Sunita Devi', 'जैसे: सुनीता देवी', 'उदा: सुनीता देवी', 'દા.ત. સુનીતા દેવી', 'எ.கா. சுனிதா தேவி'), kind: 'name', inputType: 'text', required: true },
     { key: 'phone', ttsKey: 'onb.ask.phone', label: t('onb.ask.phone', {}, lang), placeholder: phonePh, kind: 'phone', inputType: 'tel', required: true },
-    { key: 'pregnancy', ttsKey: 'flow.ask.pregnancy', label: t('flow.ask.pregnancy', {}, lang), placeholder: ph('e.g. 7th month', 'जैसे: सातवाँ महीना', 'उदा: सातवा महिना', 'દા.ત. સાતમો મહિનો', 'எ.கா. ஏழாம் மாதம்'), kind: 'pregnancy', inputType: 'text', required: false },
+    { key: 'pregnancy', ttsKey: 'onb.ask.pregnancy', label: t('onb.ask.pregnancy', {}, lang), placeholder: ph('e.g. 28', 'जैसे: 28', 'उदा: 28', 'દા.ત. 28', 'எ.கா. 28'), kind: 'weeks', inputType: 'text', required: false },
     { key: 'transport', ttsKey: 'flow.ask.transport', label: t('flow.ask.transport', {}, lang), placeholder: ph('e.g. auto, husband\'s bike, ambulance', 'जैसे: ऑटो, पति की गाड़ी', 'उदा: रिक्षा, नवऱ्याची गाडी', 'ઉ.દ.: ઓટો, ખાનગી ગાડી', 'எ.கா.: ஆட்டோ, கணவர் வாகனம்'), kind: 'text', inputType: 'text', required: false },
     { key: 'companionName', ttsKey: 'onb.ask.companionName', label: t('onb.ask.companionName', {}, lang), placeholder: ph('e.g. Ramesh', 'जैसे: रमेश', 'उदा: रमेश', 'ઉ.દ.: રમેશ', 'எ.கா.: ரமேஷ்'), kind: 'name', inputType: 'text', required: false },
-    { key: 'companionRelation', ttsKey: null, label: cName ? t('onb.ask.companionRelationNamed', { name: cName }, lang) : t('onb.ask.companionRelation', {}, lang), placeholder: ph('e.g. husband, mother-in-law', 'जैसे: पति, सास', 'उदा: नवरा, सासू', 'ઉ.દ.: પતિ, સાસુ', 'எ.கா.: கணவர், மாமியார்'), kind: 'text', inputType: 'text', required: false },
-    { key: 'companionPhone', ttsKey: null, label: cName ? t('onb.ask.companionPhone', { name: cName }, lang) : ph('What is their phone number?', 'उनका फ़ोन नंबर क्या है?', 'त्यांचा फोन नंबर काय आहे?', 'તેઓનો ફોન નંબર શો છે?', 'அவர்களின் தொலைபேசி எண் என்ன?'), placeholder: phonePh, kind: 'phone', inputType: 'tel', required: false },
+    { key: 'companionRelation', ttsKey: 'onb.ask.companionRelation', label: cName ? t('onb.ask.companionRelationNamed', { name: cName }, lang) : t('onb.ask.companionRelation', {}, lang), placeholder: ph('e.g. husband, mother-in-law', 'जैसे: पति, सास', 'उदा: नवरा, सासू', 'ઉ.દ.: પતિ, સાસુ', 'எ.கா.: கணவர், மாமியார்'), kind: 'text', inputType: 'text', required: false },
+    { key: 'companionPhone', ttsKey: 'onb.ask.companionPhone.generic', label: cName ? t('onb.ask.companionPhone', { name: cName }, lang) : t('onb.ask.companionPhone.generic', {}, lang), placeholder: phonePh, kind: 'phone', inputType: 'tel', required: false },
     { key: 'money', ttsKey: 'flow.ask.money', label: t('flow.ask.money', {}, lang), placeholder: ph('e.g. savings, JSY scheme', 'जैसे: बचत, JSY योजना', 'उदा: बचत, JSY योजना', 'ઉ.દ.: બચત, JSY', 'எ.கா.: சேமிப்பு, JSY'), kind: 'text', inputType: 'text', required: false },
     { key: 'hospital', ttsKey: 'flow.ask.hospital', label: t('flow.ask.hospital', {}, lang), placeholder: ph('e.g. District Hospital, PHC', 'जैसे: जिला अस्पताल', 'उदा: जिल्हा रुग्णालय', 'ઉ.દ.: જિલ્લા હોસ્પિટલ', 'எ.கா.: மாவட்ட மருத்துவமனை'), kind: 'text', inputType: 'text', required: false },
-    { key: 'bloodDonor', ttsKey: 'flow.ask.bloodDonor', label: t('flow.ask.bloodDonor', {}, lang), hint: t('onb.why.bloodDonor', {}, lang), placeholder: ph('Name of donor', 'रक्तदाता का नाम', 'रक्तदात्याचे नाव', 'રક્તદાતાનું નામ', 'இரத்ததானி பெயர்'), kind: 'text', inputType: 'text', required: false },
+    { key: 'bloodDonor', ttsKey: 'flow.ask.bloodDonor', label: t('flow.ask.bloodDonor', {}, lang), hint: t('onb.why.bloodDonor', {}, lang), hintKey: 'onb.why.bloodDonor', placeholder: ph('Name of donor', 'रक्तदाता का नाम', 'रक्तदात्याचे नाव', 'રક્તદાતાનું નામ', 'இரத்ததானி பெயர்'), kind: 'text', inputType: 'text', required: false },
     { key: 'rchHave', ttsKey: 'onb.ask.rchHave', label: t('onb.ask.rchHave', {}, lang), placeholder: '', kind: 'yesno', inputType: 'yesno', required: false },
     { key: 'rchNumber', ttsKey: 'onb.ask.rchNumber', label: t('onb.ask.rchNumber', {}, lang), placeholder: ph('e.g. 123456789012', 'जैसे: 123456789012', 'उदा: 123456789012', 'ઉ.દ.: 123456789012', 'எ.கா. 123456789012'), kind: 'rch', inputType: 'text', required: false },
   ];
@@ -81,7 +82,6 @@ function buildMother(v: Values, prev: MotherRecord | null): MotherRecord {
   if (v.money.trim()) p.money = { status: 'confirmed', value: v.money.trim() };
   if (v.hospital.trim()) p.hospital = { status: 'confirmed', value: v.hospital.trim() };
   if (v.bloodDonor.trim()) p.bloodDonor = { status: 'confirmed', value: v.bloodDonor.trim() };
-  const preg = parsePregnancy(v.pregnancy);
   const rchNumber = parseYesNo(v.rchHave) === 'yes' ? v.rchNumber.trim() : '';
 
   return {
@@ -92,7 +92,7 @@ function buildMother(v: Values, prev: MotherRecord | null): MotherRecord {
     rchNumber: rchNumber || undefined,
     companionName: v.companionName.trim() || undefined,
     companionPhone: normalizePhone(v.companionPhone) ?? undefined,
-    weeksPregnant: preg ? weeksPregnant(preg) : null,
+    weeksPregnant: parseWeeks(v.pregnancy),
     plan: p,
     flags: {
       urgent: prev?.flags.urgent ?? false,
@@ -112,12 +112,9 @@ function buildMother(v: Values, prev: MotherRecord | null): MotherRecord {
 
 /** How an answer is read back to the mother before it is saved. */
 function readback(q: Question, text: string, lang: Language): string {
-  if (q.kind === 'pregnancy') {
-    const p = parsePregnancy(text);
-    if (p) {
-      const weeks = weeksPregnant(p);
-      return t('onb.pregnancyReadback', { month: p.unit === 'month' ? p.value : monthFromWeeks(weeks), weeks }, lang);
-    }
+  if (q.kind === 'weeks') {
+    const weeks = parseWeeks(text);
+    if (weeks != null) return t('onb.weeksReadback', { weeks }, lang);
   }
   if (q.kind === 'phone') {
     const d = normalizePhone(text);
@@ -162,8 +159,9 @@ export function Onboarding() {
     const id = runId.current;
     async function intro() {
       setMode('speaking');
-      if (q.ttsKey) await speak(q.ttsKey, lang);
-      else await speakText(q.label, lang);
+      await speak(q.ttsKey, lang);
+      if (runId.current !== id) return;
+      if (q.hintKey) await speak(q.hintKey, lang);
       if (runId.current !== id) return;
       setMode('asking');
     }
@@ -185,11 +183,17 @@ export function Onboarding() {
     return m;
   }
 
-  async function say(text: string) {
-    setNotice(text);
+  async function say(key: TranslationKey) {
+    setNotice(t(key, {}, lang));
     setMode('speaking');
-    await speakText(text, lang);
+    await speak(key, lang);
     setMode('asking');
+  }
+
+  /** Show and speak what is wrong with the answer, so she does not have to read it. */
+  function showError(err: TranslationKey) {
+    setError(err);
+    void speak(err, lang);
   }
 
   /**
@@ -216,12 +220,12 @@ export function Onboarding() {
     }
     if (match === 'selfHarm') {
       saveMother(cleared, (m) => withAlert(m, 'selfHarm', text));
-      void say(t('flow.lowMood', {}, lang));
+      void say('flow.lowMood');
       return true;
     }
     // A medicine question: never answer it, tell the ASHA instead.
     saveMother(cleared, (m) => ({ ...m, flags: { ...m.flags, askedMedical: true } }));
-    void say(t('flow.medical', {}, lang));
+    void say('flow.medical');
     return true;
   }
 
@@ -238,14 +242,14 @@ export function Onboarding() {
   function submit(text: string) {
     const v = text.trim();
     if (!v) {
-      if (q.required) { setError('onb.required'); return; }
+      if (q.required) { showError('onb.required'); return; }
       goTo({ ...values, [q.key]: '' }, 1);
       return;
     }
     if (handleSafety(v)) return;
     const err = validateField(q.kind, v);
     if (err) {
-      setError(err);
+      showError(err);
       setValues((prev) => ({ ...prev, [q.key]: v }));
       return;
     }
@@ -271,7 +275,7 @@ export function Onboarding() {
     if (err) {
       // Show what was heard so she (or whoever is helping) can correct it.
       setValues((prev) => ({ ...prev, [q.key]: text }));
-      setError(err);
+      showError(err);
       setPreferText(true);
       setMode('asking');
       return;
@@ -279,7 +283,8 @@ export function Onboarding() {
     // Speech has no reliable confidence score, so every voice answer is read back before it is saved.
     setCandidate(text);
     setMode('confirming');
-    await speak('onb.confirm.say', lang, { value: readback(q, text, lang) });
+    // The heard answer is shown large on screen; the question is spoken from a recording.
+    await speak('onb.confirm.title', lang);
   }
 
   function confirmCandidate() {
@@ -397,7 +402,7 @@ export function Onboarding() {
                 onKeyDown={(e) => e.key === 'Enter' && submit(val)}
                 placeholder={q.placeholder}
                 type={q.inputType}
-                inputMode={q.inputType === 'tel' ? 'tel' : 'text'}
+                inputMode={q.inputType === 'tel' ? 'tel' : q.kind === 'weeks' ? 'numeric' : 'text'}
                 aria-invalid={!!error}
                 style={{ width: '100%', height: 54, borderRadius: 16, border: `1.5px solid ${error ? colors.red : colors.creamDeep}`, padding: '0 16px', fontFamily: 'Mukta', fontSize: 17, color: colors.navy, background: '#fff', outline: 'none', boxSizing: 'border-box' }}
               />

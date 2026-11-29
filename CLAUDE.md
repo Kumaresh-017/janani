@@ -32,8 +32,11 @@ Paths below are under `apps/web/src/`:
 - `safety/rules.ts` keyword lists per language and `checkSafety()`; `ambulance.ts` (108).
 - `lib/mothers.ts` five seed mothers plus this device's mother in localStorage, with `alert`
   (why and when she became urgent), `location`, and the ASHA's "seen" state.
-- `voice/recognition.ts` browser Web Speech API; `voice/tts.ts` pre-recorded female MP3s for
-  hi/mr/gu/ta where available (`public/audio`), otherwise browser speechSynthesis.
+- `voice/recognition.ts` browser Web Speech API. `voice/tts.ts`: `speak(key)` plays
+  `public/audio/<lang>/<key>.mp3` (Google TTS, female) when `voice/audioManifest.ts` holds the hash
+  of the exact current text, otherwise browser speechSynthesis. Recordings come from
+  `scripts/generate-audio.py` (list of spoken keys in `SPOKEN`); rerun it after changing spoken text.
+- Onboarding records pregnancy as **weeks** only (`parseWeeks`, 4–42); months are rejected.
 - `i18n/{en,hi,mr,gu,ta}.ts` every user-facing string; `t(key, params?, lang)` falls back to English.
 
 ## Commands (from the repo root)
@@ -59,8 +62,9 @@ Paths below are under `apps/web/src/`:
 7. Every user-facing string goes through `i18n`. No hard-coded UI text.
 8. **Always use a female voice.** Pre-recorded audio is female. For browser `speechSynthesis`
    always go through `pickVoice()` in `voice/tts.ts` (female names first, pitch 1.15). Never set
-   `utter.pitch` below 1.0. Never use a voice whose name contains "male" or "man". If a phrase's
-   text changes, remove or re-record its MP3 so audio and text match.
+   `utter.pitch` below 1.0. Never use a voice whose name contains "male" or "man". Speak fixed
+   phrases with `speak(key)`, not `speakText`, so the recording is used; when a spoken string
+   changes, run `python3 apps/web/scripts/generate-audio.py` (the audio test fails until you do).
 9. Location is only looked up when the mother asks (language suggestion) or presses SOS.
 
 ## Conventions

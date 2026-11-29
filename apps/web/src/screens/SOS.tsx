@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../AppContext';
 import { Avatar } from '../components/Avatar';
@@ -6,6 +6,7 @@ import { t } from '../i18n';
 import { colors } from '../theme';
 import { loadDeviceMother, raiseSos, saveDeviceMother, type MotherRecord } from '../lib/mothers';
 import { ambulanceNumber } from '../safety/ambulance';
+import { cancelSpeech, speakAll } from '../voice/tts';
 
 export function SOS() {
   const nav = useNavigate();
@@ -13,6 +14,12 @@ export function SOS() {
   const [sent, setSent] = useState(false);
   const [mother, setMother] = useState<MotherRecord | null>(() => loadDeviceMother());
   const ambulance = ambulanceNumber();
+
+  // Read the screen aloud: she may not be able to read it, least of all in an emergency.
+  useEffect(() => {
+    void speakAll(sent ? ['sos.sent.title', 'sos.sent.sub'] : ['sos.title', 'sos.sub'], lang);
+    return () => cancelSpeech();
+  }, [sent, lang]);
 
   function sendSos() {
     const m = loadDeviceMother();

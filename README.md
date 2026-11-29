@@ -31,7 +31,7 @@ Then open <http://localhost:5173>.
 
 **As a mother:**
 - Select language (Hindi, Marathi, Gujarati, Tamil, or English) — auto-detected from GPS
-- Voice-guided onboarding collects: name, phone, pregnancy weeks, transport, companion (name + relation), money, hospital, blood donor, and RCH card registration
+- Voice-guided onboarding collects: name, phone, pregnancy week (asked and validated in weeks, 4–42), transport, companion (name + relation), money, hospital, blood donor, and RCH card registration
 - Birth plan stored locally; shown on the home screen with progress
 - SOS (labour, bleeding, fits, baby not moving) marks her urgent on the ASHA dashboard and puts Call 108 first. It does not call an ambulance for her
 
@@ -48,15 +48,27 @@ Then open <http://localhost:5173>.
 
 ## Languages
 
-| Language | Code | Pre-recorded audio |
-|---|---|---|
-| English | `en` | Browser TTS (female voice preferred) |
-| Hindi | `hi` | gTTS female MP3s |
-| Marathi | `mr` | gTTS female MP3s |
-| Gujarati | `gu` | gTTS female MP3s |
-| Tamil | `ta` | gTTS female MP3s |
+| Language | Code |
+|---|---|
+| English | `en` |
+| Hindi | `hi` |
+| Marathi | `mr` |
+| Gujarati | `gu` |
+| Tamil | `ta` |
 
-All voices are female. Browser TTS falls back to `speechSynthesis` with female voice selection and pitch 1.15.
+Every question, hint, error message, safety message and SOS message is pre-recorded in all five
+languages with Google Text-to-Speech (female voice), in `apps/web/public/audio/<lang>/<key>.mp3`.
+The app plays a recording only if it was made from exactly the text on screen; anything else
+(for example a sentence containing the mother's name) uses the browser's female voice.
+
+After changing any spoken text, regenerate the recordings (only changed phrases are redone):
+
+```bash
+pip install gTTS
+python3 apps/web/scripts/generate-audio.py
+```
+
+`npm test` fails if a recording no longer matches its text.
 
 ## Prototype limits
 
