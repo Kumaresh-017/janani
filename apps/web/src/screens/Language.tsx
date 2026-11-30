@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { useApp } from '../AppContext';
 import { Avatar } from '../components/Avatar';
 import { type Language, LANG_META, t } from '../i18n';
-import { detectLanguage } from '../lib/location';
 import { colors } from '../theme';
 
 const LANG_OPTIONS: Language[] = ['hi', 'mr', 'gu', 'ta'];
@@ -12,15 +11,6 @@ export function Language() {
   const nav = useNavigate();
   const { setLang } = useApp();
   const [selected, setSelected] = useState<Language | null>(null);
-  const [detecting, setDetecting] = useState(false);
-
-  // Location is only used when she asks for it: it is sent to OpenStreetMap to look up the state.
-  async function suggestFromLocation() {
-    setDetecting(true);
-    const l = await detectLanguage();
-    setDetecting(false);
-    pick(l);
-  }
 
   function pick(l: Language) {
     setSelected(l);
@@ -67,13 +57,10 @@ export function Language() {
       </button>
 
       <div style={{ textAlign: 'center', fontFamily: 'Mukta', fontSize: 11, color: colors.saffron, fontWeight: 500 }}>
-        🗣️ All 22 official Indian languages will be supported in the full version
+        All 22 official Indian languages will be supported in the full version
       </div>
 
       <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
-        <button onClick={() => void suggestFromLocation()} disabled={detecting} style={{ border: 'none', background: 'none', cursor: 'pointer', fontFamily: 'Mukta', fontSize: 13, color: colors.saffron, textDecoration: 'underline' }}>
-          {detecting ? t('lang.detecting', {}, 'en') : t('lang.useLocation', {}, 'en')}
-        </button>
         <button onClick={proceed} disabled={!selected} style={{ width: '100%', height: 58, border: 'none', borderRadius: 29, background: selected ? colors.green : colors.creamBorder, color: selected ? '#fff' : colors.textMuted, fontFamily: 'Mukta', fontSize: 18, fontWeight: 600, cursor: selected ? 'pointer' : 'not-allowed', boxShadow: selected ? '0 8px 20px rgba(35,122,35,0.3)' : 'none' }}>
           {t('lang.continue', {}, selected ?? 'en')}
         </button>

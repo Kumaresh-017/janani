@@ -195,7 +195,7 @@ export function Onboarding() {
       }
       setIsSpeaking(false);
       // Auto-start listening after speaking
-      if (isSupported && q.inputType !== 'yesno') startListening(id);
+      if (isSupported && q.inputType !== 'yesno') void startListening();
     }
     void speakQuestion();
 
@@ -279,10 +279,10 @@ export function Onboarding() {
     goTo(nextValues, 1);
   }
 
-  async function startListening(currentRunId?: number) {
+  async function startListening() {
     if (!isSupported) return;
     runId.current += 1;
-    const id = currentRunId ?? runId.current;
+    const id = runId.current;
     setIsListening(true);
     setPartial('');
     const { text } = await listen(lang, setPartial);
