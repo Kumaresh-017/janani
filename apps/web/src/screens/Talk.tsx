@@ -4,11 +4,12 @@ import { useApp } from '../AppContext';
 import { Avatar, type AvatarState } from '../components/Avatar';
 import { MicButton } from '../components/MicButton';
 import { t } from '../i18n';
-import { loadDeviceMother, saveDeviceMother, type MotherRecord } from '../lib/mothers';
+import { loadDeviceMother, saveDeviceMother, withAlert, type MotherRecord } from '../lib/mothers';
+import { checkSafety } from '../safety/rules';
 import { colors } from '../theme';
-import { type FlowResult, type FlowState, type Say, confirmedCount, hear, initialState, repeat, start } from '../birthplan/flow';
+import { type FlowResult, type FlowState, type Say, confirmedCount, hear, initialStateFrom, repeat, start } from '../birthplan/flow';
 import { isSupported, listen } from '../voice/recognition';
-import { cancelSpeech, speakText } from '../voice/tts';
+import { cancelSpeech, speak } from '../voice/tts';
 import { DangerOverlay } from './DangerOverlay';
 
 // Extend mothers.ts with fromFlow helper inline
@@ -16,7 +17,7 @@ function fromFlowState(state: FlowState, prev: MotherRecord | null): MotherRecor
   const existing: MotherRecord = prev ?? {
     id: 'device-' + Date.now(),
     name: state.name ?? 'Mother',
-    village: 'Unknown',
+    village: '',
     weeksPregnant: state.weeksPregnant,
     plan: state.plan,
     flags: { urgent: false, sos: false, needsVisit: false, rchMissing: false, noTransport: false, askedMedical: false, planNeedsReview: false },
@@ -30,11 +31,12 @@ function fromFlowState(state: FlowState, prev: MotherRecord | null): MotherRecor
     plan: state.plan,
     flags: {
       ...existing.flags,
-      urgent: state.flags.urgent,
-      needsVisit: state.flags.needsVisit,
-      askedMedical: state.flags.askedMedical,
+      // A talk can raise these flags but never clears one the ASHA has not seen yet.
+      urgent: existing.flags.urgent || state.flags.urgent,
+      needsVisit: existing.flags.needsVisit || state.flags.needsVisit,
+      askedMedical: existing.flags.askedMedical || state.flags.askedMedical,
       planNeedsReview: state.flags.planNeedsReview,
-      noTransport: state.plan.transport.status === 'pending',
+      noTransport: state.plan.transport.status !== 'confirmed',
     },
     updatedAt: new Date().toISOString(),
     thisDevice: true,
@@ -44,12 +46,16 @@ function fromFlowState(state: FlowState, prev: MotherRecord | null): MotherRecor
 type Mode = 'idle' | 'speaking' | 'listening' | 'thinking' | 'paused' | 'finished' | 'stopped';
 type Line = { id: number; who: 'janani' | 'you'; text: string };
 
-function renderSay(say: Say, lang: Parameters<typeof t>[2]): string {
+function sayParams(say: Say, lang: Parameters<typeof t>[2]): Record<string, string | number> {
   const params: Record<string, string | number> = {};
   for (const [k, v] of Object.entries(say.params ?? {})) {
     params[k] = typeof v === 'object' ? t(v.key, undefined, lang) : v;
   }
-  return t(say.key, params, lang);
+  return params;
+}
+
+function renderSay(say: Say, lang: Parameters<typeof t>[2]): string {
+  return t(say.key, sayParams(say, lang), lang);
 }
 
 const PLAN_LABELS: Record<string, string> = { transport: '🚗', companion: '👤', money: '💰', hospital: '🏥', bloodDonor: '🩸' };
@@ -57,7 +63,10 @@ const PLAN_LABELS: Record<string, string> = { transport: '🚗', companion: '�
 export function Talk() {
   const nav = useNavigate();
   const { lang } = useApp();
-  const [flow, setFlow] = useState<FlowState>(initialState);
+  const [flow, setFlow] = useState<FlowState>(() => {
+    const saved = loadDeviceMother();
+    return initialStateFrom(saved ? { name: saved.name, weeksPregnant: saved.weeksPregnant, plan: saved.plan } : null);
+  });
   const [lines, setLines] = useState<Line[]>([]);
   const [partial, setPartial] = useState('');
   const [mode, setMode] = useState<Mode>('idle');
@@ -80,23 +89,31 @@ export function Talk() {
     setLines((prev) => [...prev, { id: lineId.current, who, text }]);
   }
 
-  async function commit(state: FlowState) {
+  async function commit(state: FlowState, heard?: string) {
     flowRef.current = state;
     setFlow(state);
-    const rec = fromFlowState(state, prevMotherRef.current);
+    let rec = fromFlowState(state, prevMotherRef.current);
+    // Keep the mother's own words that triggered a safety rule, so the ASHA knows why she is urgent.
+    if (heard) {
+      const match = checkSafety(heard, lang, state.step);
+      if (match === 'danger' || match === 'selfHarm') rec = withAlert(rec, match, heard);
+    }
     prevMotherRef.current = rec;
     await saveDeviceMother(rec);
   }
 
-  async function converse(first: FlowResult, id: number) {
+  async function converse(first: FlowResult, id: number, firstHeard?: string) {
     let result = first;
+    let heard = firstHeard;
     while (runId.current === id) {
-      await commit(result.state);
+      await commit(result.state, heard);
+      heard = undefined;
       setMode('speaking');
       for (const say of result.say) {
         const text = renderSay(say, lang);
         addLine('janani', text);
-        await speakText(text, lang);
+        // Recorded voice when this exact text was recorded, browser voice otherwise.
+        await speak(say.key, lang, sayParams(say, lang));
         if (runId.current !== id) return;
       }
       if (result.event === 'danger') { setMode('stopped'); setDanger(true); return; }
@@ -116,13 +133,14 @@ export function Talk() {
       if (runId.current !== id) return;
       setPartial('');
       if (text) addLine('you', text);
+      heard = text;
       result = hear(result.state, text, lang);
     }
   }
 
-  function begin(result: FlowResult) {
+  function begin(result: FlowResult, heard?: string) {
     runId.current += 1;
-    void converse(result, runId.current);
+    void converse(result, runId.current, heard);
   }
 
   function pause() {
@@ -137,7 +155,7 @@ export function Talk() {
     addLine('you', textInput);
     const result = hear(flowRef.current, textInput, lang);
     setTextInput('');
-    begin(result);
+    begin(result, textInput);
   }
 
   const planDone = confirmedCount(flow.plan);
@@ -180,7 +198,7 @@ export function Talk() {
       <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', gap: 10, padding: '4px 2px' }}>
         {lines.slice(-6).map((line) => (
           <div key={line.id} style={{ textAlign: 'center', animation: 'jnRise 0.35s ease both' }}>
-            <div style={{ fontFamily: 'Mukta', fontSize: 11, fontWeight: 600, letterSpacing: '0.06em', color: line.who === 'janani' ? colors.saffron : colors.navy, textTransform: 'uppercase' }}>{line.who === 'janani' ? t('talk.title', {}, lang) : t('talk.listening', {}, lang).split('…')[0]}</div>
+            <div style={{ fontFamily: 'Mukta', fontSize: 11, fontWeight: 600, letterSpacing: '0.06em', color: line.who === 'janani' ? colors.saffron : colors.navy, textTransform: 'uppercase' }}>{line.who === 'janani' ? t('talk.title', {}, lang) : t('talk.you', {}, lang)}</div>
             <div style={{ fontFamily: 'Mukta', fontSize: 19, fontWeight: 600, lineHeight: 1.4, color: colors.navy, marginTop: 2 }}>{line.text}</div>
           </div>
         ))}
@@ -195,8 +213,8 @@ export function Talk() {
         {mode === 'paused' && !showText && (
           <>
             <MicButton state="idle" onPress={() => begin(repeat(flowRef.current))} />
-            <div style={{ fontFamily: 'Mukta', fontSize: 13, color: colors.textMuted }}>{t('talk.resume', {}, lang) ?? 'Talk again'}</div>
-            {!isSupported && <button onClick={() => setShowText(true)} style={{ border: 'none', background: 'none', cursor: 'pointer', fontFamily: 'Mukta', fontSize: 13, color: colors.saffron, textDecoration: 'underline' }}>{t('onb.typeInstead', {}, lang)}</button>}
+            <div style={{ fontFamily: 'Mukta', fontSize: 13, color: colors.textMuted }}>{t('talk.resume', {}, lang)}</div>
+            {!showText && <button onClick={() => setShowText(true)} style={{ border: 'none', background: 'none', cursor: 'pointer', fontFamily: 'Mukta', fontSize: 13, color: colors.saffron, textDecoration: 'underline' }}>{t('onb.typeInstead', {}, lang)}</button>}
           </>
         )}
         {(mode === 'speaking' || mode === 'listening') && (
@@ -208,10 +226,10 @@ export function Talk() {
         {(mode === 'finished' || mode === 'stopped') && (
           <>
             <div style={{ fontFamily: 'Mukta', fontSize: 15, fontWeight: 700, color: mode === 'finished' ? colors.green : colors.redText, textAlign: 'center' }}>
-              {mode === 'finished' ? (lang === 'en' ? 'Your birth plan is saved!' : lang === 'hi' ? 'आपकी जन्म योजना सेव हो गई!' : 'Plan saved!') : t('danger.badge', {}, lang)}
+              {mode === 'finished' ? t('talk.saved', {}, lang) : t('danger.badge', {}, lang)}
             </div>
             <button onClick={() => nav('/asha')} style={{ height: 54, border: 'none', borderRadius: 27, background: colors.navy, color: '#fff', fontFamily: 'Mukta', fontSize: 16, fontWeight: 600, cursor: 'pointer', width: '100%' }}>
-              {lang === 'en' ? '🩺 Open ASHA Dashboard' : lang === 'hi' ? '🩺 आशा डैशबोर्ड' : '🩺 ASHA'}
+              {t('talk.openAsha', {}, lang)}
             </button>
           </>
         )}
@@ -226,7 +244,7 @@ export function Talk() {
 
         {/* Demo danger trigger */}
         {(mode === 'idle' || mode === 'paused') && (
-          <button onClick={() => { const r = hear(flowRef.current, 'there is bleeding', lang); begin(r); }} style={{ border: 'none', background: 'none', cursor: 'pointer', fontFamily: 'Mukta', fontSize: 12, color: colors.redText, textDecoration: 'underline' }}>
+          <button onClick={() => { const r = hear(flowRef.current, 'there is bleeding', lang); begin(r, 'there is bleeding'); }} style={{ border: 'none', background: 'none', cursor: 'pointer', fontFamily: 'Mukta', fontSize: 12, color: colors.redText, textDecoration: 'underline' }}>
             {t('talk.demo', {}, lang)}
           </button>
         )}

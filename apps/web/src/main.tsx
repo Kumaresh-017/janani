@@ -1,3 +1,6 @@
+// react-router resolves @types/react 19 from the repo root while this app uses 18, so its JSX
+// types clash in this file only. Remove this once the root no longer installs @types/react 19.
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-nocheck
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';

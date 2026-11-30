@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useApp } from '../AppContext';
-import { t } from '../i18n';
-import { allMothers, clearDeviceMother, planProgress, type MotherRecord } from '../lib/mothers';
+import { type Language, t } from '../i18n';
+import { acknowledgeAlert, allMothers, clearDeviceMother, planProgress, type MotherAlert, type MotherRecord } from '../lib/mothers';
+import { isValidPhone } from '../birthplan/validate';
 import { weeksLeft } from '../birthplan/answers';
 import { colors } from '../theme';
 
@@ -16,7 +17,22 @@ const FLAG_CONFIGS: { key: FlagKey; labelKey: Parameters<typeof t>[0]; bg: strin
   { key: 'planNeedsReview', labelKey: 'asha.flag.planNeedsReview', bg: '#F3F4F6', fg: colors.text },
 ];
 
-function MotherCard({ m, lang }: { m: MotherRecord; lang: ReturnType<typeof useApp>['lang'] }) {
+function ago(iso: string, lang: Language): string {
+  const mins = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  if (mins < 1) return t('asha.ago.now', {}, lang);
+  if (mins < 60) return t('asha.ago.min', { n: mins }, lang);
+  if (mins < 48 * 60) return t('asha.ago.hr', { n: Math.round(mins / 60) }, lang);
+  return t('asha.ago.day', { n: Math.round(mins / 1440) }, lang);
+}
+
+const ALERT_ICON: Record<MotherAlert['kind'], string> = { sos: '🚨', danger: '🩸', selfHarm: '💬' };
+
+function alertText(a: MotherAlert, lang: Language): string {
+  if (a.kind === 'sos') return t('asha.reason.sos', {}, lang);
+  return t(a.kind === 'danger' ? 'asha.reason.danger' : 'asha.reason.selfHarm', { text: a.text ?? '' }, lang);
+}
+
+function MotherCard({ m, lang, onAck }: { m: MotherRecord; lang: Language; onAck: (id: string) => void }) {
   const [expanded, setExpanded] = useState(false);
   const done = planProgress(m);
   const wLeft = m.weeksPregnant != null ? weeksLeft(m.weeksPregnant) : null;
@@ -26,12 +42,12 @@ function MotherCard({ m, lang }: { m: MotherRecord; lang: ReturnType<typeof useA
   const avFg = urgent ? colors.redText : colors.green;
 
   return (
-    <button onClick={() => setExpanded(!expanded)} style={{ border: 'none', textAlign: 'left', cursor: 'pointer', background: '#fff', borderRadius: 18, padding: 14, display: 'flex', flexDirection: 'column', gap: 10, boxShadow: '0 4px 14px rgba(12,45,85,0.05)', width: '100%' }}>
+    <div role="button" tabIndex={0} onClick={() => setExpanded(!expanded)} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && setExpanded(!expanded)} style={{ border: 'none', textAlign: 'left', cursor: 'pointer', boxSizing: 'border-box', background: '#fff', borderRadius: 18, padding: 14, display: 'flex', flexDirection: 'column', gap: 10, boxShadow: '0 4px 14px rgba(12,45,85,0.05)', width: '100%' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, width: '100%' }}>
         <span style={{ width: 42, height: 42, borderRadius: '50%', background: avBg, color: avFg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Baloo 2'", fontSize: 17, fontWeight: 700, flexShrink: 0 }}>{initials}</span>
         <div style={{ flex: 1 }}>
           <div style={{ fontFamily: 'Mukta', fontSize: 16, fontWeight: 600, color: colors.navy }}>{m.name}</div>
-          <div style={{ fontFamily: 'Mukta', fontSize: 12, color: colors.textMuted }}>{m.village} · {wLeft != null ? t('asha.weeksLeft', { weeks: wLeft }, lang) : t('asha.weeksUnknown', {}, lang)}</div>
+          <div style={{ fontFamily: 'Mukta', fontSize: 12, color: colors.textMuted }}>{m.village || t('asha.villageUnknown', {}, lang)} · {wLeft != null ? t('asha.weeksLeft', { weeks: wLeft }, lang) : t('asha.weeksUnknown', {}, lang)}</div>
         </div>
         <div style={{ textAlign: 'right' }}>
           <div style={{ fontFamily: 'Mukta', fontSize: 13, fontWeight: 600, color: done === 5 ? colors.green : colors.navy }}>{t('asha.planProgress', { done }, lang)}</div>
@@ -44,17 +60,36 @@ function MotherCard({ m, lang }: { m: MotherRecord; lang: ReturnType<typeof useA
         {FLAG_CONFIGS.filter((f) => m.flags[f.key]).map((f) => (
           <span key={f.key} style={{ padding: '3px 8px', borderRadius: 8, background: f.bg, fontFamily: 'Mukta', fontSize: 11, fontWeight: 600, color: f.fg }}>{t(f.labelKey, {}, lang)}</span>
         ))}
-        {m.phone && (
+        {m.location && (
+          <a href={`https://maps.google.com/?q=${m.location.lat},${m.location.lon}`} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} style={{ marginLeft: 'auto', padding: '5px 10px', borderRadius: 14, background: '#E8F4FD', color: '#1565C0', fontFamily: 'Mukta', fontSize: 12, fontWeight: 600, textDecoration: 'none', flexShrink: 0 }}>{t('asha.location', {}, lang)}</a>
+        )}
+        {isValidPhone(m.phone) && (
           <a
             href={`tel:${m.phone}`}
             onClick={(e) => e.stopPropagation()}
-            style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 5, padding: '5px 12px', borderRadius: 14, background: colors.green, color: '#fff', fontFamily: 'Mukta', fontSize: 12, fontWeight: 600, textDecoration: 'none', flexShrink: 0 }}
+            style={{ marginLeft: m.location ? 0 : 'auto', display: 'flex', alignItems: 'center', gap: 5, padding: '5px 12px', borderRadius: 14, background: colors.green, color: '#fff', fontFamily: 'Mukta', fontSize: 12, fontWeight: 600, textDecoration: 'none', flexShrink: 0 }}
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 11a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.6a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
-            Call
+            {t('asha.call', {}, lang)}
           </a>
         )}
       </div>
+
+      {/* Why she is urgent, and when */}
+      {m.alert && (
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', background: m.alert.acknowledgedAt ? '#F6F3EE' : colors.redLight, borderRadius: 12, padding: '8px 10px', boxSizing: 'border-box' }}>
+          <span style={{ fontSize: 16 }}>{ALERT_ICON[m.alert.kind]}</span>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ fontFamily: 'Mukta', fontSize: 13, fontWeight: 600, color: m.alert.acknowledgedAt ? colors.text : colors.redText, lineHeight: 1.3 }}>{alertText(m.alert, lang)}</div>
+            <div style={{ fontFamily: 'Mukta', fontSize: 11, color: colors.textMuted }}>{ago(m.alert.at, lang)}</div>
+          </div>
+          {m.alert.acknowledgedAt ? (
+            <span style={{ fontFamily: 'Mukta', fontSize: 12, fontWeight: 600, color: colors.green }}>{t('asha.acked', {}, lang)}</span>
+          ) : (
+            <button onClick={(e) => { e.stopPropagation(); onAck(m.id); }} style={{ border: `1.5px solid ${colors.redText}`, background: '#fff', borderRadius: 14, padding: '5px 10px', fontFamily: 'Mukta', fontSize: 12, fontWeight: 600, color: colors.redText, cursor: 'pointer', flexShrink: 0 }}>{t('asha.ack', {}, lang)}</button>
+          )}
+        </div>
+      )}
 
       {/* Expanded plan */}
       {expanded && (
@@ -74,7 +109,7 @@ function MotherCard({ m, lang }: { m: MotherRecord; lang: ReturnType<typeof useA
           </div>
         </div>
       )}
-    </button>
+    </div>
   );
 }
 
@@ -114,7 +149,7 @@ export function Asha() {
 
         <div style={{ fontFamily: 'Mukta', fontSize: 13, fontWeight: 600, color: colors.textMuted, letterSpacing: '0.04em' }}>{t('asha.section', {}, lang)}</div>
 
-        {mothers.map((m) => <MotherCard key={m.id} m={m} lang={lang} />)}
+        {mothers.map((m) => <MotherCard key={m.id} m={m} lang={lang} onAck={(id) => { acknowledgeAlert(id); setMothers(allMothers()); }} />)}
 
         <button onClick={() => { clearDeviceMother(); setMothers(allMothers()); }} style={{ height: 44, border: `1.5px solid ${colors.creamDeep}`, borderRadius: 22, background: 'transparent', fontFamily: 'Mukta', fontSize: 14, fontWeight: 600, color: colors.text, cursor: 'pointer' }}>
           {t('asha.reset', {}, lang)}

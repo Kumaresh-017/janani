@@ -1,6 +1,6 @@
 import type { Language, TranslationKey } from '../i18n';
 import { ambulanceNumber } from '../safety/ambulance';
-import { isDangerSign, isLowMood, isMedicalQuestion, isSelfHarm, isSosRequest } from '../safety/rules';
+import { isDangerSign, isLowMood, isMedicalQuestion, isSelfHarm, isSosRequest, safetyText } from '../safety/rules';
 import { cleanAnswer, isDontKnow, parseName, parsePregnancy, parseYesNo, type PregnancyAnswer, weeksPregnant } from './answers';
 
 export const PLAN_ITEMS = ['transport', 'companion', 'money', 'hospital', 'bloodDonor'] as const;
@@ -96,9 +96,31 @@ export function repeat(state: FlowState): FlowResult {
   return { state, say: currentQuestion(state) };
 }
 
+/** A step is skipped when its answer is already known (from onboarding or an earlier talk). */
+function needed(state: FlowState, step: Step): boolean {
+  if (step === 'name') return !state.name;
+  if (step === 'pregnancy') return state.weeksPregnant == null;
+  if (isPlanItem(step)) return state.plan[step].status !== 'confirmed';
+  return true;
+}
+
+function nextStep(state: FlowState, fromIndex: number): Step {
+  for (let i = fromIndex + 1; i < STEPS.length; i++) {
+    if (needed(state, STEPS[i])) return STEPS[i];
+  }
+  return 'done';
+}
+
+/** Start a talk from what is already saved, so the mother is only asked what is still missing. */
+export function initialStateFrom(saved: { name: string | null; weeksPregnant: number | null; plan: Plan } | null): FlowState {
+  const base = initialState();
+  if (!saved) return base;
+  const filled: FlowState = { ...base, name: saved.name, weeksPregnant: saved.weeksPregnant, plan: saved.plan };
+  return { ...filled, step: nextStep(filled, -1) };
+}
+
 function advance(state: FlowState, before: Say[] = []): FlowResult {
-  const index = STEPS.indexOf(state.step);
-  const next = STEPS[Math.min(index + 1, STEPS.length - 1)];
+  const next = nextStep(state, STEPS.indexOf(state.step));
   const moved: FlowState = { ...state, step: next, phase: 'ask', candidate: null, candidatePregnancy: null, misses: 0, dontKnows: 0 };
   const closing: Say[] = next === 'done' ? [{ key: 'flow.done' }] : prompt(moved);
   return { state: moved, say: [...before, ...closing] };
@@ -189,13 +211,14 @@ function hearAnswer(state: FlowState, text: string, language: Language): FlowRes
 export function hear(state: FlowState, text: string, language: Language = 'en'): FlowResult {
   if (state.step === 'done' || state.step === 'stopped') return { state, say: [] };
   if (text.trim().length === 0) return silence(state);
-  if (isDangerSign(text, language)) return { state: { ...state, step: 'stopped', flags: { ...state.flags, urgent: true } }, say: [{ key: 'safety.dangerSigns', params: { number: ambulanceNumber() } }], event: 'danger' };
-  if (isSosRequest(text, language)) return { state, say: [{ key: 'flow.sosOffer' }], event: 'sosRequest' };
-  if (isSelfHarm(text, language)) {
+  const safe = safetyText(text, state.step);
+  if (isDangerSign(safe, language)) return { state: { ...state, step: 'stopped', flags: { ...state.flags, urgent: true } }, say: [{ key: 'safety.dangerSigns', params: { number: ambulanceNumber() } }], event: 'danger' };
+  if (isSosRequest(safe, language)) return { state, say: [{ key: 'flow.sosOffer' }], event: 'sosRequest' };
+  if (isSelfHarm(safe, language)) {
     const flagged: FlowState = { ...state, flags: { ...state.flags, urgent: true, needsVisit: true } };
     return { state: flagged, say: [{ key: 'flow.lowMood' }, ...currentQuestion(flagged)] };
   }
-  if (isMedicalQuestion(text, language)) {
+  if (isMedicalQuestion(safe, language)) {
     const flagged: FlowState = { ...state, flags: { ...state.flags, askedMedical: true } };
     return { state: flagged, say: [{ key: 'flow.medical' }, ...currentQuestion(flagged)] };
   }

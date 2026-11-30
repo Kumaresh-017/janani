@@ -1,3 +1,3 @@
 export function ambulanceNumber(): string {
-  return '108';
+  return '102';
 }
