@@ -4,6 +4,7 @@ import { type Language, t } from '../i18n';
 import { acknowledgeAlert, allMothers, clearDeviceMother, planProgress, type MotherAlert, type MotherRecord } from '../lib/mothers';
 import { isValidPhone } from '../birthplan/validate';
 import { weeksLeft } from '../birthplan/answers';
+import { base } from '../lib/base';
 import { colors } from '../theme';
 
 type FlagKey = keyof MotherRecord['flags'];
@@ -130,7 +131,7 @@ export function Asha() {
             <div style={{ fontFamily: 'Mukta', fontSize: 13, color: colors.textMuted }}>{t('asha.village', {}, lang)}</div>
             <div style={{ fontFamily: "'Baloo 2'", fontSize: 24, fontWeight: 700, lineHeight: 1.1, color: colors.navy }}>{t('asha.name', {}, lang)}</div>
           </div>
-          <img src="/assets/logo.png" alt="Janani" style={{ height: 42, width: 'auto' }} />
+          <img src={base('/assets/logo.png')} alt="Janani" style={{ height: 42, width: 'auto' }} />
         </div>
 
         {/* Stats */}

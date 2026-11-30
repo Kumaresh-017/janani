@@ -2,6 +2,7 @@ import { Navigate, useNavigate } from 'react-router-dom';
 import { useApp } from '../AppContext';
 import { Avatar } from '../components/Avatar';
 import { LANG_META, type TranslationKey, t } from '../i18n';
+import { base } from '../lib/base';
 import { colors } from '../theme';
 import { monthFromWeeks, weeksLeft } from '../birthplan/answers';
 import { loadDeviceMother } from '../lib/mothers';
@@ -50,7 +51,7 @@ export function Home() {
             <div style={{ fontFamily: "'Baloo 2'", fontSize: 24, fontWeight: 700, lineHeight: 1.1, color: colors.navy }}>{t('home.greeting', { name: mother.name }, lang)}</div>
             <div style={{ fontFamily: 'Mukta', fontSize: 13, color: colors.textMuted }}>{weeks == null ? t('home.monthUnknown', {}, lang) : t('home.weekMonth', { week: weeks, month: monthFromWeeks(weeks) }, lang)}</div>
           </div>
-          <img src="/assets/logo.png" alt="Janani" style={{ height: 46, width: 'auto' }} />
+          <img src={base('/assets/logo.png')} alt="Janani" style={{ height: 46, width: 'auto' }} />
         </div>
 
         {/* Weekly talk card */}

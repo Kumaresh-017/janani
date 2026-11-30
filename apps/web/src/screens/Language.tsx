@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useApp } from '../AppContext';
 import { Avatar } from '../components/Avatar';
 import { type Language, LANG_META, t } from '../i18n';
+import { base } from '../lib/base';
 import { colors } from '../theme';
 
 const LANG_OPTIONS: Language[] = ['hi', 'mr', 'gu', 'ta'];
@@ -24,8 +25,8 @@ export function Language() {
   return (
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: '16px 22px 26px', gap: 18, overflowY: 'auto', background: colors.bg }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, marginBottom: 4 }}>
-        <img src="/assets/logo-mark.png" alt="" style={{ height: 48, width: 'auto' }} />
-        <img src="/assets/logo-word.png" alt="Janani" style={{ height: 34, width: 'auto' }} />
+        <img src={base('/assets/logo-mark.png')} alt="" style={{ height: 48, width: 'auto' }} />
+        <img src={base('/assets/logo-word.png')} alt="Janani" style={{ height: 34, width: 'auto' }} />
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>

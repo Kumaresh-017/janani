@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../AppContext';
 import { t } from '../i18n';
+import { base } from '../lib/base';
 import { colors } from '../theme';
 
 function WaveBar({ delay }: { delay: number }) {
@@ -25,7 +26,7 @@ export function Splash() {
       </div>
 
       <div style={{ marginTop: 70, width: 250, height: 250, borderRadius: '50%', background: '#fff', boxShadow: '0 20px 50px rgba(12,45,85,0.12),inset 0 0 0 14px #F7F1EA', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <img src="/assets/logo.png" alt="Janani" style={{ width: 128, height: 'auto' }} />
+        <img src={base('/assets/logo.png')} alt="Janani" style={{ width: 128, height: 'auto' }} />
       </div>
 
       <div style={{ marginTop: 36, display: 'flex', alignItems: 'center' }}>

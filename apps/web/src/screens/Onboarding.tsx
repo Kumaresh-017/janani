@@ -10,6 +10,7 @@ import { emptyPlan } from '../birthplan/flow';
 import { parseName, parseWeeks, parseYesNo } from '../birthplan/answers';
 import { type FieldKind, normalizePhone, validateField } from '../birthplan/validate';
 import { checkSafety } from '../safety/rules';
+import { base } from '../lib/base';
 import { colors } from '../theme';
 import { DangerOverlay } from './DangerOverlay';
 
@@ -416,7 +417,7 @@ export function Onboarding() {
           }}>
             {msg.from === 'janani' && (
               <div style={{ width: 28, height: 28, borderRadius: '50%', flexShrink: 0, overflow: 'hidden', background: '#FBEADB', border: `2px solid ${colors.orange}` }}>
-                <img src="/assets/avatar/speaking.png" alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <img src={base('/assets/avatar/speaking.png')} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               </div>
             )}
             <div style={{

@@ -1,3 +1,5 @@
+import { base } from '../lib/base';
+
 export type AvatarState = 'idle' | 'speaking' | 'listening' | 'thinking' | 'danger' | 'welcoming' | 'happy' | 'concerned' | 'celebrating' | 'empathetic';
 
 const STATE_IMG: Record<AvatarState, string> = {
@@ -33,7 +35,7 @@ export function Avatar({ state = 'idle', size = 120 }: { state?: AvatarState; si
         <div style={{ position: 'absolute', inset: -10, borderRadius: '50%', border: `3px solid ${ring}`, animation: 'jnPulse 1.4s ease-out infinite', pointerEvents: 'none' }} />
       )}
       <div style={{ width: size, height: size, borderRadius: '50%', overflow: 'hidden', background: '#FBEADB', border: '3px solid #fff', boxShadow: `0 0 0 2.5px ${ring}, 0 4px 12px rgba(12,45,85,0.12)`, animation: ANIM[state] }}>
-        <img src={`/assets/avatar/${STATE_IMG[state]}`} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+        <img src={base(`/assets/avatar/${STATE_IMG[state]}`)} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
       </div>
     </div>
   );

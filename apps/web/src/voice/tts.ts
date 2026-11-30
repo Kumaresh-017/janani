@@ -1,5 +1,6 @@
 import type { Language, TranslationKey } from '../i18n';
 import { t } from '../i18n';
+import { base } from '../lib/base';
 
 import { AUDIO_MANIFEST } from './audioManifest';
 import { textHash } from './audioHash';
@@ -12,7 +13,7 @@ import { textHash } from './audioHash';
 export function audioFor(key: TranslationKey, lang: Language, params?: Record<string, string | number>): string | null {
   const recorded = AUDIO_MANIFEST[lang]?.[key];
   if (!recorded || recorded !== textHash(t(key, params, lang))) return null;
-  return `/audio/${lang}/${encodeURIComponent(key)}.mp3`;
+  return base(`/audio/${lang}/${encodeURIComponent(key)}.mp3`);
 }
 
 let currentAudio: HTMLAudioElement | null = null;
