@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Janani — Your pregnancy companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Baloo+Thambi+2:wght@500;600;700&family=Mukta:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      body { background: #1C1F22; font-family: Mukta, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+      button { font-family: inherit; cursor: pointer; }
+      a { text-decoration: none; }
+
+      @keyframes jnBreathe {
+        0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+        50% { transform: translateY(-1.6%) scale(1.018) rotate(-0.7deg); }
+      }
+      @keyframes jnTalk {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        25% { transform: translateY(-1.2%) rotate(0.8deg); }
+        75% { transform: translateY(0.6%) rotate(-0.6deg); }
+      }
+      @keyframes jnPulse {
+        0% { transform: scale(1); opacity: 0.75; }
+        100% { transform: scale(1.28); opacity: 0; }
+      }
+      @keyframes jnWave {
+        0%, 100% { transform: scaleY(0.3); }
+        50% { transform: scaleY(1); }
+      }
+      @keyframes jnRise {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes jnIn {
+        from { opacity: 0; transform: scale(1.05); }
+        to { opacity: 1; transform: none; }
+      }
+    </style>
+    <script type="module" crossorigin src="/janani/assets/index-Cv5UX08G.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
