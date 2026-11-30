@@ -10,7 +10,7 @@ const DANGER: Record<Language, string[]> = {
 };
 
 const SOS_REQ: Record<Language, string[]> = {
-  en: ['labour started', 'labour pain', 'contractions', 'pain started', 'delivery time', 'baby is coming', 'send help', 'call ambulance', 'call 108', 'emergency'],
+  en: ['labour started', 'labour pain', 'contractions', 'pain started', 'delivery time', 'baby is coming', 'send help', 'call ambulance', 'call 102', 'emergency'],
   hi: ['दर्द शुरू', 'प्रसव दर्द', 'दर्द हो रहा', 'मदद भेजो', 'एम्बुलेंस बुलाओ', 'आपातकाल'],
   mr: ['वेदना सुरू', 'प्रसव वेदना', 'मदत पाठवा', 'रुग्णवाहिका बोलवा'],
   gu: ['પ્રસૂતિ પીડા', 'દર્દ શરૂ', 'મદદ મોકલો', 'એમ્બ્યુલન્સ'],

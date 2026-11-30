@@ -55,6 +55,15 @@ SPOKEN = {
     'flow.saved': {}, 'flow.feelingThanks': {}, 'flow.notHeard': {}, 'flow.yesOrNo': {}, 'flow.askAgain': {},
     'flow.pendingAsha': {}, 'flow.moveOn': {}, 'flow.waiting': {}, 'flow.sosOffer': {},
     'flow.readbackNo': {}, 'flow.done': {},
+    # Quick-pick option labels
+    'onb.opt.transport.auto': {}, 'onb.opt.transport.bike': {},
+    'onb.opt.transport.ambulance': {}, 'onb.opt.transport.neighbour': {}, 'onb.opt.transport.car': {},
+    'onb.opt.relation.husband': {}, 'onb.opt.relation.mother': {}, 'onb.opt.relation.motherInLaw': {},
+    'onb.opt.relation.sister': {}, 'onb.opt.relation.father': {},
+    'onb.opt.money.jsy': {}, 'onb.opt.money.savings': {}, 'onb.opt.money.family': {}, 'onb.opt.money.bank': {},
+    'onb.opt.hospital.district': {}, 'onb.opt.hospital.phc': {}, 'onb.opt.hospital.chc': {}, 'onb.opt.hospital.private': {},
+    'onb.opt.donor.husband': {}, 'onb.opt.donor.brother': {}, 'onb.opt.donor.father': {},
+    'onb.opt.donor.neighbour': {}, 'onb.opt.donor.arrange': {},
 }
 
 ENTRY = re.compile(r"""^\s*'([^']+)':\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"),?\s*$""", re.M)

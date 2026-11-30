@@ -66,6 +66,10 @@ export function Language() {
         English{selected === 'en' ? ` · ${t('lang.selected', {}, 'en')}` : ''}
       </button>
 
+      <div style={{ textAlign: 'center', fontFamily: 'Mukta', fontSize: 11, color: colors.saffron, fontWeight: 500 }}>
+        🗣️ All 22 official Indian languages will be supported in the full version
+      </div>
+
       <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
         <button onClick={() => void suggestFromLocation()} disabled={detecting} style={{ border: 'none', background: 'none', cursor: 'pointer', fontFamily: 'Mukta', fontSize: 13, color: colors.saffron, textDecoration: 'underline' }}>
           {detecting ? t('lang.detecting', {}, 'en') : t('lang.useLocation', {}, 'en')}

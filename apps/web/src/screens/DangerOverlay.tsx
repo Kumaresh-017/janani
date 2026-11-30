@@ -31,7 +31,7 @@ export function DangerOverlay({ name, onClose }: { name: string | null; onClose:
       </div>
 
       <div style={{ marginTop: 'auto', width: '100%', display: 'flex', flexDirection: 'column', gap: 10 }}>
-        <a href="tel:108" style={{ height: 58, borderRadius: 29, background: colors.red, color: '#fff', fontFamily: 'Mukta', fontSize: 18, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>
+        <a href="tel:102" style={{ height: 58, borderRadius: 29, background: colors.red, color: '#fff', fontFamily: 'Mukta', fontSize: 18, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>
           {t('danger.call108', {}, lang)}
         </a>
         <button onClick={() => { onClose(); nav('/sos'); }} style={{ height: 50, borderRadius: 25, border: `2px solid ${colors.red}`, background: '#fff', color: colors.redText, fontFamily: 'Mukta', fontSize: 16, fontWeight: 600, cursor: 'pointer' }}>
