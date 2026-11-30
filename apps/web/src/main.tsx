@@ -4,7 +4,7 @@
 // @ts-nocheck
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { App } from './App';
 import { AppProvider } from './AppContext';
 import { Asha } from './screens/Asha';
@@ -24,7 +24,7 @@ if (!root) throw new Error('no root');
 createRoot(root).render(
   <StrictMode>
     <AppProvider>
-      <BrowserRouter>
+      <HashRouter>
         <Routes>
           <Route element={<App />}>
             <Route index element={<Splash />} />
@@ -40,7 +40,7 @@ createRoot(root).render(
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>
-      </BrowserRouter>
+      </HashRouter>
     </AppProvider>
   </StrictMode>,
 );
