@@ -555,8 +555,8 @@ export function Onboarding() {
                   color: '#fff', fontSize: 20, cursor: isSpeaking ? 'not-allowed' : 'pointer',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   flexShrink: 0, transition: 'background 0.2s',
-                  boxShadow: isListening ? '0 0 0 4px rgba(217,59,48,0.25)' : '0 4px 12px rgba(12,45,85,0.2)',
-                  animation: isListening ? 'jnPulse 1s ease infinite' : 'none',
+                  boxShadow: '0 4px 12px rgba(12,45,85,0.2)',
+                  animation: 'none',
                 }}>
                 {isListening ? '■' : '🎙'}
               </button>

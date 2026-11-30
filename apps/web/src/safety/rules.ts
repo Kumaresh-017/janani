@@ -70,7 +70,8 @@ export type SafetyMatch = 'danger' | 'sos' | 'selfHarm' | 'medical' | null;
 export function checkSafety(text: string, lang: Language = 'en', question?: string): SafetyMatch {
   const s = safetyText(text, question);
   if (isDangerSign(s, lang)) return 'danger';
-  if (isSosRequest(s, lang)) return 'sos';
+  // Transport is a planning answer — "call 102 ambulance" is a valid choice, not an SOS request.
+  if (question !== 'transport' && isSosRequest(s, lang)) return 'sos';
   if (isSelfHarm(s, lang)) return 'selfHarm';
   if (isMedicalQuestion(s, lang)) return 'medical';
   return null;
