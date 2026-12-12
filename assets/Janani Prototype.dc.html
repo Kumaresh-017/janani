@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Mukta:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@500;600&family=Noto+Sans+Tamil:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1C1F22;font-family:Mukta,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#F08A1C}a:hover{color:#FFB25E}
+button{font-family:inherit}
+@keyframes jnIn{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
+@keyframes jnBreathe{0%,100%{transform:translateY(0) scale(1) rotate(0)}50%{transform:translateY(-1.6%) scale(1.018) rotate(-.7deg)}}
+@keyframes jnTalk{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-1.2%) rotate(.8deg)}75%{transform:translateY(.6%) rotate(-.6deg)}}
+@keyframes jnPulse{0%{transform:scale(1);opacity:.75}100%{transform:scale(1.28);opacity:0}}
+@keyframes jnWave{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@keyframes jnRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+<div style="min-height:100vh;box-sizing:border-box;padding:40px 24px;display:flex;flex-wrap:wrap;gap:48px;justify-content:center;align-items:flex-start;background-color:#1C1F22;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:18px 18px">
+
+<div style="display:flex;flex-direction:column;align-items:center;gap:14px">
+<div style="display:flex;gap:8px;align-items:center;color:#C9C3BA;font:500 14px Mukta">
+<span style="width:8px;height:8px;border-radius:50%;background:#F08A1C"></span>{{ appLabel }}</div>
+
+<div style="width:390px;height:844px;border-radius:52px;border:11px solid #0B0D0F;background:#FFF7EE;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.5);flex-shrink:0">
+<div style="height:46px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font:600 15px Mukta;color:{{ statusColor }};background:{{ statusBg }};position:relative;z-index:5">
+<span>9:41</span>
+<span style="width:110px;height:30px;border-radius:20px;background:#0B0D0F;position:absolute;left:50%;top:8px;transform:translateX(-50%)"></span>
+<span style="display:flex;gap:5px;align-items:center"><span style="width:16px;height:9px;border-radius:2px;border:1.5px solid currentColor;opacity:.8"></span></span>
+</div>
+
+<sc-if value="{{ is.splash }}" hint-placeholder-val="{{ true }}">
+<div data-screen-label="01 Splash" onClick="{{ toLang }}" style="flex:1;display:flex;flex-direction:column;align-items:center;padding:20px 32px 40px;cursor:pointer;background:radial-gradient(circle at 15% 10%,#FFE6D2 0,transparent 45%),radial-gradient(circle at 90% 70%,#E3F3DF 0,transparent 45%),#FFF7EE">
+<div style="display:flex;align-items:center;gap:8px;padding:7px 16px;border-radius:20px;background:#F6ECE0;font:600 12px Mukta;letter-spacing:.08em;color:#3D4650"><span style="width:7px;height:7px;border-radius:50%;background:#237A23"></span>JANANI CARE · जननी सेवा</div>
+<div style="margin-top:70px;width:250px;height:250px;border-radius:50%;background:#fff;box-shadow:0 20px 50px rgba(12,45,85,.12),inset 0 0 0 14px #F7F1EA;display:flex;align-items:center;justify-content:center">
+<img src="assets/logo.png" alt="Janani" style="width:128px;height:auto">
+</div>
+<div style="margin-top:36px">{{ waveGreen }}</div>
+<div style="margin-top:28px;text-align:center;font:600 22px/1.35 'Baloo 2';color:#0C2D55;text-wrap:pretty">Your voice companion for a safe and healthy pregnancy.</div>
+<div style="margin-top:8px;text-align:center;font:500 17px/1.5 Mukta;color:#5E6B7A">सुरक्षित और स्वस्थ मातृत्व के लिए आपकी आवाज़ साथी</div>
+<div style="margin-top:auto;font:500 13px Mukta;color:#8A929B">छूकर आगे बढ़ें · Tap to continue</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.lang }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="02 Language" style="flex:1;display:flex;flex-direction:column;padding:16px 22px 26px;gap:18px;overflow-y:auto">
+<div style="display:flex;align-items:center;gap:14px">
+{{ avLang }}
+<div style="flex:1;background:#fff;border-radius:18px 18px 18px 4px;padding:12px 14px;box-shadow:0 4px 14px rgba(12,45,85,.06)">
+<div style="font:600 17px/1.3 Mukta;color:#0C2D55">आप किस भाषा में बात करना चाहेंगी?</div>
+<div style="font:400 13px/1.4 Mukta;color:#5E6B7A;margin-top:2px">Which language would you like to speak in?</div>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<sc-for list="{{ langs }}" as="l" hint-placeholder-count="4">
+<button onClick="{{ l.pick }}" style="border:2px solid {{ l.border }};background:{{ l.bg }};border-radius:22px;padding:18px 14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:118px;transition:all .2s">
+<span style="font:600 26px/1.1 {{ l.font }};color:#0C2D55">{{ l.native }}</span>
+<span style="font:500 13px Mukta;color:#5E6B7A">{{ l.en }}</span>
+<span style="margin-top:auto;display:flex;align-items:center;gap:6px;font:600 12px Mukta;color:#C65F00">{{ l.mark }}</span>
+</button>
+</sc-for>
+</div>
+<button onClick="{{ pickEnglish }}" style="border:1.5px solid #EADCCB;background:transparent;border-radius:16px;padding:12px;font:600 15px Mukta;color:#3D4650;cursor:pointer">English</button>
+<div style="margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:10px">
+<div style="font:500 13px Mukta;color:#5E6B7A">या बोलकर बताइए · Or just say it</div>
+<button onClick="{{ toMeet }}" style="width:100%;height:58px;border:none;border-radius:29px;background:#237A23;color:#fff;font:600 18px Mukta;cursor:pointer;box-shadow:0 8px 20px rgba(35,122,35,.3)">आगे बढ़ें · Continue</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.meet }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="03 Meet Janani" style="flex:1;display:flex;flex-direction:column;align-items:center;padding:10px 26px 28px;text-align:center;background:linear-gradient(#FFF7EE 0,#FFF7EE 70%,#F8E9D8 100%)">
+<div style="width:100%;display:flex;justify-content:space-between;align-items:center">
+<span style="display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:16px;background:#F3E8DB;font:600 12px Mukta;color:#3D4650"><span style="width:7px;height:7px;border-radius:50%;background:#237A23"></span>Janani · जननी</span>
+<button onClick="{{ toLang }}" style="border:1px solid #EADCCB;background:#fff;border-radius:16px;padding:6px 12px;font:600 12px Mukta;color:#C65F00;cursor:pointer">हिन्दी / EN</button>
+</div>
+<div style="margin-top:26px;position:relative;display:flex;flex-direction:column;align-items:center">
+{{ avMeet }}
+<span style="margin-top:-18px;position:relative;z-index:2;display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:18px;background:#fff;box-shadow:0 4px 14px rgba(12,45,85,.1);font:600 13px Mukta;color:#237A23">✓ आपकी देखभाल वाली बहन · Your care sister</span>
+</div>
+<div style="margin-top:22px;font:700 26px/1.2 'Baloo 2';color:#0C2D55">नमस्ते! मैं जननी हूँ।</div>
+<div style="font:500 16px Mukta;color:#237A23">Namaste! I am Janani.</div>
+<div style="margin-top:12px;font:400 15px/1.55 Mukta;color:#3D4650;text-wrap:pretty">मैं हर हफ़्ते आपसे बात करूँगी, जाँच याद दिलाऊँगी और डिलीवरी की योजना बनाने में मदद करूँगी।</div>
+<div style="margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:10px">
+<button onClick="{{ startOnb }}" style="position:relative;width:84px;height:84px;border-radius:50%;border:none;background:#237A23;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 12px rgba(35,122,35,.12),0 10px 24px rgba(35,122,35,.35)">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+</button>
+<div style="font:600 17px Mukta;color:#0C2D55">बोलकर शुरू करें · Tap and speak</div>
+<button onClick="{{ startOnb }}" style="border:none;background:#F3E8DB;border-radius:18px;padding:8px 16px;font:600 13px Mukta;color:#C65F00;cursor:pointer">◀︎) आवाज़ में सुनें · Listen</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.convo }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="{{ convLabel }}" style="flex:1;display:flex;flex-direction:column;padding:4px 20px 22px;position:relative;background:linear-gradient(#FFF7EE,#FCEBDA)">
+<div style="display:flex;align-items:center;justify-content:space-between;height:44px">
+<button onClick="{{ toHome }}" aria-label="Back" style="width:40px;height:40px;border-radius:50%;border:none;background:#fff;cursor:pointer;font:600 20px Mukta;color:#0C2D55;box-shadow:0 2px 8px rgba(12,45,85,.08)">‹</button>
+<div style="text-align:center"><div style="font:600 16px Mukta;color:#0C2D55">{{ convTitle }}</div><div style="font:400 12px Mukta;color:#5E6B7A">{{ convSub }}</div></div>
+<button onClick="{{ toPhone }}" style="height:34px;padding:0 12px;border-radius:17px;border:1px solid #EADCCB;background:#fff;cursor:pointer;font:600 11px Mukta;color:#3D4650">फ़ोन मोड</button>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:18px">
+{{ avConvo }}
+<span style="display:flex;align-items:center;gap:7px;padding:5px 12px;border-radius:14px;background:#fff;font:600 12px Mukta;color:#3D4650;box-shadow:0 2px 8px rgba(12,45,85,.06)"><span style="width:8px;height:8px;border-radius:50%;background:{{ phase.color }}"></span>{{ phase.hi }} · {{ phase.en }}</span>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:12px 2px;min-height:0">
+<sc-if value="{{ prevMsg }}" hint-placeholder-val="{{ false }}">
+<div style="opacity:.55;text-align:center">
+<div style="font:600 11px Mukta;letter-spacing:.06em;color:#5E6B7A;text-transform:uppercase">{{ prevMsg.who }}</div>
+<sc-if value="{{ showHi }}"><div style="font:500 14px/1.4 Mukta;color:#0C2D55">{{ prevMsg.hi }}</div></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ curMsg }}" hint-placeholder-val="{{ false }}">
+<div key="{{ curMsg.key }}" style="text-align:center;animation:jnRise .35s ease both">
+<div style="font:600 11px Mukta;letter-spacing:.06em;color:{{ curMsg.color }};text-transform:uppercase">{{ curMsg.who }}</div>
+<sc-if value="{{ showHi }}"><div style="font:600 21px/1.4 Mukta;color:#0C2D55;text-wrap:pretty;margin-top:2px">{{ curMsg.hi }}</div></sc-if>
+<sc-if value="{{ showEn }}"><div style="font:400 14px/1.4 Mukta;color:#5E6B7A;margin-top:4px">{{ curMsg.en }}</div></sc-if>
+</div>
+</sc-if>
+</div>
+<div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:14px">
+<sc-for list="{{ strip }}" as="s" hint-placeholder-count="5">
+<span style="display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:12px;background:{{ s.bg }};font:600 12px Mukta;color:{{ s.fg }};transition:all .3s"><span style="width:7px;height:7px;border-radius:50%;background:{{ s.dot }}"></span>{{ s.label }}</span>
+</sc-for>
+</div>
+<sc-if value="{{ showMic }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+<div style="min-height:22px;font:500 13px Mukta;color:#3D4650;text-align:center">{{ hint }}</div>
+<button onClick="{{ answer }}" aria-label="Speak" style="position:relative;width:80px;height:80px;border-radius:50%;border:none;background:{{ micBg }};cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(35,122,35,.3);transition:background .2s">
+{{ micRings }}
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" style="position:relative"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+</button>
+<sc-if value="{{ isCall }}"><button onClick="{{ triggerDanger }}" style="border:none;background:none;font:500 12px Mukta;color:#B3261E;cursor:pointer;text-decoration:underline;text-underline-offset:3px">डेमो: “खून आ रहा है” बोलें · Demo a danger sign</button></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:10px;animation:jnRise .4s ease both">
+<sc-if value="{{ isCall }}"><div style="display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:#fff;font:500 13px/1.4 Mukta;color:#3D4650"><span style="width:28px;height:28px;border-radius:50%;background:#E3F3DF;color:#237A23;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0">✓</span>30 सेकंड का वॉइस नोट सुनीता दीदी और मोनू को भेजा गया · Voice note sent to ASHA & Monu</div></sc-if>
+<button onClick="{{ toHome }}" style="height:56px;border:none;border-radius:28px;background:#237A23;color:#fff;font:600 17px Mukta;cursor:pointer">होम पर चलें · Go to home</button>
+</div>
+</sc-if>
+<sc-if value="{{ danger }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="07 Danger sign" style="position:absolute;inset:0;background:#FFF1EE;display:flex;flex-direction:column;align-items:center;padding:24px 22px 24px;text-align:center;animation:jnRise .3s ease both;z-index:4">
+<span style="padding:5px 12px;border-radius:12px;background:#FADAD5;font:600 11px Mukta;letter-spacing:.06em;color:#B3261E">खतरे का संकेत पहचाना · DANGER SIGN DETECTED</span>
+<div style="margin-top:22px">{{ avDanger }}</div>
+<div style="margin-top:20px;font:700 23px/1.3 'Baloo 2';color:#7A1A14;text-wrap:pretty">रीता, यह ज़रूरी है। अभी 108 पर कॉल करें।</div>
+<div style="font:500 14px Mukta;color:#5E6B7A;margin-top:4px">Rita, this needs urgent care. Call 108 now.</div>
+<div style="margin-top:16px;width:100%;box-sizing:border-box;background:#fff;border-radius:18px;padding:14px 16px;text-align:left;font:500 14px/1.6 Mukta;color:#3D4650">
+<div style="font:600 12px Mukta;color:#8A929B;letter-spacing:.05em">तुरंत मदद लें अगर · GET HELP IF</div>
+तेज़ खून आना · दौरे · तेज़ सिरदर्द · तेज़ बुखार · बच्चा न हिले</div>
+<div style="margin-top:auto;width:100%;display:flex;flex-direction:column;gap:10px">
+<a href="tel:108" style="height:58px;border-radius:29px;background:#D93B30;color:#fff;font:700 18px Mukta;display:flex;align-items:center;justify-content:center;text-decoration:none">108 पर कॉल करें · Call 108</a>
+<button onClick="{{ toSos }}" style="height:50px;border-radius:25px;border:2px solid #D93B30;background:#fff;color:#B3261E;font:600 16px Mukta;cursor:pointer">SOS भेजें · Alert family & ASHA</button>
+<div style="font:500 12px Mukta;color:#8A929B">सुनीता दीदी को “तुरंत” अलर्ट भेजा गया · ASHA flagged urgent</div>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.home }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="05 Home" style="flex:1;display:flex;flex-direction:column;min-height:0;position:relative">
+<div style="flex:1;overflow-y:auto;padding:8px 20px 110px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<div><div style="font:700 24px/1.1 'Baloo 2';color:#0C2D55">नमस्ते, रीता</div><div style="font:500 13px Mukta;color:#5E6B7A">हफ़्ता 31 · सातवाँ महीना</div></div>
+<img src="assets/logo.png" alt="Janani" style="height:46px;width:auto">
+</div>
+<div style="background:#fff;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:14px;box-shadow:0 6px 20px rgba(12,45,85,.07)">
+<div style="display:flex;gap:14px;align-items:center">
+{{ avHome }}
+<div style="flex:1"><div style="font:600 17px/1.35 Mukta;color:#0C2D55">आज हमारी हफ़्ते की बातचीत का दिन है।</div><div style="font:400 13px Mukta;color:#5E6B7A">Today is our weekly talk. About 4 min.</div></div>
+</div>
+<button onClick="{{ startCall }}" style="height:54px;border:none;border-radius:27px;background:#237A23;color:#fff;font:600 17px Mukta;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 18px rgba(35,122,35,.28)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>बात शुरू करें · Start talk</button>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div style="background:#0C2D55;border-radius:22px;padding:16px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:8px">
+<svg width="96" height="96" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="9"></circle><circle cx="50" cy="50" r="42" fill="none" stroke="#F08A1C" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="59.4" transform="rotate(-90 50 50)"></circle><text x="50" y="50" text-anchor="middle" fill="#fff" font-family="Baloo 2" font-weight="700" font-size="28">9</text><text x="50" y="68" text-anchor="middle" fill="#C9D3E0" font-family="Mukta" font-size="11">हफ़्ते बाकी</text></svg>
+<div style="font:500 12px/1.35 Mukta;text-align:center;color:#DCE3EC">Due 28 Jan 2027<br>बच्चा अब आँखें खोल सकता है</div>
+</div>
+<div onClick="{{ toPlan }}" style="background:#fff;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:8px;cursor:pointer;box-shadow:0 6px 20px rgba(12,45,85,.07)">
+<div style="font:600 13px Mukta;color:#5E6B7A">जन्म योजना · Birth plan</div>
+<div style="font:700 34px/1 'Baloo 2';color:#0C2D55">{{ planDone }}<span style="font-size:18px;color:#8A929B">/5</span></div>
+<div style="display:flex;gap:4px"><sc-for list="{{ planBars }}" as="b" hint-placeholder-count="5"><span style="flex:1;height:8px;border-radius:4px;background:{{ b.c }}"></span></sc-for></div>
+<div style="font:500 12px/1.35 Mukta;color:#B3261E;margin-top:auto">{{ planMissing }}</div>
+</div>
+</div>
+<div style="background:#fff;border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 20px rgba(12,45,85,.07)">
+<div style="width:48px;height:52px;border-radius:14px;background:#FFF0E0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#C65F00"><span style="font:700 20px/1 'Baloo 2'">4</span><span style="font:600 11px Mukta">दिसं</span></div>
+<div style="flex:1"><div style="font:600 15px Mukta;color:#0C2D55">अगली जाँच: खून की जाँच</div><div style="font:400 13px Mukta;color:#5E6B7A">Next check-up · CHC Barabanki</div></div>
+</div>
+<div style="background:#FFF0E0;border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:center">
+<span style="width:10px;height:10px;border-radius:50%;background:#F08A1C;flex-shrink:0"></span>
+<div style="font:500 13px/1.4 Mukta;color:#6B3A00">RCH पंजीकरण बाकी है। सुनीता दीदी मदद करेंगी। · Pregnancy not registered yet</div>
+</div>
+</div>
+<button onClick="{{ toSos }}" aria-label="SOS" style="position:absolute;right:18px;bottom:96px;width:66px;height:66px;border-radius:50%;border:4px solid #fff;background:#D93B30;color:#fff;font:700 17px 'Baloo 2';cursor:pointer;box-shadow:0 8px 22px rgba(217,59,48,.45)">SOS</button>
+<div style="position:absolute;left:0;right:0;bottom:0;height:82px;background:#fff;border-top:1px solid #F0E3D3;display:flex;justify-content:space-around;align-items:flex-start;padding-top:10px">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="3">
+<button onClick="{{ n.go }}" style="border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 12px Mukta;color:{{ n.c }}"><span style="width:28px;height:6px;border-radius:3px;background:{{ n.bar }}"></span>{{ n.hi }}<span style="font-weight:400;font-size:11px">{{ n.en }}</span></button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.plan }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="08 Birth plan" style="flex:1;display:flex;flex-direction:column;min-height:0;position:relative">
+<div style="flex:1;overflow-y:auto;padding:8px 20px 110px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;gap:14px;align-items:center">
+{{ avPlan }}
+<div><div style="font:700 24px/1.1 'Baloo 2';color:#0C2D55">मेरी जन्म योजना</div><div style="font:500 13px Mukta;color:#5E6B7A">My birth plan · {{ planDone }} of 5 ready</div></div>
+</div>
+<sc-for list="{{ planItems }}" as="p" hint-placeholder-count="5">
+<div style="background:#fff;border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;border:2px solid {{ p.border }};box-shadow:0 4px 14px rgba(12,45,85,.05)">
+<div style="width:44px;height:44px;border-radius:14px;background:{{ p.iconBg }};color:{{ p.fg }};display:flex;align-items:center;justify-content:center;font:700 18px 'Baloo 2';flex-shrink:0">{{ p.mark }}</div>
+<div style="flex:1;min-width:0"><div style="font:600 15px Mukta;color:#0C2D55">{{ p.hi }} <span style="font-weight:400;color:#8A929B;font-size:12px">{{ p.en }}</span></div><div style="font:500 14px Mukta;color:{{ p.valColor }}">{{ p.val }}</div></div>
+</div>
+</sc-for>
+<button onClick="{{ startCall }}" style="margin-top:4px;height:52px;border:none;border-radius:26px;background:#0C2D55;color:#fff;font:600 16px Mukta;cursor:pointer">◀︎) योजना सुनें · Hear my plan</button>
+<div style="font:400 12px/1.4 Mukta;color:#5E6B7A;text-align:center">हर बातचीत के बाद योजना आशा दीदी और मोनू को वॉइस नोट में जाती है।</div>
+</div>
+<button onClick="{{ toSos }}" aria-label="SOS" style="position:absolute;right:18px;bottom:96px;width:66px;height:66px;border-radius:50%;border:4px solid #fff;background:#D93B30;color:#fff;font:700 17px 'Baloo 2';cursor:pointer;box-shadow:0 8px 22px rgba(217,59,48,.45)">SOS</button>
+<div style="position:absolute;left:0;right:0;bottom:0;height:82px;background:#fff;border-top:1px solid #F0E3D3;display:flex;justify-content:space-around;align-items:flex-start;padding-top:10px">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="3">
+<button onClick="{{ n.go }}" style="border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 12px Mukta;color:{{ n.c }}"><span style="width:28px;height:6px;border-radius:3px;background:{{ n.bar }}"></span>{{ n.hi }}<span style="font-weight:400;font-size:11px">{{ n.en }}</span></button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.sos }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="09 SOS" style="flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 22px 26px;text-align:center;background:linear-gradient(#FFF1EE,#FFF7EE)">
+<div style="width:100%;display:flex"><button onClick="{{ toHome }}" style="width:40px;height:40px;border-radius:50%;border:none;background:#fff;cursor:pointer;font:600 20px Mukta;color:#0C2D55">‹</button></div>
+<sc-if value="{{ sosConfirm }}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;width:100%">
+<div style="margin-top:14px">{{ avSos }}</div>
+<div style="margin-top:22px;font:700 26px/1.25 'Baloo 2';color:#7A1A14">क्या दर्द शुरू हो गया है?</div>
+<div style="font:500 15px Mukta;color:#5E6B7A">Has labour pain started?</div>
+<div style="margin-top:10px;font:400 14px/1.5 Mukta;color:#3D4650">“हाँ” बोलिए या बटन दबाइए · Say “yes” or press</div>
+<div style="margin-top:auto;width:100%;display:flex;flex-direction:column;gap:10px">
+<button onClick="{{ sendSos }}" style="height:64px;border:none;border-radius:32px;background:#D93B30;color:#fff;font:700 19px Mukta;cursor:pointer;box-shadow:0 10px 24px rgba(217,59,48,.4)">हाँ, मदद भेजें · Yes, send help</button>
+<button onClick="{{ toHome }}" style="height:48px;border:none;background:none;color:#3D4650;font:600 15px Mukta;cursor:pointer">रद्द करें · Cancel</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ sosSent }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;width:100%;gap:0">
+<div style="margin-top:6px">{{ avSos }}</div>
+<div style="margin-top:16px;font:700 23px/1.25 'Baloo 2';color:#0C2D55">घबराइए मत, रीता। मदद आ रही है।</div>
+<div style="font:500 14px Mukta;color:#5E6B7A">Don’t worry, Rita. Help is on the way.</div>
+<div style="margin-top:16px;width:100%;display:flex;flex-direction:column;gap:8px;text-align:left">
+<sc-for list="{{ sosSteps }}" as="s" hint-placeholder-count="4">
+<div style="display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:11px 14px;animation:jnRise .35s ease both">
+<span style="width:28px;height:28px;border-radius:50%;background:{{ s.bg }};color:{{ s.fg }};display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0">{{ s.mark }}</span>
+<div style="flex:1"><div style="font:600 14px Mukta;color:#0C2D55">{{ s.hi }}</div><div style="font:400 12px Mukta;color:#5E6B7A">{{ s.en }}</div></div>
+</div>
+</sc-for>
+</div>
+<a href="tel:108" style="margin-top:auto;width:100%;height:56px;border-radius:28px;background:#D93B30;color:#fff;font:700 18px Mukta;display:flex;align-items:center;justify-content:center;text-decoration:none">108 पर कॉल करें · Call 108</a>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.phone }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="10 Phone call mode" style="flex:1;display:flex;flex-direction:column;align-items:center;padding:40px 30px 50px;background:linear-gradient(#0C2D55,#071B35);color:#fff;margin-top:-46px;padding-top:86px">
+<div style="font:500 14px Mukta;color:#9FB1C8">जननी कॉल कर रही हैं</div>
+<div style="font:700 30px 'Baloo 2';margin-top:2px">जननी · Janani</div>
+<div style="font:500 16px Mukta;color:#9FB1C8">02:14</div>
+<div style="margin-top:46px">{{ avPhone }}</div>
+<div style="margin-top:34px;height:40px;display:flex;align-items:center">{{ wavePhone }}</div>
+<div style="margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:flex-start">
+<sc-for list="{{ phoneBtns }}" as="b" hint-placeholder-count="3">
+<button onClick="{{ b.go }}" style="border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;color:#C9D3E0;font:500 13px Mukta"><span style="width:68px;height:68px;border-radius:50%;background:{{ b.bg }};display:flex;align-items:center;justify-content:center"><span style="width:{{ b.w }}px;height:{{ b.h }}px;border-radius:6px;background:#fff"></span></span>{{ b.label }}</button>
+</sc-for>
+</div>
+<div style="margin-top:22px;font:400 12px/1.4 Mukta;color:#7F93AD;text-align:center">बिना स्मार्टफ़ोन — वही बातचीत, सामान्य कॉल पर<br>Same conversation on any basic phone</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.asha }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="11 ASHA dashboard" style="flex:1;overflow-y:auto;padding:8px 18px 24px;display:flex;flex-direction:column;gap:14px;background:#F6F3EE">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div><div style="font:500 13px Mukta;color:#5E6B7A">ASHA · Rampur</div><div style="font:700 24px/1.1 'Baloo 2';color:#0C2D55">Sunita Devi</div></div>
+<img src="assets/logo.png" alt="Janani" style="height:42px;width:auto">
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+<sc-for list="{{ ashaStats }}" as="s" hint-placeholder-count="3">
+<div style="background:{{ s.bg }};border-radius:16px;padding:12px;color:{{ s.fg }}"><div style="font:700 26px/1 'Baloo 2'">{{ s.n }}</div><div style="font:600 13px/1.3 Mukta;margin-top:4px">{{ s.en }}</div></div>
+</sc-for>
+</div>
+<div style="font:600 13px Mukta;color:#5E6B7A;letter-spacing:.04em">MOTHERS · URGENT FIRST</div>
+<sc-for list="{{ mothers }}" as="m" hint-placeholder-count="5">
+<button onClick="{{ m.open }}" style="border:none;text-align:left;cursor:pointer;background:#fff;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;border-left:0;box-shadow:0 4px 14px rgba(12,45,85,.05)">
+<div style="display:flex;align-items:center;gap:12px;width:100%">
+<span style="width:42px;height:42px;border-radius:50%;background:{{ m.avBg }};color:{{ m.avFg }};display:flex;align-items:center;justify-content:center;font:700 17px 'Baloo 2';flex-shrink:0">{{ m.initial }}</span>
+<div style="flex:1"><div style="font:600 16px Mukta;color:#0C2D55">{{ m.name }}</div><div style="font:400 12px Mukta;color:#5E6B7A">Week {{ m.week }} · {{ m.weeksLeft }} weeks to go</div></div>
+<div style="text-align:right"><div style="font:700 18px/1 'Baloo 2';color:#0C2D55">{{ m.plan }}/5</div><div style="font:400 11px Mukta;color:#8A929B">Plan</div></div>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<sc-for list="{{ m.alerts }}" as="a" hint-placeholder-count="1"><span style="padding:3px 10px;border-radius:10px;background:{{ a.bg }};color:{{ a.fg }};font:600 12px Mukta">{{ a.t }}</span></sc-for>
+</div>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.ashaDetail }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="12 Mother detail" style="flex:1;overflow-y:auto;padding:4px 18px 24px;display:flex;flex-direction:column;gap:14px;background:#F6F3EE">
+<div style="display:flex;align-items:center;gap:10px;height:44px"><button onClick="{{ toAsha }}" style="width:40px;height:40px;border-radius:50%;border:none;background:#fff;cursor:pointer;font:600 20px Mukta;color:#0C2D55">‹</button><span style="font:600 15px Mukta;color:#5E6B7A">All mothers</span></div>
+<div style="display:flex;gap:14px;align-items:center">
+<span style="width:56px;height:56px;border-radius:50%;background:{{ sel.avBg }};color:{{ sel.avFg }};display:flex;align-items:center;justify-content:center;font:700 24px 'Baloo 2'">{{ sel.initial }}</span>
+<div><div style="font:700 24px/1.1 'Baloo 2';color:#0C2D55">{{ sel.name }}</div><div style="font:400 13px Mukta;color:#5E6B7A">Week {{ sel.week }} · {{ sel.village }} · Speaks {{ sel.lang }}</div></div>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ sel.alerts }}" as="a" hint-placeholder-count="1"><span style="padding:4px 10px;border-radius:10px;background:{{ a.bg }};color:{{ a.fg }};font:600 12px Mukta">{{ a.t }}</span></sc-for></div>
+<div style="background:#0C2D55;border-radius:20px;padding:14px 16px;display:flex;gap:14px;align-items:center;color:#fff">
+<button onClick="{{ togglePlay }}" aria-label="Play voice note" style="width:48px;height:48px;border-radius:50%;border:none;background:#F08A1C;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="width:{{ playW }}px;height:16px;background:#fff;clip-path:{{ playClip }}"></span></button>
+<div style="flex:1;min-width:0"><div style="font:600 14px Mukta">Today’s voice note · 0:30</div><div style="height:26px;display:flex;align-items:center">{{ waveNote }}</div></div>
+</div>
+<div style="background:#fff;border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+<div style="font:600 13px Mukta;color:#5E6B7A">Birth plan</div>
+<sc-for list="{{ sel.planRows }}" as="p" hint-placeholder-count="5">
+<div style="display:flex;align-items:center;gap:10px;font:500 14px Mukta"><span style="width:9px;height:9px;border-radius:50%;background:{{ p.dot }};flex-shrink:0"></span><span style="width:96px;color:#0C2D55;font-weight:600">{{ p.en }}</span><span style="flex:1;color:{{ p.vc }}">{{ p.val }}</span></div>
+</sc-for>
+</div>
+<div style="background:#fff;border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+<div style="font:600 13px Mukta;color:#5E6B7A">Calls</div>
+<sc-for list="{{ sel.calls }}" as="c" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;font:500 14px Mukta;color:#0C2D55;gap:8px"><span>{{ c.d }}</span><span style="color:#5E6B7A;text-align:right">{{ c.t }}</span></div></sc-for>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<a href="tel:9800000000" style="height:50px;border-radius:25px;background:#237A23;color:#fff;font:600 15px Mukta;display:flex;align-items:center;justify-content:center;text-decoration:none">Call mother</a>
+<button onClick="{{ toAsha }}" style="height:50px;border-radius:25px;border:2px solid #0C2D55;background:#fff;color:#0C2D55;font:600 15px Mukta;cursor:pointer">Mark visited</button>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+
+<aside style="width:100%;max-width:400px;color:#E9E4DC;display:flex;flex-direction:column;gap:20px">
+<div>
+<div style="font:700 30px/1.1 'Baloo 2';color:#fff">Janani · prototype flow</div>
+<div style="font:400 15px/1.5 Mukta;color:#A9A49C;margin-top:6px;text-wrap:pretty">Voice-first pregnancy companion and ASHA dashboard. Click any step to jump; inside the phone, tap the mic to answer each question.</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<div style="font:600 12px Mukta;letter-spacing:.08em;color:#F08A1C;margin-bottom:4px">MOTHER APP</div>
+<sc-for list="{{ flowMother }}" as="f" hint-placeholder-count="10">
+<button onClick="{{ f.go }}" style="border:none;text-align:left;cursor:pointer;display:grid;grid-template-columns:30px 1fr;gap:10px;padding:10px 12px;border-radius:14px;background:{{ f.bg }};color:inherit;transition:background .2s" style-hover="background:rgba(255,255,255,.06)">
+<span style="font:600 13px Mukta;color:#7E7A73;padding-top:2px">{{ f.n }}</span>
+<span><span style="display:block;font:600 16px Mukta;color:#fff">{{ f.t }}</span><span style="display:block;font:400 13px/1.4 Mukta;color:#A9A49C">{{ f.s }}</span><span style="display:block;font:500 12px Mukta;color:#9BCB8E;margin-top:2px">{{ f.e }}</span></span>
+</button>
+</sc-for>
+<div style="font:600 12px Mukta;letter-spacing:.08em;color:#F08A1C;margin:14px 0 4px">ASHA APP</div>
+<sc-for list="{{ flowAsha }}" as="f" hint-placeholder-count="2">
+<button onClick="{{ f.go }}" style="border:none;text-align:left;cursor:pointer;display:grid;grid-template-columns:30px 1fr;gap:10px;padding:10px 12px;border-radius:14px;background:{{ f.bg }};color:inherit">
+<span style="font:600 13px Mukta;color:#7E7A73;padding-top:2px">{{ f.n }}</span>
+<span><span style="display:block;font:600 16px Mukta;color:#fff">{{ f.t }}</span><span style="display:block;font:400 13px/1.4 Mukta;color:#A9A49C">{{ f.s }}</span></span>
+</button>
+</sc-for>
+</div>
+<div style="border-top:1px solid rgba(255,255,255,.1);padding-top:16px;font:400 13px/1.55 Mukta;color:#A9A49C;text-wrap:pretty">Demo path: onboard → weekly talk (transport gets filled, plan 3/5 → 4/5) → SOS → ASHA dashboard shows Rita’s updated plan and SOS alert. Green text = avatar expressions used on that screen.</div>
+</aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;startScreen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;splash&quot;,&quot;lang&quot;,&quot;meet&quot;,&quot;onb&quot;,&quot;home&quot;,&quot;call&quot;,&quot;danger&quot;,&quot;plan&quot;,&quot;sos&quot;,&quot;phone&quot;,&quot;asha&quot;,&quot;ashaDetail&quot;],&quot;default&quot;:&quot;splash&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;captions&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;both&quot;,&quot;hi&quot;,&quot;en&quot;],&quot;default&quot;:&quot;both&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;autoPlay&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
+const ONB = [
+  {w:'a',e:'welcoming',hi:'नमस्ते! मैं जननी हूँ, आपकी देखभाल करने वाली बहन। आपका नाम क्या है?',en:'Namaste! I am Janani, your care sister. What is your name?'},
+  {w:'u',hi:'रीता',en:'Rita'},
+  {w:'a',e:'speaking',hi:'आपका नाम रीता है, सही?',en:'Your name is Rita, right?'},
+  {w:'u',hi:'हाँ',en:'Yes',set:{name:'रीता'}},
+  {w:'a',e:'explaining',hi:'कौन सा महीना चल रहा है?',en:'Which month of pregnancy are you in?'},
+  {w:'u',hi:'सातवाँ महीना',en:'The seventh month',set:{month:'7वाँ महीना'}},
+  {w:'a',e:'speaking',hi:'आपकी आशा दीदी का नाम क्या है?',en:'What is your ASHA didi’s name?'},
+  {w:'u',hi:'सुनीता दीदी',en:'Sunita didi',set:{asha:'सुनीता'}},
+  {w:'a',e:'speaking',hi:'मुसीबत में हम किसे फ़ोन करें?',en:'Who should we call in an emergency?'},
+  {w:'u',hi:'मेरी सास, कमला',en:'My mother-in-law, Kamla',set:{contact:'कमला'}},
+  {w:'a',e:'thinking',hi:'क्या आपका RCH नंबर है? गर्भावस्था पंजीकृत है?',en:'Do you have an RCH number? Is your pregnancy registered?'},
+  {w:'u',hi:'पता नहीं',en:'I don’t know',set:{rch:'बाकी'}},
+  {w:'a',e:'supportive',hi:'कोई बात नहीं। सुनीता दीदी पंजीकरण करवा देंगी। मैंने उन्हें बता दिया है।',en:'No problem. Sunita didi will help you register. I have told her.'},
+  {w:'a',e:'celebrating',hi:'सब तैयार है, रीता! हर हफ़्ते मैं आपसे बात करूँगी।',en:'All set, Rita! I will talk with you every week.'}
+];
+const CALL = [
+  {w:'a',e:'welcoming',hi:'नमस्ते रीता! आज आप कैसा महसूस कर रही हैं?',en:'Namaste Rita! How are you feeling today?'},
+  {w:'u',hi:'मैं थक गई हूँ।',en:'I am tired.'},
+  {w:'a',e:'empathetic',hi:'इस समय थकान आम है। आराम कीजिए। ज़्यादा हो तो सुनीता दीदी को बताना।',en:'Tiredness is common now. Rest. Tell Sunita didi if it gets worse.'},
+  {w:'a',e:'explaining',hi:'डिलीवरी में 9 हफ़्ते बाकी हैं। आपका बच्चा अब आँखें खोल सकता है।',en:'Nine weeks to go. Your baby can now open its eyes.'},
+  {w:'a',e:'speaking',hi:'क्या आप खून की जाँच के लिए गई थीं?',en:'Did you go for your blood test?'},
+  {w:'u',hi:'हाँ, पिछले सोमवार।',en:'Yes, last Monday.'},
+  {w:'a',e:'happy',hi:'बहुत अच्छा! अगली जाँच 4 दिसंबर को है।',en:'Very good! Your next check-up is on 4 December.'},
+  {w:'a',e:'encouraging',hi:'अब योजना बनाते हैं। दर्द शुरू हो तो अस्पताल कौन ले जाएगा?',en:'Let’s plan. Who will take you to hospital when pain starts?'},
+  {w:'u',hi:'पति काम पर होंगे, पता नहीं।',en:'My husband will be at work, I don’t know.'},
+  {w:'a',e:'supportive',hi:'कोई बात नहीं। कौन पड़ोसी एम्बुलेंस बुला सकता है? नाम बताइए।',en:'That’s okay. Which neighbour can call the ambulance? Say their name.'},
+  {w:'u',hi:'मोनू।',en:'Monu.'},
+  {w:'a',e:'speaking',hi:'तो मोनू एम्बुलेंस बुलाएँगे। सही है?',en:'So Monu will call the ambulance. Right?'},
+  {w:'u',hi:'हाँ।',en:'Yes.',plan:{transport:'मोनू एम्बुलेंस बुलाएँगे'}},
+  {w:'a',e:'celebrating',hi:'शाबाश! 5 में से 4 तैयार। अगली बार रक्तदाता तय करेंगे।',en:'Well done! 4 of 5 ready. Next time we choose a blood donor.'},
+  {w:'a',e:'calm',hi:'याद रखें: तेज़ खून, दौरे, तेज़ सिरदर्द, बुखार या बच्चा न हिले, तो तुरंत 108 पर कॉल करें।',en:'Remember: bleeding, fits, severe headache, fever or baby not moving — call 108 at once.'},
+  {w:'a',e:'goodbye',hi:'अपना ध्यान रखिए, रीता। अगले हफ़्ते बात करेंगे।',en:'Take care, Rita. We’ll talk next week.'}
+];
+const PLAN_KEYS = [['transport','वाहन','Transport'],['companion','साथी','Companion'],['money','पैसे','Money'],['hospital','अस्पताल','Hospital'],['donor','रक्तदाता','Blood donor']];
+const PROFILE_KEYS = [['name','नाम'],['month','महीना'],['asha','आशा'],['contact','संपर्क'],['rch','RCH']];
+const PHASE = {
+  speaking:{hi:'बोल रही हैं',en:'Speaking',color:'#F08A1C'},
+  await:{hi:'आपकी बारी',en:'Your turn',color:'#237A23'},
+  listening:{hi:'सुन रही हैं',en:'Listening',color:'#237A23'},
+  thinking:{hi:'सोच रही हैं',en:'Thinking',color:'#4C60D9'},
+  done:{hi:'बातचीत पूरी',en:'Call complete',color:'#237A23'},
+  danger:{hi:'ज़रूरी',en:'Urgent',color:'#D93B30'}
+};
+const G = (t,bg,fg)=>({t,bg,fg});
+const RED = ['#FDE4E1','#B3261E'], AMB = ['#FFF0E0','#9A4A00'], GRN = ['#E3F3DF','#1E6B1E'];
+
+class Component extends DCLogic {
+  state = { screen:'splash', lang:'hi', conv:'onb', i:-1, phase:'speaking', expr:'welcoming', msgs:[], profile:{},
+    plan:{transport:null,companion:'सास कमला',money:'₹3,000 बचत',hospital:'CHC बाराबंकी',donor:null},
+    danger:false, dangerFlag:false, sos:'confirm', sosAck:false, callDone:false, meetExpr:'welcoming', phoneExpr:'speaking', selId:'rita', playing:false };
+  t = [];
+  later(ms, fn){ this.t.push(setTimeout(fn, ms)); }
+  clear(){ this.t.forEach(clearTimeout); this.t = []; clearInterval(this.iv); }
+  componentDidMount(){ this.jump(this.props.startScreen ?? 'splash'); }
+  componentWillUnmount(){ this.clear(); }
+
+  jump(k){
+    this.clear();
+    if (k==='onb') return this.startConv('onb');
+    if (k==='call') return this.startConv('call');
+    if (k==='danger'){ this.startConv('call'); return this.later(300, ()=>this.triggerDanger()); }
+    if (k==='ashaDetail') return this.setState({screen:'ashaDetail', selId:'rita'});
+    const extra = {};
+    if (k==='sos') extra.sos = 'confirm', extra.sosAck = false;
+    this.setState({screen:k, ...extra});
+    if (k==='splash') this.later(2600, ()=>this.jump('lang'));
+    if (k==='meet'){ this.setState({meetExpr:'welcoming'}); this.later(2600, ()=>this.setState({meetExpr:'idle'})); }
+    if (k==='phone'){ this.iv = setInterval(()=>this.setState(s=>({phoneExpr:s.phoneExpr==='speaking'?'listening':'speaking'})), 3000); }
+  }
+  script(){ return this.state.conv==='onb' ? ONB : CALL; }
+  startConv(conv){
+    this.clear();
+    this.setState({screen:'convo', conv, i:-1, msgs:[], danger:false, phase:'speaking', expr:'welcoming'}, ()=>this.advance(0));
+  }
+  advance(i){
+    const sc = this.script();
+    if (i >= sc.length){
+      this.setState(s=>({phase:'done', callDone: s.conv==='call' ? true : s.callDone}));
+      return;
+    }
+    const st = sc[i];
+    if (st.w==='a'){
+      this.setState(s=>({i, phase:'speaking', expr:st.e, msgs:[...s.msgs, st]}));
+      this.later(Math.max(2400, st.hi.length*60), ()=>this.advance(i+1));
+    } else {
+      this.setState({i, phase:'await', expr:'idle'});
+      if (this.props.autoPlay) this.later(1400, ()=>this.answer());
+    }
+  }
+  answer(){
+    if (this.state.phase!=='await') return;
+    const i = this.state.i, st = this.script()[i];
+    this.setState({phase:'listening', expr:'listening'});
+    this.later(1300, ()=>{
+      this.setState(s=>({phase:'thinking', expr:'thinking', msgs:[...s.msgs, st],
+        profile: st.set ? {...s.profile, ...st.set} : s.profile,
+        plan: st.plan ? {...s.plan, ...st.plan} : s.plan}));
+      this.later(800, ()=>this.advance(i+1));
+    });
+  }
+  triggerDanger(){
+    this.clear();
+    const m = {w:'u',hi:'खून आ रहा है।',en:'I am bleeding.'};
+    this.setState(s=>({danger:true, dangerFlag:true, phase:'danger', expr:'emergency', msgs:[...s.msgs, m]}));
+  }
+  sendSos(){
+    this.setState({sos:'sent', sosAck:false});
+    this.later(2500, ()=>this.setState({sosAck:true}));
+  }
+
+  av(expr, size, ring){
+    const h = React.createElement;
+    const rc = {listen:'#2E8B2E', speak:'#F08A1C', alert:'#D93B30', think:'#4C60D9'}[ring];
+    const ringEl = d => h('div',{key:'r'+d,style:{position:'absolute',inset:-4,borderRadius:'50%',border:`3px solid ${rc}`,animation:`jnPulse 1.8s ease-out ${d}s infinite`}});
+    const move = ring==='speak' ? 'jnTalk 1s ease-in-out .5s infinite' : 'jnBreathe 4.4s ease-in-out .5s infinite';
+    return h('div',{style:{position:'relative',width:size,height:size,flexShrink:0}},
+      rc && ringEl(0), rc && ringEl(.9),
+      h('div',{style:{position:'absolute',inset:0,borderRadius:'50%',overflow:'hidden',background:'#FBEADB',border:`${Math.max(3,Math.round(size/36))}px solid #fff`,boxShadow:'0 12px 30px rgba(12,45,85,.16)'}},
+        h('img',{key:expr,src:`avatar/${expr}.png`,alt:`Janani — ${expr}`,style:{width:'100%',height:'100%',objectFit:'cover',display:'block',transformOrigin:'50% 95%',animation:`jnIn .5s ease both, ${move}`}})));
+  }
+  wave(color, n, h, active=true){
+    const e = React.createElement;
+    return e('div',{style:{display:'flex',gap:5,alignItems:'center',height:h}},
+      Array.from({length:n},(_,k)=>e('span',{key:k,style:{width:5,height:h*(0.45+0.55*Math.abs(Math.sin(k*1.7+1))),borderRadius:3,background:color,transformOrigin:'50% 50%',animation:active?`jnWave ${0.8+(k%3)*0.2}s ease-in-out ${k*0.09}s infinite`:'none',transform:active?undefined:'scaleY(.35)'}})));
+  }
+
+  renderVals(){
+    const s = this.state, cap = this.props.captions ?? 'both';
+    const go = k => () => this.jump(k);
+    const ringFor = {speaking:'speak', listening:'listen', thinking:'think', danger:'alert'}[s.phase];
+    const planDone = PLAN_KEYS.filter(([k])=>s.plan[k]).length;
+    const missing = PLAN_KEYS.filter(([k])=>!s.plan[k]).map(([,hi])=>hi);
+    const msgs = s.msgs.map((m,k)=>({...m, key:k, who: m.w==='a'?'जननी · Janani':'आप · You', color: m.w==='a'?'#C65F00':'#237A23'}));
+    const sc = this.script(), nextU = s.phase==='await' ? sc[s.i] : null;
+    const isOnb = s.conv==='onb';
+    const strip = isOnb
+      ? PROFILE_KEYS.map(([k,l])=>{ const v=s.profile[k]; return {label: v ? `${l}: ${v}` : l, bg: v?'#E3F3DF':'#fff', fg: v?'#1E6B1E':'#8A929B', dot: v?'#2E8B2E':'#D6CDC2'}; })
+      : PLAN_KEYS.map(([k,hi])=>{ const v=s.plan[k]; return {label:hi, bg: v?'#E3F3DF':'#FDE4E1', fg: v?'#1E6B1E':'#B3261E', dot: v?'#2E8B2E':'#D93B30'}; });
+    const screenNames = {splash:'01',lang:'02',meet:'03',home:'05',plan:'08',sos:'09',phone:'10',asha:'11',ashaDetail:'12'};
+    const cur = s.screen==='convo' ? (s.danger?'07':isOnb?'04':'06') : screenNames[s.screen];
+    const F = (n,t,sub,e,k)=>({n,t,s:sub,e,go:go(k),bg: cur===n?'rgba(240,138,28,.16)':'transparent'});
+
+    const ritaAlerts = [];
+    if (s.sos==='sent' && s.screen!=='sos' || s.sosAck) ritaAlerts.push(G('SOS · Labour started',...RED));
+    if (s.dangerFlag) ritaAlerts.push(G('Danger sign',...RED));
+    if (!s.plan.transport) ritaAlerts.push(G('No transport',...AMB));
+    ritaAlerts.push(G('RCH not registered',...AMB));
+    const plans = {
+      rita: PLAN_KEYS.map(([k,hi])=>({hi, val:s.plan[k]||'तय नहीं · Missing', ok:!!s.plan[k]})),
+      pooja: PLAN_KEYS.map(([,hi],k)=>({hi, val:['भाई का ऑटो','माँ','₹5,000','PHC हैदरगढ़','पति'][k], ok:true})),
+      kavita: PLAN_KEYS.map(([,hi],k)=>({hi, val:['तय नहीं','बहन',null,null,null][k]||'तय नहीं', ok:k===1})),
+      anjali: PLAN_KEYS.map(([,hi],k)=>({hi, val:[null,'सास','₹2,000','CHC बाराबंकी',null][k]||'तय नहीं', ok:[1,2,3].includes(k)})),
+      meena: PLAN_KEYS.map(([,hi],k)=>({hi, val:k===3?'CHC बाराबंकी':'तय नहीं', ok:k===3}))
+    };
+    const EN = {'सास कमला':'Mother-in-law Kamla','₹3,000 बचत':'₹3,000 saved','CHC बाराबंकी':'CHC Barabanki','मोनू एम्बुलेंस बुलाएँगे':'Monu will call the ambulance'};
+    const enPlan = { rita: PLAN_KEYS.map(([k])=>s.plan[k] ? (EN[s.plan[k]]||s.plan[k]) : 'Missing'),
+      pooja:['Brother’s auto','Mother','₹5,000','PHC Haidergarh','Husband'], kavita:['Missing','Sister','Missing','Missing','Missing'],
+      anjali:['Missing','Mother-in-law','₹2,000','CHC Barabanki','Missing'], meena:['Missing','Missing','Missing','CHC Barabanki','Missing'] };
+    Object.keys(plans).forEach(id=>plans[id]=plans[id].map((x,k)=>({...x, en:PLAN_KEYS[k][2], val:enPlan[id][k]})));
+    const ritaUrgent = ritaAlerts.some(a=>a.bg===RED[0]);
+    let mothers = [
+      {id:'rita',name:'Rita Devi',week:31,village:'Rampur',lang:'Hindi',alerts:ritaAlerts,urgent:ritaUrgent,calls:[{d:s.callDone?'Today':'21 Nov',t:s.callDone?'Plan 4/5 · transport confirmed':'Said she feels tired'},{d:'14 Nov',t:'Check-up reminder'},{d:'7 Nov',t:'First call'}]},
+      {id:'pooja',name:'Pooja Yadav',week:38,village:'Haidergarh',lang:'Hindi',alerts:[G('Danger sign · 12 min ago',...RED)],urgent:true,calls:[{d:'Today',t:'“Very bad headache”'},{d:'20 Nov',t:'Plan 5/5'}]},
+      {id:'kavita',name:'Kavita',week:24,village:'Rampur',lang:'Hindi',alerts:[G('Needs a visit · low mood',...AMB)],calls:[{d:'22 Nov',t:'“I feel very alone”'}]},
+      {id:'anjali',name:'Anjali',week:35,village:'Sirauli',lang:'Hindi',alerts:[G('No transport',...AMB),G('Missed check-up',...AMB)],calls:[{d:'19 Nov',t:'Transport not planned'}]},
+      {id:'meena',name:'Meena',week:14,village:'Rampur',lang:'Hindi',alerts:[G('On track',...GRN)],calls:[{d:'23 Nov',t:'PMMVY explained'}]}
+    ].map(m=>{ const p = plans[m.id]; return {...m, initial:m.name[0], weeksLeft:40-m.week, plan:p.filter(x=>x.ok).length,
+      avBg: m.urgent?'#FDE4E1':'#EEF1F6', avFg: m.urgent?'#B3261E':'#0C2D55',
+      planRows: p.map(x=>({...x, dot:x.ok?'#2E8B2E':'#D93B30', vc:x.ok?'#3D4650':'#B3261E'})),
+      open: ()=>this.setState({screen:'ashaDetail', selId:m.id, playing:false})}; });
+    mothers.sort((a,b)=>(b.urgent?1:0)-(a.urgent?1:0));
+    const sel = mothers.find(m=>m.id===s.selId) || mothers[0];
+    const navItems = [['home','होम','Home'],['plan','योजना','Plan'],['phone','फ़ोन मोड','Call mode']];
+    const ashaScreen = s.screen==='asha'||s.screen==='ashaDetail';
+
+    return {
+      is: {splash:s.screen==='splash',lang:s.screen==='lang',meet:s.screen==='meet',convo:s.screen==='convo',home:s.screen==='home',plan:s.screen==='plan',sos:s.screen==='sos',phone:s.screen==='phone',asha:s.screen==='asha',ashaDetail:s.screen==='ashaDetail'},
+      appLabel: ashaScreen ? 'ASHA app · Sunita Devi' : 'Mother app · रीता',
+      statusColor: s.screen==='phone' ? '#fff' : '#0C2D55',
+      statusBg: s.screen==='phone' ? 'transparent' : (s.screen==='asha'||s.screen==='ashaDetail') ? '#F6F3EE' : 'transparent',
+      toLang: go('lang'), toMeet: go('meet'), toHome: go('home'), toPlan: go('plan'), toSos: go('sos'), toPhone: go('phone'), toAsha: go('asha'),
+      startOnb: go('onb'), startCall: go('call'),
+      waveGreen: this.wave('#237A23', 7, 26),
+      avLang: this.av('welcoming', 84),
+      avMeet: this.av(s.meetExpr, 220),
+      avHome: this.av(s.callDone?'happy':'idle', 72),
+      avPlan: this.av(planDone>=4?'celebrating':'encouraging', 80),
+      avConvo: this.av(s.expr, 190, ringFor),
+      avDanger: this.av('emergency', 150, 'alert'),
+      avSos: this.av(s.sos==='sent'?'supportive':'emergency', 160, s.sos==='sent'?undefined:'alert'),
+      avPhone: this.av(s.phoneExpr, 190, s.phoneExpr==='speaking'?'speak':'listen'),
+      wavePhone: this.wave(s.phoneExpr==='speaking'?'#F08A1C':'#6FCB6F', 11, 36),
+      waveNote: this.wave('#F8C48A', 22, 22, s.playing),
+      togglePlay: ()=>this.setState(x=>({playing:!x.playing})),
+      playW: s.playing ? 14 : 15, playClip: s.playing ? 'polygon(0 0,35% 0,35% 100%,0 100%,0 0,65% 0,100% 0,100% 100%,65% 100%,65% 0)' : 'polygon(10% 0,100% 50%,10% 100%)',
+      langs: [['hi','हिन्दी','Hindi','Mukta'],['mr','मराठी','Marathi','Mukta'],['bn','বাংলা','Bengali',"'Noto Sans Bengali'"],['ta','தமிழ்','Tamil',"'Noto Sans Tamil'"]].map(([k,native,en,font])=>({native,en,font,
+        bg: s.lang===k?'#E3F3DF':'#fff', border: s.lang===k?'#2E8B2E':'#F0E3D3', mark: s.lang===k?'✓ चुनी गई · Selected':'◀︎) सुनें · Listen',
+        pick: ()=>this.setState({lang:k})})),
+      pickEnglish: ()=>this.setState({lang:'en'}),
+      convLabel: isOnb ? '04 Voice onboarding' : '06 Weekly call',
+      convTitle: isOnb ? 'जननी से मिलिए' : 'हफ़्ते की बातचीत',
+      convSub: isOnb ? 'Getting to know you' : 'Week 31 · Weekly talk',
+      phase: PHASE[s.phase], isCall: !isOnb,
+      curMsg: msgs[msgs.length-1] || null, prevMsg: msgs.length>1 ? msgs[msgs.length-2] : null,
+      showHi: cap!=='en', showEn: cap!=='hi',
+      strip, showMic: s.phase!=='done' && !s.danger, isDone: s.phase==='done', danger: s.danger,
+      hint: nextU ? `कहिए · Say: “${nextU.hi}”` : s.phase==='listening' ? 'सुन रही हूँ…' : '',
+      micBg: s.phase==='await' ? '#237A23' : s.phase==='listening' ? '#1E6B1E' : '#A9B5A6',
+      micRings: s.phase==='await' ? React.createElement('span',{style:{position:'absolute',inset:-8,borderRadius:'50%',border:'3px solid #2E8B2E',animation:'jnPulse 1.6s ease-out infinite'}}) : null,
+      answer: ()=>this.answer(), triggerDanger: ()=>this.triggerDanger(),
+      planDone, planBars: PLAN_KEYS.map(([k])=>({c: s.plan[k]?'#2E8B2E':'#F3D2CD'})),
+      planMissing: missing.length ? `बाकी: ${missing.join(', ')}` : 'योजना पूरी!',
+      planItems: PLAN_KEYS.map(([k,hi,en])=>{ const v=s.plan[k]; return {hi,en,val: v || 'अगली बातचीत में पूछेंगी · Janani will ask next',
+        mark: v?'✓':'!', iconBg: v?'#E3F3DF':'#FDE4E1', fg: v?'#1E6B1E':'#B3261E', border: v?'transparent':'#F6C9C3', valColor: v?'#3D4650':'#B3261E'}; }),
+      nav: navItems.map(([k,hi,en])=>({hi,en,go:go(k),c: s.screen===k?'#237A23':'#5E6B7A',bar: s.screen===k?'#237A23':'transparent'})),
+      sosConfirm: s.sos==='confirm', sosSent: s.sos==='sent',
+      sosSteps: [
+        {hi:'108 डायलर खुला',en:'Ambulance dialler opened',ok:true},
+        {hi:'मोनू और कमला को SMS',en:'SMS with location to Monu & Kamla',ok:true},
+        {hi:'स्थान भेजा: रामपुर, बाराबंकी',en:'GPS location shared',ok:true},
+        {hi: s.sosAck?'सुनीता दीदी ने देखा, आ रही हैं':'सुनीता दीदी को अलर्ट भेजा…',en: s.sosAck?'ASHA acknowledged · on her way':'Waiting for ASHA to acknowledge',ok:s.sosAck}
+      ].map(x=>({...x, mark:x.ok?'✓':'…', bg:x.ok?'#E3F3DF':'#FFF0E0', fg:x.ok?'#1E6B1E':'#9A4A00'})),
+      sendSos: ()=>this.sendSos(),
+      phoneBtns: [{label:'म्यूट',bg:'rgba(255,255,255,.12)',w:18,h:18,go:()=>{}},{label:'स्पीकर',bg:'rgba(255,255,255,.12)',w:22,h:14,go:()=>{}},{label:'कॉल बंद',bg:'#D93B30',w:28,h:9,go:go('home')}],
+      ashaStats: [
+        {n:mothers.filter(m=>m.urgent).length, hi:'तुरंत', en:'Urgent', bg:'#FDE4E1', fg:'#B3261E'},
+        {n:mothers.filter(m=>!m.urgent && m.alerts.some(a=>a.bg===AMB[0])).length, hi:'ध्यान दें', en:'Need action', bg:'#FFF0E0', fg:'#9A4A00'},
+        {n:mothers.length, hi:'माताएँ', en:'Mothers', bg:'#fff', fg:'#0C2D55'}
+      ],
+      mothers, sel,
+      flowMother: [
+        F('01','Splash','Logo and bilingual promise','—','splash'),
+        F('02','Language','हिन्दी · मराठी · বাংলা · தமிழ்','Welcoming','lang'),
+        F('03','Meet Janani','Care-sister intro, tap to speak','Welcoming → Idle','meet'),
+        F('04','Voice onboarding','Name, month, ASHA, contact, RCH — each confirmed','Welcoming · Listening · Thinking · Supportive · Celebrating','onb'),
+        F('05','Home','Countdown, plan 3/5, next check-up, SOS','Idle → Happy after the call','home'),
+        F('06','Weekly talk','Feelings → this week → check-up → birth plan → safety','Empathetic · Explaining · Happy · Encouraging · Calm · Goodbye','call'),
+        F('07','Danger sign','Keyword match stops the call','Emergency','danger'),
+        F('08','Birth plan','Five items, red until confirmed','Encouraging / Celebrating','plan'),
+        F('09','SOS','Confirm → 108, SMS, ASHA alert','Emergency → Supportive','sos'),
+        F('10','Phone call mode','Text-free, same conversation','Speaking ↔ Listening','phone')
+      ],
+      flowAsha: [
+        F('11','ASHA dashboard','Urgent first; plan status and alerts','','asha'),
+        F('12','Mother detail','Voice note, plan, call history','','ashaDetail')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

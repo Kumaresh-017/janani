@@ -1,0 +1,63 @@
+{
+  "chat.from": {
+    "note": "Live: spoken before the ASHA's translated message.",
+    "demo": true,
+    "en": "{asha} says:",
+    "kn": "{asha} ಅಕ್ಕ ಹೇಳ್ತಿದ್ದಾರೆ:",
+    "ta": "{asha} அக்கா சொல்றாங்க:",
+    "hi": "{asha} दीदी कह रही हैं:",
+    "mr": "{asha} ताई म्हणतात:"
+  },
+  "chat.sent": {
+    "en": "Sent to your ASHA.",
+    "kn": "ನಿಮ್ಮ ಆಶಾ ಅಕ್ಕನಿಗೆ ಕಳುಹಿಸಲಾಗಿದೆ.",
+    "ta": "ஆஷா அக்காவுக்கு அனுப்பிட்டேன்.",
+    "hi": "आशा दीदी को भेज दिया।",
+    "mr": "आशा ताईंना पाठवलं."
+  },
+  "chat.tellAsha": {
+    "note": "Ask Janani: 'Tell Selvi akka …' goes to the ASHA chat.",
+    "en": "Okay. I'll tell your ASHA.",
+    "kn": "ಸರಿ. ನಿಮ್ಮ ಆಶಾ ಅಕ್ಕನಿಗೆ ಹೇಳ್ತೀನಿ.",
+    "ta": "சரி. ஆஷா அக்காகிட்ட சொல்லிடறேன்.",
+    "hi": "ठीक है। आशा दीदी को बता दूँगी।",
+    "mr": "बरं. आशा ताईंना सांगते."
+  },
+  "chat.quick.coming": {
+    "note": "ASHA quick replies: arrive already translated and play in the mother's language.",
+    "demo": true,
+    "en": "I'm coming.",
+    "kn": "ನಾನು ಬರ್ತಿದ್ದೀನಿ.",
+    "ta": "நான் வந்துட்டிருக்கேன்.",
+    "hi": "मैं आ रही हूँ।",
+    "mr": "मी येते आहे."
+  },
+  "chat.quick.phcTomorrow": {
+    "en": "Go to the health centre tomorrow.",
+    "kn": "ನಾಳೆ ಆರೋಗ್ಯ ಕೇಂದ್ರಕ್ಕೆ ಹೋಗಿ.",
+    "ta": "நாளைக்கு சுகாதார நிலையத்துக்கு போங்க.",
+    "hi": "कल स्वास्थ्य केंद्र जाइए।",
+    "mr": "उद्या आरोग्य केंद्रात जा."
+  },
+  "chat.quick.bringCard": {
+    "en": "Bring your mother and baby card.",
+    "kn": "ನಿಮ್ಮ ತಾಯಿ-ಮಗು ಕಾರ್ಡ್ ತೆಗೆದುಕೊಂಡು ಬನ್ನಿ.",
+    "ta": "தாய்-சேய் கார்ட எடுத்துட்டு வாங்க.",
+    "hi": "माँ-बच्चे का कार्ड साथ लाइए।",
+    "mr": "आई-बाळाचं कार्ड सोबत आणा."
+  },
+  "chat.quick.callMe": {
+    "en": "Please call me.",
+    "kn": "ದಯವಿಟ್ಟು ನನಗೆ ಫೋನ್ ಮಾಡಿ.",
+    "ta": "எனக்கு ஒரு போன் பண்ணுங்க.",
+    "hi": "मुझे फ़ोन कीजिए।",
+    "mr": "मला फोन करा."
+  },
+  "chat.quick.wellDone": {
+    "en": "Well done. Keep it up.",
+    "kn": "ತುಂಬಾ ಚೆನ್ನಾಗಿ ಮಾಡಿದ್ರಿ. ಹೀಗೇ ಮುಂದುವರಿಸಿ.",
+    "ta": "நல்லா பண்ணீங்க. இப்படியே தொடருங்க.",
+    "hi": "बहुत अच्छा। ऐसे ही करते रहिए।",
+    "mr": "छान केलं. असंच चालू ठेवा."
+  }
+}

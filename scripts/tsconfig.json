@@ -1,0 +1,12 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "lib": ["ES2023", "DOM"],
+    "module": "ESNext",
+    "target": "ES2023",
+    "noEmit": true,
+    "allowImportingTsExtensions": false
+  },
+  "include": ["*.ts", "lib/*.ts"]
+}

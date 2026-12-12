@@ -1,0 +1,124 @@
+[
+  {
+    "id": "mh_jsy",
+    "level": "state",
+    "state": "MH",
+    "kind": "cash",
+    "priority": 12,
+    "amount": 700,
+    "name": {
+      "en": "Janani Suraksha Yojana (Maharashtra)",
+      "kn": "ಜನನಿ ಸುರಕ್ಷಾ ಯೋಜನೆ (ಮಹಾರಾಷ್ಟ್ರ)",
+      "ta": "ஜனனி சுரக்ஷா திட்டம் (மகாராஷ்டிரா)",
+      "hi": "जननी सुरक्षा योजना (महाराष्ट्र)",
+      "mr": "जननी सुरक्षा योजना (महाराष्ट्र)"
+    },
+    "benefit": "Janani Suraksha Yojana as implemented in Maharashtra: ₹700 cash for a BPL, SC or ST mother aged 19+ who delivers in a government or accredited facility, for up to two live births. Paid after institutional delivery.",
+    "say": {
+      "en": "If you deliver at a government hospital, you get seven hundred rupees under Janani Suraksha.",
+      "kn": "ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆಯಲ್ಲಿ ಹೆರಿಗೆ ಮಾಡಿಸಿದರೆ ಜನನಿ ಸುರಕ್ಷಾ ಯೋಜನೆಯಡಿ ಏಳು ನೂರು ರೂಪಾಯಿ ಸಿಗುತ್ತದೆ.",
+      "ta": "அரசு ஆஸ்பத்திரில பிரசவம் பண்ணா ஜனனி சுரக்ஷா திட்டத்துல எழுநூறு ரூபா கிடைக்கும்.",
+      "hi": "सरकारी अस्पताल में डिलीवरी करने पर जननी सुरक्षा योजना से सात सौ रुपये मिलते हैं।",
+      "mr": "सरकारी दवाखान्यात प्रसूती केल्यास जननी सुरक्षा योजनेतून सातशे रुपये मिळतात."
+    },
+    "next": {
+      "en": "Deliver at a government or accredited facility and give your bank details to the nurse.",
+      "kn": "ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆಯಲ್ಲಿ ಹೆರಿಗೆ ಮಾಡಿಸಿ ಮತ್ತು ನರ್ಸ್‌ಗೆ ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ವಿವರ ಕೊಡಿ.",
+      "ta": "அரசு ஆஸ்பத்திரில பிரசவம் பண்ணி நர்ஸ்கிட்ட உங்க பேங்க் விவரம் குடுங்க.",
+      "hi": "सरकारी या मान्यता प्राप्त अस्पताल में डिलीवरी कीजिए और नर्स दीदी को बैंक की जानकारी दीजिए।",
+      "mr": "सरकारी किंवा मान्यताप्राप्त दवाखान्यात प्रसूती करा आणि नर्स ताईंना बँकेची माहिती द्या."
+    },
+    "rules": {
+      "all": [
+        { "fact": "age", "op": "gte", "value": 19 },
+        { "fact": "liveChildren", "op": "lte", "value": 1 },
+        { "any": [
+          { "fact": "bpl", "op": "eq", "value": true },
+          { "fact": "scSt", "op": "eq", "value": true }
+        ] }
+      ]
+    },
+    "documents": ["aadhaar", "bank_passbook", "mcp_card", "bpl_card"],
+    "office": "phc",
+    "steps": ["Register the pregnancy with the ANM/ASHA", "Deliver at a government or accredited facility", "Give bank account details; cash is paid after delivery"],
+    "source": { "url": "https://nhm.gov.in/index1.php?lang=1&level=3&sublinkid=842&lid=309", "checked": "2026-12-10" },
+    "review": "Demo-scope: JSY cash amount and the BPL/SC-ST eligibility for a non-LPS state are from secondary sources; confirm the current Maharashtra GR before the finale."
+  },
+  {
+    "id": "mh_amrut_aahar",
+    "level": "state",
+    "state": "MH",
+    "kind": "service",
+    "priority": 14,
+    "name": {
+      "en": "Dr. A.P.J. Abdul Kalam Amrut Aahar Yojana",
+      "kn": "ಡಾ. ಎ.ಪಿ.ಜೆ. ಅಬ್ದುಲ್ ಕಲಾಂ ಅಮೃತ ಆಹಾರ ಯೋಜನೆ",
+      "ta": "டாக்டர் ஏ.பி.ஜே. அப்துல் கலாம் அம்ருத் ஆஹார் திட்டம்",
+      "hi": "डॉ. ए.पी.जे. अब्दुल कलाम अमृत आहार योजना",
+      "mr": "डॉ. ए.पी.जे. अब्दुल कलाम अमृत आहार योजना"
+    },
+    "benefit": "One full hot cooked meal each day for pregnant and lactating mothers through the Anganwadi (originally for tribal/scheduled areas), to improve nutrition during and after pregnancy.",
+    "say": {
+      "en": "At the Anganwadi you can get a hot meal every day while you are pregnant and feeding.",
+      "kn": "ಗರ್ಭಾವಸ್ಥೆ ಮತ್ತು ಹಾಲುಣಿಸುವ ಸಮಯದಲ್ಲಿ ಅಂಗನವಾಡಿಯಲ್ಲಿ ಪ್ರತಿದಿನ ಬಿಸಿ ಊಟ ಸಿಗುತ್ತದೆ.",
+      "ta": "கர்ப்ப காலத்துலயும் பாலூட்டும் காலத்துலயும் அங்கன்வாடில தினமும் சூடான சாப்பாடு கிடைக்கும்.",
+      "hi": "आंगनवाड़ी में गर्भावस्था और स्तनपान के दौरान हर दिन गरम खाना मिल सकता है।",
+      "mr": "अंगणवाडीत गरोदरपणात आणि स्तनपानाच्या काळात रोज गरम जेवण मिळू शकतं."
+    },
+    "next": {
+      "en": "Ask your Anganwadi worker to add your name for the daily meal.",
+      "kn": "ದಿನನಿತ್ಯದ ಊಟಕ್ಕಾಗಿ ಅಂಗನವಾಡಿ ಕಾರ್ಯಕರ್ತೆಗೆ ನಿಮ್ಮ ಹೆಸರು ಸೇರಿಸಲು ಹೇಳಿ.",
+      "ta": "தினசரி சாப்பாட்டுக்கு அங்கன்வாடி அக்காகிட்ட உங்க பேர சேர்க்க சொல்லுங்க.",
+      "hi": "रोज़ाना खाने के लिए आंगनवाड़ी सेविका से अपना नाम जुड़वाइए।",
+      "mr": "रोजच्या जेवणासाठी अंगणवाडी सेविकेकडे तुमचं नाव नोंदवा."
+    },
+    "rules": { "always": true },
+    "documents": ["aadhaar", "mcp_card"],
+    "office": "anganwadi",
+    "steps": ["Register at the Anganwadi Centre", "Attend for the daily hot meal"],
+    "source": { "url": "https://en.vikaspedia.in/viewcontent/schemesall/state-specific-schemes/welfare-schemes-of-maharashtra", "checked": "2026-12-10" },
+    "review": "Demo-scope: scheme is targeted at scheduled/tribal areas; shown here as general nutrition support. Confirm local coverage."
+  },
+  {
+    "id": "mh_kanya_bhagyashree",
+    "level": "state",
+    "state": "MH",
+    "kind": "cash",
+    "priority": 20,
+    "amount": 50000,
+    "name": {
+      "en": "Majhi Kanya Bhagyashree scheme",
+      "kn": "ಮಾಝಿ ಕನ್ಯಾ ಭಾಗ್ಯಶ್ರೀ ಯೋಜನೆ",
+      "ta": "மாஜி கன்யா பாக்யஸ்ரீ திட்டம்",
+      "hi": "माझी कन्या भाग्यश्री योजना",
+      "mr": "माझी कन्या भाग्यश्री योजना"
+    },
+    "benefit": "Maharashtra Majhi Kanya Bhagyashree Yojana: a fixed deposit / cash benefit for families with one or two girls and no son, when the mother adopts family planning after the birth. Up to about ₹50,000 depending on one or two girls.",
+    "say": {
+      "en": "If your baby is a girl, Maharashtra sets aside money for her under Kanya Bhagyashree.",
+      "kn": "ನಿಮಗೆ ಹೆಣ್ಣು ಮಗುವಾದರೆ, ಮಹಾರಾಷ್ಟ್ರ ಸರ್ಕಾರ ಕನ್ಯಾ ಭಾಗ್ಯಶ್ರೀ ಯೋಜನೆಯಡಿ ಅವಳಿಗಾಗಿ ಹಣ ಮೀಸಲಿಡುತ್ತದೆ.",
+      "ta": "பெண் குழந்தை பிறந்தா, மகாராஷ்டிரா அரசு கன்யா பாக்யஸ்ரீ திட்டத்துல அவளுக்காக பணம் சேமிச்சு வைக்கும்.",
+      "hi": "अगर आपकी बेटी होती है, तो महाराष्ट्र कन्या भाग्यश्री योजना में उसके लिए पैसा जमा करता है।",
+      "mr": "मुलगी झाली तर महाराष्ट्र कन्या भाग्यश्री योजनेत तिच्यासाठी पैसे ठेवतं."
+    },
+    "next": {
+      "en": "After the birth, ask your ASHA or the block office how to apply with the birth certificate.",
+      "kn": "ಹೆರಿಗೆಯ ನಂತರ ಜನನ ಪ್ರಮಾಣಪತ್ರದೊಂದಿಗೆ ಅರ್ಜಿ ಹಾಕಲು ಆಶಾ ಅಕ್ಕ ಅಥವಾ ತಾಲ್ಲೂಕು ಕಚೇರಿಯಲ್ಲಿ ಕೇಳಿ.",
+      "ta": "பிறந்த பிறகு, பிறப்பு சான்றிதழோட விண்ணப்பிக்க ஆஷா அக்கா இல்லனா வட்டார அலுவலகத்துல கேளுங்க.",
+      "hi": "जन्म के बाद, जन्म प्रमाण पत्र के साथ आवेदन के लिए आशा दीदी या ब्लॉक कार्यालय से पूछिए।",
+      "mr": "जन्मानंतर जन्म दाखल्यासह अर्जासाठी आशा ताई किंवा गटकार्यालयाला विचारा."
+    },
+    "rules": {
+      "all": [
+        { "fact": "delivered", "op": "eq", "value": true },
+        { "fact": "babyGirl", "op": "eq", "value": true },
+        { "fact": "liveChildren", "op": "lte", "value": 1 }
+      ]
+    },
+    "documents": ["aadhaar", "bank_passbook", "birth_certificate"],
+    "office": "block_office",
+    "steps": ["After the girl's birth, obtain the birth certificate", "Apply at the block/Women & Child Development office", "Family planning adoption is required for the benefit"],
+    "source": { "url": "https://en.vikaspedia.in/viewcontent/schemesall/state-specific-schemes/welfare-schemes-of-maharashtra", "checked": "2026-12-10" },
+    "review": "Demo-scope: benefit amount and the exact family-planning condition vary by revision; confirm the current GR."
+  }
+]

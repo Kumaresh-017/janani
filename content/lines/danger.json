@@ -1,0 +1,35 @@
+{
+  "danger.grid.intro": {
+    "note": "'When to call for help' picture grid on Home.",
+    "demo": true, "medical": true,
+    "en": "If any of these happen, press SOS at once.",
+    "kn": "ಇವುಗಳಲ್ಲಿ ಏನಾದರೂ ಆದರೆ, ತಕ್ಷಣ SOS ಒತ್ತಿ.",
+    "ta": "இதுல ஏதாவது நடந்தா, உடனே SOS அழுத்துங்க.",
+    "hi": "इनमें से कुछ भी हो, तो तुरंत SOS दबाइए।",
+    "mr": "यापैकी काहीही झालं, तर लगेच SOS दाबा."
+  },
+  "danger.sign.bleeding": { "note": "Danger picture labels (MCP card danger signs).", "medical": true, "en": "Bleeding", "kn": "ರಕ್ತಸ್ರಾವ", "ta": "ரத்தம் போறது", "hi": "खून आना", "mr": "रक्त जाणं" },
+  "danger.sign.fits": { "medical": true, "en": "Fits", "kn": "ಫಿಟ್ಸ್ / ಸೆಳೆತ", "ta": "வலிப்பு", "hi": "दौरे पड़ना", "mr": "झटके येणं" },
+  "danger.sign.headache": { "medical": true, "en": "Bad headache or blurred eyes", "kn": "ತೀವ್ರ ತಲೆನೋವು ಅಥವಾ ಕಣ್ಣು ಮಂಜಾಗುವುದು", "ta": "கடுமையான தலைவலி, கண் மங்கல்", "hi": "तेज़ सिरदर्द या धुंधला दिखना", "mr": "खूप डोकं दुखणं किंवा धूसर दिसणं" },
+  "danger.sign.swelling": { "medical": true, "en": "Swollen face or hands", "kn": "ಮುಖ ಅಥವಾ ಕೈ ಊದಿಕೊಳ್ಳುವುದು", "ta": "முகம், கை வீக்கம்", "hi": "चेहरे या हाथों पर सूजन", "mr": "चेहरा किंवा हात सुजणं" },
+  "danger.sign.movement": { "medical": true, "en": "Baby moving less or not at all", "kn": "ಮಗು ಕಡಿಮೆ ಅಲುಗಾಡುವುದು ಅಥವಾ ನಿಲ್ಲುವುದು", "ta": "குழந்தை அசைவு குறைஞ்சா, நின்னா", "hi": "बच्चे का कम हिलना या न हिलना", "mr": "बाळ कमी हलणं किंवा न हलणं" },
+  "danger.sign.fever": { "medical": true, "en": "High fever", "kn": "ವಿಪರೀತ ಜ್ವರ", "ta": "அதிக காய்ச்சல்", "hi": "तेज़ बुखार", "mr": "जास्त ताप" },
+  "danger.sign.water": { "medical": true, "en": "Water leaking", "kn": "ನೀರು ಹೋಗುವುದು", "ta": "தண்ணி போறது", "hi": "पानी जाना", "mr": "पाणी जाणं" },
+  "danger.overlay": {
+    "note": "Danger overlay after a danger phrase is heard (voice or chat). Fixed text, never generated.",
+    "demo": true, "medical": true,
+    "en": "This can be dangerous. Please go to the hospital now. Press SOS and I'll get help.",
+    "kn": "ಇದು ಅಪಾಯಕಾರಿಯಾಗಬಹುದು. ದಯವಿಟ್ಟು ಈಗಲೇ ಆಸ್ಪತ್ರೆಗೆ ಹೋಗಿ. SOS ಒತ್ತಿ, ನಾನು ಸಹಾಯ ಕಳುಹಿಸ್ತೀನಿ.",
+    "ta": "இது ஆபத்தா இருக்கலாம். இப்போவே ஆஸ்பத்திரிக்கு போங்க. SOS அழுத்துங்க, நான் உதவி வரவழைக்கறேன்.",
+    "hi": "यह ख़तरनाक हो सकता है। अभी अस्पताल जाइए। SOS दबाइए, मैं मदद बुलाती हूँ।",
+    "mr": "हे धोक्याचं असू शकतं. आत्ताच दवाखान्यात जा. SOS दाबा, मी मदत बोलावते."
+  },
+  "danger.ashaTold": {
+    "demo": true,
+    "en": "I've told your ASHA. This is urgent for her.",
+    "kn": "ನಿಮ್ಮ ಆಶಾ ಅಕ್ಕನಿಗೆ ತಿಳಿಸಿದ್ದೇನೆ. ಅವರಿಗೆ ಇದು ತುರ್ತು ವಿಷಯ.",
+    "ta": "உங்க ஆஷா அக்காகிட்ட சொல்லிட்டேன். அவங்களுக்கு இது அவசரம்னு தெரியும்.",
+    "hi": "मैंने आशा दीदी को बता दिया है। उनके लिए यह ज़रूरी है।",
+    "mr": "मी आशा ताईंना कळवलं आहे. त्यांच्यासाठी हे तातडीचं आहे."
+  }
+}

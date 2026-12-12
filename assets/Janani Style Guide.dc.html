@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Mukta:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+<style>body{margin:0;background:#FFF7EE;font-family:'Noto Sans Tamil',Mukta,system-ui,sans-serif;color:#3D4650;-webkit-font-smoothing:antialiased}a{color:#C65F00}a:hover{color:#9A4A00}</style>
+</helmet>
+<div style="max-width:1120px;margin:0 auto;padding:56px 28px 96px;display:flex;flex-direction:column;gap:72px">
+
+<section data-screen-label="Cover · Logo idea" style="min-height:88vh;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:48px;align-items:center;border-bottom:2px solid #0C2D55;padding-bottom:56px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:22px">
+<div style="width:min(100%,400px);aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 24px 60px rgba(12,45,85,.12),inset 0 0 0 18px #F7F1EA;display:flex;align-items:center;justify-content:center;min-height:0;overflow:hidden">
+<img src="assets/logo.png" alt="Janani logo" style="width:48%;height:auto">
+</div>
+<div style="font:500 15px 'Noto Sans Tamil';color:#5E6B7A;text-align:center">ஜனனி · जननी · Janani — “mother”</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:22px">
+<div>
+<div style="font:600 13px 'Noto Sans Tamil';letter-spacing:.1em;color:#C65F00">BRAND & STYLE GUIDE · V1</div>
+<div style="font:400 15px/1.55 'Noto Sans Tamil';color:#5E6B7A;margin-top:6px;text-wrap:pretty">Visual and voice rules for the Janani mother app and ASHA dashboard. Warm, clear and calm: a caring elder sister, never a clinic.</div>
+<div style="font:700 44px/1.1 'Baloo Thambi 2';color:#0C2D55;margin-top:8px;text-wrap:pretty">A voice that holds mother and child.</div>
+<div style="font:400 16px/1.6 'Noto Sans Tamil';margin-top:12px;text-wrap:pretty">Janani means mother in Sanskrit, Tamil, Hindi, Bengali and most Indian languages. The logo puts that idea in one shape: a mother cradling her baby, held inside a J that also reads as an embrace, with a voice badge on top because speaking is how she uses the app.</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<sc-for list="{{ logoIdea }}" as="l" hint-placeholder-count="5">
+<div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start">
+<span style="width:44px;height:44px;border-radius:14px;background:{{ l.bg }};color:{{ l.fg }};display:flex;align-items:center;justify-content:center"><i class="fi {{ l.icon }}" style="display:flex;font-size:20px"></i></span>
+<div><div style="font:600 16px 'Noto Sans Tamil';color:#0C2D55">{{ l.h }}</div><div style="font:400 14px/1.5 'Noto Sans Tamil'">{{ l.b }}</div></div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;gap:14px;align-items:baseline"><span style="font:600 14px 'Noto Sans Tamil';color:#C65F00">01</span><span style="font:700 28px 'Baloo Thambi 2';color:#0C2D55">Logo</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+<div style="background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;align-items:center;gap:16px;border:1px solid #F0E3D3">
+<div style="height:200px;display:flex;align-items:center"><img src="assets/logo.png" alt="Stacked logo" style="height:190px;width:auto"></div>
+<div style="font:600 14px 'Noto Sans Tamil';color:#0C2D55;align-self:flex-start">Stacked · primary</div>
+<div style="font:400 13px/1.5 'Noto Sans Tamil';align-self:flex-start">Splash screen, app icon, print.</div>
+</div>
+<div style="background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;align-items:center;gap:16px;border:1px solid #F0E3D3">
+<div style="height:200px;display:flex;align-items:center;gap:12px"><img src="assets/logo-mark.png" alt="" style="height:64px;width:auto"><img src="assets/logo-word.png" alt="Horizontal logo" style="height:44px;width:auto"></div>
+<div style="font:600 14px 'Noto Sans Tamil';color:#0C2D55;align-self:flex-start">Horizontal</div>
+<div style="font:400 13px/1.5 'Noto Sans Tamil';align-self:flex-start">Headers, language screen, deck footers. Wordmark height is 70% of the mark.</div>
+</div>
+<div style="background:#0C2D55;border-radius:24px;padding:28px;display:flex;flex-direction:column;align-items:center;gap:16px">
+<div style="height:200px;display:flex;align-items:center"><div style="width:150px;height:150px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 10px #F7F1EA"><img src="assets/logo-mark.png" alt="Mark on badge" style="height:92px;width:auto"></div></div>
+<div style="font:600 14px 'Noto Sans Tamil';color:#fff;align-self:flex-start">Mark on badge</div>
+<div style="font:400 13px/1.5 'Noto Sans Tamil';color:#C9D3E0;align-self:flex-start">On dark or photo backgrounds, always place the mark on a white circle.</div>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;font:400 14px/1.55 'Noto Sans Tamil'">
+<div style="display:flex;gap:10px"><i class="fi fi-rr-check" style="display:flex;color:#237A23;margin-top:4px"></i><span>Keep clear space equal to the height of the green voice badge on all sides.</span></div>
+<div style="display:flex;gap:10px"><i class="fi fi-rr-check" style="display:flex;color:#237A23;margin-top:4px"></i><span>Minimum size: mark 32px tall, wordmark 20px tall.</span></div>
+<div style="display:flex;gap:10px"><i class="fi fi-rr-cross-small" style="display:flex;color:#B3261E;margin-top:4px"></i><span>Don’t recolour, stretch, add shadows or separate the voice badge from the J.</span></div>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;gap:14px;align-items:baseline"><span style="font:600 14px 'Noto Sans Tamil';color:#C65F00">02</span><span style="font:700 28px 'Baloo Thambi 2';color:#0C2D55">Colour</span></div>
+<div style="font:400 15px/1.55 'Noto Sans Tamil';max-width:680px">Taken from the logo: navy for trust, saffron orange for warmth, leaf green for safety and action. Cream replaces pure white as the page colour so screens feel soft in daylight.</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px">
+<sc-for list="{{ colors }}" as="c" hint-placeholder-count="12">
+<div style="background:#fff;border-radius:18px;overflow:hidden;border:1px solid #F0E3D3">
+<div style="height:88px;background:{{ c.hex }};border-bottom:1px solid #F0E3D3"></div>
+<div style="padding:12px 14px">
+<div style="font:600 15px 'Noto Sans Tamil';color:#0C2D55">{{ c.name }}</div>
+<div style="font:500 13px ui-monospace,Menlo,monospace;color:#5E6B7A">{{ c.hex }}</div>
+<div style="font:400 13px/1.45 'Noto Sans Tamil';margin-top:4px">{{ c.use }}</div>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="font:400 13px/1.55 'Noto Sans Tamil';color:#5E6B7A;max-width:680px">Text on orange uses Saffron Deep (#C65F00) or Ink Navy, never white. White text sits on Leaf Green, Ink Navy or Alert Red only.</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;gap:14px;align-items:baseline"><span style="font:600 14px 'Noto Sans Tamil';color:#C65F00">03</span><span style="font:700 28px 'Baloo Thambi 2';color:#0C2D55">Typography</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+<div style="background:#fff;border-radius:24px;padding:28px;border:1px solid #F0E3D3">
+<div style="font:600 13px 'Noto Sans Tamil';color:#C65F00">HEADINGS</div>
+<div style="font:700 44px/1.1 'Baloo Thambi 2';color:#0C2D55;margin-top:8px">வணக்கம்! Aa</div>
+<div style="font:500 15px 'Noto Sans Tamil';margin-top:10px">Baloo Thambi 2 · 600–700</div>
+<div style="font:400 13px/1.5 'Noto Sans Tamil';color:#5E6B7A;margin-top:4px">Rounded like the wordmark. Hindi builds use Baloo 2.</div>
+</div>
+<div style="background:#fff;border-radius:24px;padding:28px;border:1px solid #F0E3D3">
+<div style="font:600 13px 'Noto Sans Tamil';color:#C65F00">BODY & UI</div>
+<div style="font:500 30px/1.25 'Noto Sans Tamil';color:#0C2D55;margin-top:8px">இன்று எப்படி உணர்கிறீர்கள்?</div>
+<div style="font:500 15px 'Noto Sans Tamil';margin-top:10px">Noto Sans Tamil · 400–600</div>
+<div style="font:400 13px/1.5 'Noto Sans Tamil';color:#5E6B7A;margin-top:4px">Hindi and Marathi use Mukta; Bengali uses Noto Sans Bengali.</div>
+</div>
+</div>
+<div style="background:#fff;border-radius:24px;padding:8px 28px;border:1px solid #F0E3D3">
+<sc-for list="{{ typeScale }}" as="t" hint-placeholder-count="6">
+<div style="display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid #F6EEE4">
+<div style="font:500 13px ui-monospace,Menlo,monospace;color:#5E6B7A">{{ t.spec }}</div>
+<div style="font:{{ t.font }};color:#0C2D55">{{ t.sample }}</div>
+</div>
+</sc-for>
+</div>
+<div style="font:400 13px/1.55 'Noto Sans Tamil';color:#5E6B7A;max-width:680px">Bilingual pattern: local language first and larger, English second in Muted Slate, joined by “ · ” on buttons.</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;gap:14px;align-items:baseline"><span style="font:600 14px 'Noto Sans Tamil';color:#C65F00">04</span><span style="font:700 28px 'Baloo Thambi 2';color:#0C2D55">Janani avatar</span></div>
+<div style="font:400 15px/1.55 'Noto Sans Tamil';max-width:680px">Always shown in a circle with a white border on a peach fill. She breathes gently at rest, sways while speaking, and gets a pulsing ring: orange when speaking, green when listening, blue when thinking, red in an emergency.</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px">
+<sc-for list="{{ avatars }}" as="a" hint-placeholder-count="15">
+<div style="background:#fff;border-radius:20px;padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:10px;border:1px solid #F0E3D3;text-align:center">
+<div style="width:96px;height:96px;border-radius:50%;overflow:hidden;background:#FBEADB;border:3px solid #fff;box-shadow:0 0 0 2px {{ a.ring }}"><img src="avatar/{{ a.k }}.png" alt="{{ a.name }}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<div style="font:600 15px 'Noto Sans Tamil';color:#0C2D55">{{ a.name }}</div>
+<div style="font:400 12px/1.4 'Noto Sans Tamil';color:#5E6B7A">{{ a.use }}</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;gap:14px;align-items:baseline"><span style="font:600 14px 'Noto Sans Tamil';color:#C65F00">05</span><span style="font:700 28px 'Baloo Thambi 2';color:#0C2D55">Iconography</span></div>
+<div style="font:400 15px/1.55 'Noto Sans Tamil';max-width:680px">Flaticon UIcons, Regular Rounded. 20–24px in navigation, 14–18px inline. Icons always sit beside a word, since many users don’t read well but recognise pictures and sounds together.</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px">
+<sc-for list="{{ icons }}" as="i" hint-placeholder-count="14">
+<div style="background:#fff;border-radius:16px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;border:1px solid #F0E3D3">
+<i class="fi {{ i.c }}" style="display:flex;font-size:24px;color:#0C2D55"></i>
+<div style="font:500 12px 'Noto Sans Tamil';color:#5E6B7A;text-align:center">{{ i.n }}</div>
+</div>
+</sc-for>
+</div>
+<div style="font:400 13px/1.55 'Noto Sans Tamil';color:#5E6B7A">Credit “Icons by Flaticon” wherever the app is published.</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;gap:14px;align-items:baseline"><span style="font:600 14px 'Noto Sans Tamil';color:#C65F00">06</span><span style="font:700 28px 'Baloo Thambi 2';color:#0C2D55">Components</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">
+
+<div style="background:#fff;border-radius:24px;padding:24px;border:1px solid #F0E3D3;display:flex;flex-direction:column;gap:14px">
+<div style="font:600 13px 'Noto Sans Tamil';color:#C65F00">BUTTONS · min height 48px, fully rounded</div>
+<button style="height:56px;border:none;border-radius:28px;background:#237A23;color:#fff;font:600 17px 'Noto Sans Tamil';display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 18px rgba(35,122,35,.28)"><i class="fi fi-rr-microphone" style="display:flex"></i>பேசத் தொடங்கு · Start talk</button>
+<button style="height:52px;border:none;border-radius:26px;background:#0C2D55;color:#fff;font:600 15px 'Noto Sans Tamil';display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;padding:0 18px"><i class="fi fi-rr-volume" style="display:flex"></i>திட்டம் கேள் · Listen</button>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button style="height:36px;padding:0 14px;border-radius:18px;border:1px solid #F6C48E;background:#FFF0E0;color:#9A4A00;font:600 12px 'Noto Sans Tamil';display:flex;align-items:center;gap:6px"><i class="fi fi-rr-phone-call" style="display:flex;color:#F08A1C"></i>அழைப்பு</button>
+<button style="height:36px;padding:0 14px;border-radius:18px;border:1px solid #EADCCB;background:#fff;color:#3D4650;font:600 13px 'Noto Sans Tamil'">English</button>
+</div>
+<div style="font:400 13px/1.5 'Noto Sans Tamil';color:#5E6B7A">Green = the main voice action. Navy = listen or secondary. Orange chip = mode switches.</div>
+</div>
+
+<div style="background:#fff;border-radius:24px;padding:24px;border:1px solid #F0E3D3;display:flex;flex-direction:column;gap:14px">
+<div style="font:600 13px 'Noto Sans Tamil';color:#C65F00">VOICE & SAFETY CONTROLS</div>
+<div style="display:flex;gap:28px;align-items:center;justify-content:center;padding:10px 0">
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:80px;height:80px;border-radius:50%;background:#237A23;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(35,122,35,.12)"><i class="fi fi-rr-microphone" style="display:flex;font-size:30px;color:#fff"></i></div><span style="font:500 12px 'Noto Sans Tamil'">Mic · 80px</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:66px;height:66px;border-radius:50%;border:4px solid #fff;background:#D93B30;color:#fff;font:700 17px 'Baloo Thambi 2';display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(217,59,48,.45)">SOS</div><span style="font:500 12px 'Noto Sans Tamil'">SOS · 66px</span></div>
+</div>
+<div style="font:400 13px/1.5 'Noto Sans Tamil';color:#5E6B7A">The mic is the largest target on every talk screen. SOS floats bottom-right on Home and Plan, is always red, and always asks for one confirmation.</div>
+</div>
+
+<div style="background:#fff;border-radius:24px;padding:24px;border:1px solid #F0E3D3;display:flex;flex-direction:column;gap:14px">
+<div style="font:600 13px 'Noto Sans Tamil';color:#C65F00">STATUS PILLS</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<span style="display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:12px;background:#E3F3DF;font:600 12px 'Noto Sans Tamil';color:#1E6B1E"><span style="width:7px;height:7px;border-radius:50%;background:#2E8B2E"></span>வாகனம் · Done</span>
+<span style="display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:12px;background:#FDE4E1;font:600 12px 'Noto Sans Tamil';color:#B3261E"><span style="width:7px;height:7px;border-radius:50%;background:#D93B30"></span>இரத்த தானம் · Missing</span>
+<span style="padding:4px 10px;border-radius:10px;background:#FFF0E0;color:#9A4A00;font:600 12px 'Noto Sans Tamil'">Needs a visit</span>
+<span style="padding:4px 10px;border-radius:10px;background:#FDE4E1;color:#B3261E;font:600 12px 'Noto Sans Tamil'">Danger sign</span>
+</div>
+<div style="font:400 13px/1.5 'Noto Sans Tamil';color:#5E6B7A">Green = confirmed. Red = missing or urgent. Amber = needs follow-up. A status always has a word, never colour alone.</div>
+</div>
+
+<div style="background:#fff;border-radius:24px;padding:24px;border:1px solid #F0E3D3;display:flex;flex-direction:column;gap:14px">
+<div style="font:600 13px 'Noto Sans Tamil';color:#C65F00">CARDS & SPEECH</div>
+<div style="display:flex;gap:12px;align-items:center">
+<div style="width:56px;height:56px;border-radius:50%;overflow:hidden;background:#FBEADB;border:3px solid #fff;box-shadow:0 4px 12px rgba(12,45,85,.12);flex-shrink:0"><img src="avatar/welcoming.png" alt="" style="width:100%;height:100%;object-fit:cover"></div>
+<div style="flex:1;background:#FFF7EE;border-radius:18px 18px 18px 4px;padding:10px 14px"><div style="font:600 15px 'Noto Sans Tamil';color:#0C2D55">வணக்கம் ரேவதி!</div><div style="font:400 12px 'Noto Sans Tamil';color:#5E6B7A">Vanakkam Revathi!</div></div>
+</div>
+<div style="font:400 13px/1.5 'Noto Sans Tamil';color:#5E6B7A">Cards: white, radius 20–24px, soft navy shadow (0 6px 20px / 7%). Janani’s speech bubbles have a flat corner pointing to her avatar.</div>
+</div>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;gap:14px;align-items:baseline"><span style="font:600 14px 'Noto Sans Tamil';color:#C65F00">07</span><span style="font:700 28px 'Baloo Thambi 2';color:#0C2D55">Voice & tone</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+<sc-for list="{{ tone }}" as="t" hint-placeholder-count="4">
+<div style="background:#fff;border-radius:20px;padding:20px;border:1px solid #F0E3D3;display:flex;flex-direction:column;gap:8px">
+<div style="font:700 18px 'Baloo Thambi 2';color:#0C2D55">{{ t.h }}</div>
+<div style="font:400 14px/1.55 'Noto Sans Tamil'">{{ t.b }}</div>
+<div style="font:500 13px/1.5 'Noto Sans Tamil';color:#237A23">{{ t.ex }}</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;gap:14px;align-items:baseline"><span style="font:600 14px 'Noto Sans Tamil';color:#C65F00">08</span><span style="font:700 28px 'Baloo Thambi 2';color:#0C2D55">Spacing & layout</span></div>
+<div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
+<sc-for list="{{ spacing }}" as="s" hint-placeholder-count="7">
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:{{ s.px }};height:{{ s.px }};background:#F08A1C;border-radius:4px"></div><span style="font:500 12px ui-monospace,Menlo,monospace;color:#5E6B7A">{{ s.v }}</span></div>
+</sc-for>
+</div>
+<div style="font:400 14px/1.6 'Noto Sans Tamil';max-width:720px">4px base grid. Screen padding 20–22px. Gap 12–14px between cards. Touch targets at least 48px, primary actions 54–64px. One main action per screen, placed at the bottom within thumb reach.</div>
+</section>
+
+<section data-screen-label="Pitch deck" style="display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;gap:14px;align-items:baseline"><span style="font:600 14px 'Noto Sans Tamil';color:#C65F00">09</span><span style="font:700 28px 'Baloo Thambi 2';color:#0C2D55">Pitch deck</span></div>
+<div style="font:400 15px/1.55 'Noto Sans Tamil';max-width:720px;text-wrap:pretty">A 12-slide story for judges: problem → Janani → proof it works → plan. Judges read the words, so every key point is written as text, not only shown in a picture.</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+<sc-for list="{{ deckRules }}" as="r" hint-placeholder-count="4">
+<div style="background:#fff;border-radius:18px;padding:16px;border:1px solid #F0E3D3"><div style="font:600 14px 'Noto Sans Tamil';color:#0C2D55">{{ r.h }}</div><div style="font:400 13px/1.5 'Noto Sans Tamil';margin-top:4px">{{ r.b }}</div></div>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px">
+<sc-for list="{{ slides }}" as="s" hint-placeholder-count="12">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="aspect-ratio:16/9;border-radius:14px;background:{{ s.bg }};border:1px solid #E6D8C6;padding:16px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font:600 10px 'Noto Sans Tamil';letter-spacing:.08em;color:{{ s.accent }}">{{ s.kicker }}</span><img src="assets/logo-mark.png" alt="" style="height:16px;width:auto;opacity:.9"></div>
+<div style="font:700 17px/1.15 'Baloo Thambi 2';color:{{ s.fg }};max-width:70%;text-wrap:pretty">{{ s.t }}</div>
+<div style="margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:10px">
+<span style="font:500 10px/1.3 ui-monospace,Menlo,monospace;color:{{ s.muted }};padding:5px 8px;border:1px dashed {{ s.muted }};border-radius:6px">{{ s.visual }}</span>
+<sc-if value="{{ s.av }}" hint-placeholder-val="{{ false }}"><span style="width:54px;height:54px;border-radius:50%;overflow:hidden;background:#FBEADB;border:2px solid #fff;flex-shrink:0"><img src="avatar/{{ s.av }}.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></span></sc-if>
+</div>
+</div>
+<div style="display:flex;gap:10px;align-items:baseline"><span style="font:600 13px 'Noto Sans Tamil';color:#C65F00">{{ s.n }}</span><span style="font:600 15px 'Noto Sans Tamil';color:#0C2D55">{{ s.name }}</span></div>
+<div style="display:flex;flex-direction:column;gap:4px;margin-top:-4px">
+<sc-for list="{{ s.points }}" as="p" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:12px minmax(0,1fr);gap:6px;font:400 13px/1.5 'Noto Sans Tamil'"><span style="width:5px;height:5px;border-radius:50%;background:#F08A1C;margin-top:8px"></span><span>{{ p }}</span></div></sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      colors: [
+        {name:'Ink Navy',hex:'#0C2D55',use:'Headings, logo, dark surfaces, secondary buttons.'},
+        {name:'Saffron',hex:'#F08A1C',use:'Accents, speaking ring, progress, icons.'},
+        {name:'Saffron Deep',hex:'#C65F00',use:'Orange text and links on light grounds.'},
+        {name:'Leaf Green',hex:'#237A23',use:'Primary action, mic, confirmed state.'},
+        {name:'Leaf Light',hex:'#E3F3DF',use:'Confirmed pills, success fills.'},
+        {name:'Alert Red',hex:'#D93B30',use:'SOS and danger only.'},
+        {name:'Alert Light',hex:'#FDE4E1',use:'Missing items, urgent tags.'},
+        {name:'Amber Light',hex:'#FFF0E0',use:'Follow-up tags, mode chips.'},
+        {name:'Cream',hex:'#FFF7EE',use:'Mother app background.'},
+        {name:'Peach',hex:'#FBEADB',use:'Avatar circle fill.'},
+        {name:'Sand Line',hex:'#F0E3D3',use:'Borders and dividers.'},
+        {name:'Slate Text',hex:'#3D4650',use:'Body text.'},
+        {name:'Muted Slate',hex:'#5E6B7A',use:'English subtitles, meta text.'},
+        {name:'Think Blue',hex:'#4C60D9',use:'Thinking state ring only.'}
+      ],
+      typeScale: [
+        {spec:'H1 · 26/1.2 700',font:"700 26px/1.2 'Baloo Thambi 2'",sample:'வணக்கம்! நான் ஜனனி.'},
+        {spec:'H2 · 24/1.1 700',font:"700 24px/1.1 'Baloo Thambi 2'",sample:'என் பிரசவத் திட்டம்'},
+        {spec:'Caption · 19/1.45 600',font:"600 19px/1.45 'Noto Sans Tamil'",sample:'இன்று எப்படி உணர்கிறீர்கள்?'},
+        {spec:'Button · 17 600',font:"600 17px 'Noto Sans Tamil'",sample:'பேசத் தொடங்கு · Start talk'},
+        {spec:'Body · 15/1.55 400',font:"400 15px/1.55 'Noto Sans Tamil'",sample:'ஒவ்வொரு வாரமும் உங்களுடன் பேசுவேன்.'},
+        {spec:'Meta · 12–13 400',font:"400 13px 'Noto Sans Tamil';color:#5E6B7A",sample:'Week 31 · Weekly talk'}
+      ],
+      avatars: [
+        ['idle','Idle','Home, at rest','#F0E3D3'],['welcoming','Welcoming','Greetings, language, Meet','#F0E3D3'],
+        ['listening','Listening','While she speaks','#2E8B2E'],['speaking','Speaking','Questions, phone mode','#F08A1C'],
+        ['thinking','Thinking','Processing an answer','#4C60D9'],['happy','Happy','Check-up done','#F0E3D3'],
+        ['encouraging','Encouraging','Starting the birth plan','#F0E3D3'],['empathetic','Empathetic','Tiredness, low mood','#F0E3D3'],
+        ['concerned','Concerned','Missed check-up','#F0E3D3'],['emergency','Emergency','Danger sign, SOS','#D93B30'],
+        ['explaining','Explaining','Baby growth, benefits','#F0E3D3'],['calm','Calm','Safety message','#F0E3D3'],
+        ['celebrating','Celebrating','Plan item confirmed','#F0E3D3'],['supportive','Supportive','“I don’t know”, help sent','#F0E3D3'],
+        ['goodbye','Goodbye','End of call','#F0E3D3']
+      ].map(([k,name,use,ring])=>({k,name,use,ring})),
+      icons: [
+        ['fi-rr-microphone','Speak'],['fi-rr-volume','Listen'],['fi-rr-home','Home'],['fi-rr-clipboard-list','Plan'],
+        ['fi-rr-phone-call','Call'],['fi-rr-phone-slash','End call'],['fi-rr-angle-left','Back'],['fi-rr-ambulance','Transport'],
+        ['fi-rr-user','Companion'],['fi-rr-wallet','Money'],['fi-rr-hospital','Hospital'],['fi-rr-heart','Blood donor'],
+        ['fi-rr-check','Confirmed'],['fi-rr-time-quarter-past','Waiting']
+      ].map(([c,n])=>({c,n})),
+      tone: [
+        {h:'Like an elder sister',b:'Warm, unhurried, personal. Use her name. Never sound like a form or a clinic.',ex:'“வணக்கம் ரேவதி! இன்று எப்படி உணர்கிறீர்கள்?”'},
+        {h:'One question at a time',b:'Short sentences she can answer in a word or two. Confirm before saving.',ex:'“அப்போ முருகன் ஆம்புலன்ஸை அழைப்பார். சரியா?”'},
+        {h:'Never medical advice',b:'Janani explains and reminds. Symptoms and medicines go to the ASHA.',ex:'“அதிகமானால் செல்வி அக்காவிடம் சொல்லுங்கள்.”'},
+        {h:'Calm in emergencies',b:'Fixed, rule-based wording. Say the number clearly. Tell her who was alerted.',ex:'“பயப்படாதீர்கள், ரேவதி. உதவி வருகிறது.”'}
+      ],
+      spacing: [4,8,12,16,20,24,32].map(v=>({v:v+'px',px:v+'px'})),
+      logoIdea: [
+        {icon:'fi-rr-heart',h:'Mother and child',b:'Nose to nose, eyes closed: calm, safe, close. The person Janani exists to protect.',bg:'#E8EDF4',fg:'#0C2D55'},
+        {icon:'fi-rr-hand-holding-heart',h:'The J as an embrace',b:'The initial of Janani curves around both of them, like arms holding a family together.',bg:'#E8EDF4',fg:'#0C2D55'},
+        {icon:'fi-rr-microphone',h:'The voice badge',b:'A green sound wave on the J. Speaking, not reading or typing, is the main way she uses the app.',bg:'#E3F3DF',fg:'#237A23'},
+        {icon:'fi-rr-heart',h:'The orange heart',b:'Care and emotional support: Janani talks like a mother or an elder sister would.',bg:'#FFF0E0',fg:'#C65F00'},
+        {icon:'fi-rr-flag',h:'Saffron and green',b:'The colours of the Indian flag: one service for mothers across the country, in their own languages. Green also stands for growth and rural life.',bg:'#FFF0E0',fg:'#C65F00'}
+      ],
+      deckRules: [
+        {h:'Format',b:'1920 × 1080. Text never below 24px; titles 64–80px in Baloo Thambi 2.'},
+        {h:'Backgrounds',b:'Cream for content slides. Ink Navy only for the cover, section starters and the close.'},
+        {h:'One idea per slide',b:'A title that states the point, then one visual: a stat, a table or a screen.'},
+        {h:'Show Janani',b:'Use the avatar on story slides with the expression that matches the moment.'}
+      ],
+      slides: [
+        {n:'01',name:'Cover',kicker:'JANANI',t:'A voice companion for a safe delivery',visual:'logo + team names',av:'welcoming',bg:'#0C2D55',fg:'#fff',accent:'#F08A1C',muted:'#9FB1C8',points:['Logo, one-line promise','Team name and members','Languages: Tamil, Hindi, Marathi, Bengali']},
+        {n:'02',name:'The problem',kicker:'THE PROBLEM',t:'Labour starts at night. Nobody has a plan.',visual:'one big stat: Assam MMR 195',av:'concerned',bg:'#FFF7EE',fg:'#0C2D55',accent:'#C65F00',muted:'#8A929B',points:['Who calls the ambulance, who goes, what money, which hospital','Delays are a leading avoidable cause of maternal death','Assam tea gardens as the sharpest example (SRS 2018–20)']},
+        {n:'03',name:'Why today’s help falls short',kicker:'THE GAP',t:'Apps need reading. Messages only talk.',visual:'3 columns: apps · Kilkari · ASHA',bg:'#FFF7EE',fg:'#0C2D55',accent:'#C65F00',muted:'#8A929B',points:['Pregnancy apps need a smartphone and literacy','Kilkari is one-way recorded messages','ASHAs cover many homes; plans stay on paper']},
+        {n:'04',name:'Meet Janani',kicker:'THE SOLUTION',t:'A weekly voice talk in her own language',visual:'phone: Meet Janani screen',av:'speaking',bg:'#FFF7EE',fg:'#0C2D55',accent:'#C65F00',muted:'#8A929B',points:['Talks like a mother or elder sister','Builds the 5-point birth plan by conversation','Shares it with the ASHA as a voice note']},
+        {n:'05',name:'How it works',kicker:'VOICE FLOW',t:'She speaks. Janani listens, confirms, saves.',visual:'table: she says → Janani says → screen',av:'listening',bg:'#FFF7EE',fg:'#0C2D55',accent:'#C65F00',muted:'#8A929B',points:['Use the Murugan example from the prototype','Show the confirm-before-save moment','Plan item turns red → green']},
+        {n:'06',name:'When things go wrong',kicker:'SAFETY',t:'Built for noise, accents and emergencies',visual:'list: problem → what Janani does',av:'calm',bg:'#FFF7EE',fg:'#0C2D55',accent:'#C65F00',muted:'#8A929B',points:['Silence, low confidence, mixed languages','Danger words stop the call (rule-based, not AI)','SOS: 108 + SMS + ASHA alert in one press']},
+        {n:'07',name:'Who it’s for',kicker:'SCALE',t:'2.5 crore births a year',visual:'3 stats: births · ASHAs · languages',bg:'#0C2D55',fg:'#fff',accent:'#F08A1C',muted:'#9FB1C8',points:['Rural mothers, families, 10 lakh+ ASHAs','Phase 1: Tamil, Hindi, Marathi, Bengali','Cite CRS, NFHS-5, NHM']},
+        {n:'08',name:'ASHA dashboard',kicker:'FOR THE ASHA',t:'Urgent mothers first, every plan at a glance',visual:'phone: ASHA dashboard',bg:'#FFF7EE',fg:'#0C2D55',accent:'#C65F00',muted:'#8A929B',points:['Plan 4/5, missed check-ups, RCH flags','Voice note after every call','SOS and danger alerts with acknowledge']},
+        {n:'09',name:'What it runs on',kicker:'TECH',t:'Works without keys, better with AI',visual:'table: service · role · fallback',bg:'#FFF7EE',fg:'#0C2D55',accent:'#C65F00',muted:'#8A929B',points:['Wispr Flow speech-to-text, Claude, Bhashini voice','Browser speech + scripted flow as fallback','Docker one-command start']},
+        {n:'10',name:'Launch plan',kicker:'ROLLOUT',t:'One district per language, through ASHAs',visual:'timeline: pilot → state → national',bg:'#FFF7EE',fg:'#0C2D55',accent:'#C65F00',muted:'#8A929B',points:['Reach mothers through ASHAs and PHCs','Six-month pilot with comparison villages','Who pays: NHM / state health missions']},
+        {n:'11',name:'How we’ll know',kicker:'IMPACT',t:'80% of mothers with a full plan by week 36',visual:'4 target numbers + main risk',av:'encouraging',bg:'#FFF7EE',fg:'#0C2D55',accent:'#C65F00',muted:'#8A929B',points:['Facility births, SOS response, check-ups','Main risk: speech recognition on dialects','How we reduce it']},
+        {n:'12',name:'Demo & ask',kicker:'THANK YOU',t:'Try Janani',visual:'QR · live link · GitHub · video',av:'goodbye',bg:'#0C2D55',fg:'#fff',accent:'#F08A1C',muted:'#9FB1C8',points:['Live demo link and video','What you need: pilot partner, ASHA access','Team contacts']}
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+[
+  {
+    "id": "jssk",
+    "level": "central",
+    "kind": "service",
+    "priority": 0,
+    "name": {
+      "en": "Free delivery (JSSK)",
+      "kn": "ಉಚಿತ ಹೆರಿಗೆ (JSSK)",
+      "ta": "இலவச பிரசவம் (JSSK)",
+      "hi": "मुफ़्त डिलीवरी (JSSK)",
+      "mr": "मोफत प्रसूती (JSSK)"
+    },
+    "benefit": "Free delivery (normal or C-section), medicines, tests, diet, blood and transport (home to facility, referral, drop back) at public health facilities.",
+    "say": {
+      "en": "At a government hospital, delivery, medicines, tests, food and the ambulance are all free.",
+      "kn": "ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆಯಲ್ಲಿ ಹೆರಿಗೆ, ಔಷಧಿ, ಪರೀಕ್ಷೆಗಳು, ಊಟ ಮತ್ತು ಆಂಬ್ಯುಲೆನ್ಸ್ ಎಲ್ಲವೂ ಉಚಿತ.",
+      "ta": "அரசு ஆஸ்பத்திரில பிரசவம், மருந்து, டெஸ்ட், சாப்பாடு, ஆம்புலன்ஸ் எல்லாமே இலவசம்.",
+      "hi": "सरकारी अस्पताल में डिलीवरी, दवा, जाँच, खाना और एम्बुलेंस सब मुफ़्त है।",
+      "mr": "सरकारी दवाखान्यात प्रसूती, औषधं, तपासण्या, जेवण आणि ॲम्ब्युलन्स सगळं मोफत आहे."
+    },
+    "next": {
+      "en": "Go to a government hospital for the delivery. Call 102 for the free vehicle.",
+      "kn": "ಹೆರಿಗೆಗಾಗಿ ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆಗೆ ಹೋಗಿ. ಉಚಿತ ವಾಹನಕ್ಕಾಗಿ 102 ಕ್ಕೆ ಕರೆ ಮಾಡಿ.",
+      "ta": "பிரசவத்துக்கு அரசு ஆஸ்பத்திரிக்கு போங்க. இலவச வண்டிக்கு 102 கூப்பிடுங்க.",
+      "hi": "डिलीवरी के लिए सरकारी अस्पताल जाइए। मुफ़्त गाड़ी के लिए 102 पर फ़ोन कीजिए।",
+      "mr": "प्रसूतीसाठी सरकारी दवाखान्यात जा. मोफत गाडीसाठी 102 ला फोन करा."
+    },
+    "rules": { "always": true },
+    "documents": ["mcp_card"],
+    "office": "phc",
+    "steps": ["Carry the MCP card to a government facility", "Call 102 for free transport"],
+    "source": { "url": "https://nhm.gov.in/index1.php?lang=1&level=3&sublinkid=842&lid=308", "checked": "2026-12-10" }
+  },
+  {
+    "id": "jsy_lps",
+    "level": "central",
+    "kind": "cash",
+    "priority": 10,
+    "amount": 1400,
+    "name": {
+      "en": "Delivery money (JSY)",
+      "kn": "ಹೆರಿಗೆ ಸಹಾಯಧನ (JSY)",
+      "ta": "பிரசவ உதவித்தொகை (JSY)",
+      "hi": "डिलीवरी का पैसा (JSY)",
+      "mr": "प्रसूतीसाठी पैसे (JSY)"
+    },
+    "benefit": "Low Performing States: ₹1,400 (rural) / ₹1,000 (urban) to every mother who delivers in a government or accredited facility.",
+    "say": {
+      "en": "If you deliver in a government hospital, you get money in your bank account.",
+      "kn": "ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆಯಲ್ಲಿ ಹೆರಿಗೆಯಾದರೆ, ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಹಣ ಬರುತ್ತದೆ.",
+      "ta": "அரசு ஆஸ்பத்திரில பிரசவம் ஆனா, உங்க பேங்க் கணக்குல பணம் வரும்.",
+      "hi": "सरकारी अस्पताल में डिलीवरी होने पर आपके बैंक खाते में पैसा आएगा।",
+      "mr": "सरकारी दवाखान्यात प्रसूती झाली तर तुमच्या बँक खात्यात पैसे येतील."
+    },
+    "next": {
+      "en": "Deliver at a government hospital. Your ASHA will help with the papers.",
+      "kn": "ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆಯಲ್ಲಿ ಹೆರಿಗೆ ಮಾಡಿಸಿ. ದಾಖಲೆಗಳಿಗೆ ಆಶಾ ಅಕ್ಕ ಸಹಾಯ ಮಾಡುತ್ತಾರೆ.",
+      "ta": "அரசு ஆஸ்பத்திரில பிரசவம் பண்ணுங்க. பேப்பர் வேலைக்கு ஆஷா அக்கா உதவுவாங்க.",
+      "hi": "सरकारी अस्पताल में डिलीवरी कराइए। कागज़ों में आशा दीदी मदद करेंगी।",
+      "mr": "सरकारी दवाखान्यात प्रसूती करा. कागदपत्रांसाठी आशा ताई मदत करतील."
+    },
+    "rules": { "fact": "state", "op": "in", "value": ["UP", "UK", "BR", "JH", "MP", "CG", "AS", "RJ", "OD", "JK"] },
+    "documents": ["aadhaar", "bank_passbook", "mcp_card"],
+    "office": "asha",
+    "steps": ["Deliver at a government or accredited facility", "ASHA submits the JSY form with bank details"],
+    "source": { "url": "https://nhm.gov.in/index1.php?lang=1&level=3&lid=309&sublinkid=841", "checked": "2026-12-10" }
+  },
+  {
+    "id": "jsy_hps",
+    "level": "central",
+    "kind": "cash",
+    "priority": 10,
+    "amount": 700,
+    "name": {
+      "en": "Delivery money (JSY)",
+      "kn": "ಹೆರಿಗೆ ಸಹಾಯಧನ (JSY)",
+      "ta": "பிரசவ உதவித்தொகை (JSY)",
+      "hi": "डिलीवरी का पैसा (JSY)",
+      "mr": "प्रसूतीसाठी पैसे (JSY)"
+    },
+    "benefit": "High Performing States: ₹700 (rural) / ₹600 (urban) to BPL, SC and ST mothers who deliver in a government or accredited facility, up to two live births.",
+    "say": {
+      "en": "If you deliver in a government hospital, you get money in your bank account.",
+      "kn": "ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆಯಲ್ಲಿ ಹೆರಿಗೆಯಾದರೆ, ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಹಣ ಬರುತ್ತದೆ.",
+      "ta": "அரசு ஆஸ்பத்திரில பிரசவம் ஆனா, உங்க பேங்க் கணக்குல பணம் வரும்.",
+      "hi": "सरकारी अस्पताल में डिलीवरी होने पर आपके बैंक खाते में पैसा आएगा।",
+      "mr": "सरकारी दवाखान्यात प्रसूती झाली तर तुमच्या बँक खात्यात पैसे येतील."
+    },
+    "next": {
+      "en": "Deliver at a government hospital. Your ASHA will help with the papers.",
+      "kn": "ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆಯಲ್ಲಿ ಹೆರಿಗೆ ಮಾಡಿಸಿ. ದಾಖಲೆಗಳಿಗೆ ಆಶಾ ಅಕ್ಕ ಸಹಾಯ ಮಾಡುತ್ತಾರೆ.",
+      "ta": "அரசு ஆஸ்பத்திரில பிரசவம் பண்ணுங்க. பேப்பர் வேலைக்கு ஆஷா அக்கா உதவுவாங்க.",
+      "hi": "सरकारी अस्पताल में डिलीवरी कराइए। कागज़ों में आशा दीदी मदद करेंगी।",
+      "mr": "सरकारी दवाखान्यात प्रसूती करा. कागदपत्रांसाठी आशा ताई मदत करतील."
+    },
+    "rules": {
+      "all": [
+        { "not": { "fact": "state", "op": "in", "value": ["UP", "UK", "BR", "JH", "MP", "CG", "AS", "RJ", "OD", "JK"] } },
+        { "any": [{ "fact": "bpl", "op": "eq", "value": true }, { "fact": "scSt", "op": "eq", "value": true }] },
+        { "fact": "liveChildren", "op": "lte", "value": 1 }
+      ]
+    },
+    "documents": ["aadhaar", "bank_passbook", "mcp_card", "bpl_card"],
+    "office": "asha",
+    "steps": ["Deliver at a government or accredited facility", "ASHA submits the JSY form with bank details and BPL/caste proof"],
+    "source": { "url": "https://nhm.gov.in/index1.php?lang=1&level=3&lid=309&sublinkid=841", "checked": "2026-12-10" }
+  },
+  {
+    "id": "pmmvy",
+    "level": "central",
+    "kind": "cash",
+    "priority": 20,
+    "amount": 5000,
+    "name": {
+      "en": "Mother's money (PMMVY)",
+      "kn": "ಮಾತೃ ವಂದನಾ ಯೋಜನೆ (PMMVY)",
+      "ta": "தாய்மை உதவித்தொகை (PMMVY)",
+      "hi": "मातृ वंदना (PMMVY)",
+      "mr": "मातृ वंदना (PMMVY)"
+    },
+    "benefit": "₹5,000 for the first child in two instalments (after registration and one check-up; after birth registration and the first vaccines). For families in listed categories (e.g. ration card, MGNREGA, e-Shram, PM-JAY, SC/ST, income under ₹8 lakh); not for regular government employees.",
+    "say": {
+      "en": "For your first baby, you can get five thousand rupees in two parts.",
+      "kn": "ನಿಮ್ಮ ಮೊದಲ ಮಗುವಿಗೆ ಎರಡು ಕಂತುಗಳಲ್ಲಿ ಐದು ಸಾವಿರ ರೂಪಾಯಿ ಸಿಗುತ್ತದೆ.",
+      "ta": "முதல் குழந்தைக்கு, ரெண்டு தவணையா அஞ்சாயிரம் ரூபா கிடைக்கும்.",
+      "hi": "पहले बच्चे के लिए दो किस्तों में पाँच हज़ार रुपये मिलते हैं।",
+      "mr": "पहिल्या बाळासाठी दोन हप्त्यांत पाच हजार रुपये मिळतात."
+    },
+    "next": {
+      "en": "Register at the Anganwadi. Take your Aadhaar and bank passbook.",
+      "kn": "ಅಂಗನವಾಡಿಯಲ್ಲಿ ಹೆಸರು ನೋಂದಾಯಿಸಿ. ಆಧಾರ್ ಮತ್ತು ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ ತೆಗೆದುಕೊಂಡು ಹೋಗಿ.",
+      "ta": "அங்கன்வாடில பதிவு பண்ணுங்க. ஆதாரும் பேங்க் பாஸ்புக்கும் எடுத்துட்டு போங்க.",
+      "hi": "आंगनवाड़ी में नाम लिखवाइए। आधार और बैंक पासबुक साथ ले जाइए।",
+      "mr": "अंगणवाडीत नाव नोंदवा. आधार आणि बँक पासबुक घेऊन जा."
+    },
+    "rules": {
+      "all": [
+        { "any": [{ "fact": "gravida", "op": "eq", "value": 1 }, { "fact": "liveChildren", "op": "eq", "value": 0 }] },
+        { "fact": "welfareCategory", "op": "eq", "value": true },
+        { "not": { "fact": "govtEmployee", "op": "eq", "value": true } }
+      ]
+    },
+    "documents": ["aadhaar", "bank_passbook", "mcp_card", "ration_card"],
+    "office": "anganwadi",
+    "steps": ["Register at the Anganwadi Centre (or pmmvy.wcd.gov.in) with Aadhaar, bank account and MCP card", "Instalment 1 after registration and one ANC", "Instalment 2 after birth registration and the first vaccines"],
+    "source": { "url": "https://www.myscheme.gov.in/schemes/pmmvy", "checked": "2026-12-10" }
+  },
+  {
+    "id": "pmmvy_girl",
+    "level": "central",
+    "kind": "cash",
+    "priority": 21,
+    "amount": 6000,
+    "name": {
+      "en": "Money for a baby girl (PMMVY)",
+      "kn": "ಹೆಣ್ಣು ಮಗುವಿಗಾಗಿ ಸಹಾಯಧನ (PMMVY)",
+      "ta": "பெண் குழந்தை உதவித்தொகை (PMMVY)",
+      "hi": "बेटी के लिए पैसा (PMMVY)",
+      "mr": "मुलीसाठी पैसे (PMMVY)"
+    },
+    "benefit": "₹6,000 in one instalment if the second child is a girl (born on or after 1 April 2022), after birth registration and the first vaccines. Same category rules as PMMVY.",
+    "say": {
+      "en": "If this baby is a girl, you can get six thousand rupees.",
+      "kn": "ಈ ಮಗು ಹೆಣ್ಣು ಮಗುವಾಗಿದ್ದರೆ, ನಿಮಗೆ ಆರು ಸಾವಿರ ರೂಪಾಯಿ ಸಿಗುತ್ತದೆ.",
+      "ta": "இந்த குழந்தை பெண் குழந்தையா இருந்தா, ஆறாயிரம் ரூபா கிடைக்கும்.",
+      "hi": "अगर यह बच्चा बेटी है, तो छह हज़ार रुपये मिलेंगे।",
+      "mr": "हे बाळ मुलगी असेल, तर सहा हजार रुपये मिळतील."
+    },
+    "next": {
+      "en": "After the birth, register the baby and give the first injections. Then ask at the Anganwadi.",
+      "kn": "ಹೆರಿಗೆಯ ನಂತರ ಮಗುವಿನ ಜನನ ನೋಂದಾಯಿಸಿ ಮತ್ತು ಮೊದಲ ಲಸಿಕೆ ಹಾಕಿಸಿ. ನಂತರ ಅಂಗನವಾಡಿಯಲ್ಲಿ ಕೇಳಿ.",
+      "ta": "பிறந்த பிறகு, குழந்தைய பதிவு பண்ணி முதல் ஊசி போடுங்க. அப்புறம் அங்கன்வாடில கேளுங்க.",
+      "hi": "जन्म के बाद बच्चे का नाम लिखवाइए और पहले टीके लगवाइए। फिर आंगनवाड़ी में पूछिए।",
+      "mr": "जन्मानंतर बाळाची नोंद करा आणि पहिल्या लसी द्या. मग अंगणवाडीत विचारा."
+    },
+    "rules": {
+      "all": [
+        { "fact": "liveChildren", "op": "eq", "value": 1 },
+        { "fact": "welfareCategory", "op": "eq", "value": true },
+        { "not": { "fact": "govtEmployee", "op": "eq", "value": true } },
+        { "fact": "babyGirl", "op": "eq", "value": true }
+      ]
+    },
+    "documents": ["aadhaar", "bank_passbook", "mcp_card", "birth_certificate"],
+    "office": "anganwadi",
+    "steps": ["Register the birth", "Complete the first vaccines", "Apply at the Anganwadi Centre"],
+    "source": { "url": "https://www.myscheme.gov.in/schemes/pmmvy", "checked": "2026-12-10" }
+  },
+  {
+    "id": "pmsma",
+    "level": "central",
+    "kind": "service",
+    "priority": 5,
+    "name": {
+      "en": "Free check-up on the 9th (PMSMA)",
+      "kn": "9ನೇ ತಾರೀಖು ಉಚಿತ ತಪಾಸಣೆ (PMSMA)",
+      "ta": "9ஆம் தேதி இலவச செக்கப் (PMSMA)",
+      "hi": "9 तारीख को मुफ़्त चेकअप (PMSMA)",
+      "mr": "९ तारखेला मोफत तपासणी (PMSMA)"
+    },
+    "benefit": "Free antenatal check-up by a doctor on the 9th of every month at government facilities, for the 2nd and 3rd trimester.",
+    "say": {
+      "en": "On the 9th of every month, a doctor checks pregnant women for free.",
+      "kn": "ಪ್ರತಿ ತಿಂಗಳ 9ನೇ ತಾರೀಖು, ಡಾಕ್ಟರ್ ಗರ್ಭಿಣಿಯರಿಗೆ ಉಚಿತವಾಗಿ ತಪಾಸಣೆ ಮಾಡುತ್ತಾರೆ.",
+      "ta": "ஒவ்வொரு மாசமும் 9ஆம் தேதி, டாக்டர் கர்ப்பிணிகள இலவசமா செக் பண்ணுவாங்க.",
+      "hi": "हर महीने की 9 तारीख को डॉक्टर गर्भवती महिलाओं की मुफ़्त जाँच करते हैं।",
+      "mr": "दर महिन्याच्या 9 तारखेला डॉक्टर गरोदर बायकांची मोफत तपासणी करतात."
+    },
+    "next": {
+      "en": "Go to the government hospital on the 9th. Take your MCP card.",
+      "kn": "9ನೇ ತಾರೀಖು ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆಗೆ ಹೋಗಿ. ನಿಮ್ಮ ತಾಯಿ-ಮಗು ಕಾರ್ಡ್ ತೆಗೆದುಕೊಂಡು ಹೋಗಿ.",
+      "ta": "9ஆம் தேதி அரசு ஆஸ்பத்திரிக்கு போங்க. உங்க தாய்-சேய் கார்டு எடுத்துட்டு போங்க.",
+      "hi": "9 तारीख को सरकारी अस्पताल जाइए। अपना ममता कार्ड साथ ले जाइए।",
+      "mr": "9 तारखेला सरकारी दवाखान्यात जा. तुमचं माता-बाल कार्ड घेऊन जा."
+    },
+    "rules": { "fact": "weeksPregnant", "op": "gte", "value": 13 },
+    "documents": ["mcp_card"],
+    "office": "phc",
+    "steps": ["Visit the PHC/CHC on the 9th of the month with the MCP card"],
+    "source": { "url": "https://pmsma.mohfw.gov.in/about-scheme/", "checked": "2026-12-10" }
+  },
+  {
+    "id": "pmjay",
+    "level": "central",
+    "kind": "insurance",
+    "priority": 30,
+    "amount": 500000,
+    "name": {
+      "en": "Ayushman card (PM-JAY)",
+      "kn": "ಆಯುಷ್ಮಾನ್ ಕಾರ್ಡ್ (PM-JAY)",
+      "ta": "ஆயுஷ்மான் கார்டு (PM-JAY)",
+      "hi": "आयुष्मान कार्ड (PM-JAY)",
+      "mr": "आयुष्मान कार्ड (PM-JAY)"
+    },
+    "benefit": "Hospital treatment cover up to ₹5 lakh per family per year at empanelled hospitals, for eligible families.",
+    "say": {
+      "en": "With this card, hospital treatment up to five lakh rupees a year is free for your family.",
+      "kn": "ಈ ಕಾರ್ಡ್ ಇದ್ದರೆ, ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೆ ವರ್ಷಕ್ಕೆ ಐದು ಲಕ್ಷ ರೂಪಾಯಿಗಳವರೆಗಿನ ಆಸ್ಪತ್ರೆ ಚಿಕಿತ್ಸೆ ಉಚಿತ.",
+      "ta": "இந்த கார்டு இருந்தா, உங்க குடும்பத்துக்கு வருஷத்துக்கு அஞ்சு லட்சம் வரை ஆஸ்பத்திரி செலவு இலவசம்.",
+      "hi": "इस कार्ड से आपके परिवार का साल में पाँच लाख रुपये तक का अस्पताल का इलाज मुफ़्त है।",
+      "mr": "या कार्डमुळे तुमच्या कुटुंबाचा वर्षाला पाच लाखांपर्यंतचा दवाखान्याचा खर्च मोफत आहे."
+    },
+    "next": {
+      "en": "Show your Ayushman card at the hospital desk.",
+      "kn": "ಆಸ್ಪತ್ರೆಯ ಕೌಂಟರ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಆಯುಷ್ಮಾನ್ ಕಾರ್ಡ್ ತೋರಿಸಿ.",
+      "ta": "ஆஸ்பத்திரி கவுண்டர்ல உங்க ஆயுஷ்மான் கார்ட காட்டுங்க.",
+      "hi": "अस्पताल के काउंटर पर अपना आयुष्मान कार्ड दिखाइए।",
+      "mr": "दवाखान्याच्या काउंटरवर तुमचं आयुष्मान कार्ड दाखवा."
+    },
+    "rules": { "fact": "pmjayCard", "op": "eq", "value": true },
+    "documents": ["pmjay_card", "aadhaar"],
+    "office": "district_hospital",
+    "steps": ["Show the PM-JAY card at the Arogya Mitra desk of an empanelled hospital"],
+    "source": { "url": "https://nha.gov.in/PM-JAY", "checked": "2026-12-10" }
+  }
+]

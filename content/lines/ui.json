@@ -1,0 +1,161 @@
+{
+  "ui.sendCode": {
+    "note": "Button labels. Spoken when tapped, so they need audio too.",
+    "en": "Send code",
+    "kn": "ಕೋಡ್ ಕಳುಹಿಸಿ",
+    "ta": "கோட் அனுப்பு",
+    "hi": "कोड भेजो",
+    "mr": "कोड पाठवा"
+  },
+  "ui.changeNumber": {
+    "en": "Change number",
+    "kn": "ನಂಬರ್ ಬದಲಿಸಿ",
+    "ta": "நம்பர மாத்து",
+    "hi": "नंबर बदलो",
+    "mr": "नंबर बदला"
+  },
+  "ui.pickContact": {
+    "en": "Pick from phone",
+    "kn": "ಫೋನ್‌ನಿಂದ ಆರಿಸಿ",
+    "ta": "போன்லேர்ந்து எடு",
+    "hi": "फ़ोन से चुनो",
+    "mr": "फोनमधून निवडा"
+  },
+  "ui.typeNumber": {
+    "en": "Type the number",
+    "kn": "ನಂಬರ್ ಟೈಪ್ ಮಾಡಿ",
+    "ta": "நம்பர டைப் பண்ணு",
+    "hi": "नंबर लिखो",
+    "mr": "नंबर लिहा"
+  },
+  "ui.typeInstead": {
+    "en": "Type instead",
+    "kn": "ಟೈಪ್ ಮಾಡಿ",
+    "ta": "டைப் பண்ணு",
+    "hi": "लिखकर बताओ",
+    "mr": "लिहून सांगा"
+  },
+  "ui.later": {
+    "en": "Later",
+    "kn": "ಆಮೇಲೆ",
+    "ta": "அப்புறம்",
+    "hi": "बाद में",
+    "mr": "नंतर"
+  },
+  "ui.next": {
+    "en": "Next",
+    "kn": "ಮುಂದೆ",
+    "ta": "அடுத்து",
+    "hi": "आगे",
+    "mr": "पुढे"
+  },
+  "ui.retry": {
+    "en": "Try again",
+    "kn": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+    "ta": "மறுபடியும்",
+    "hi": "फिर से",
+    "mr": "पुन्हा"
+  },
+  "ui.takePhoto": {
+    "en": "Take photo",
+    "kn": "ಫೋಟೋ ತೆಗೆಯಿರಿ",
+    "ta": "போட்டோ எடு",
+    "hi": "फ़ोटो लो",
+    "mr": "फोटो काढा"
+  },
+  "ui.startOver": {
+    "en": "Start again",
+    "kn": "ಮತ್ತೆ ಶುರು ಮಾಡಿ",
+    "ta": "திரும்ப ஆரம்பி",
+    "hi": "फिर से शुरू करो",
+    "mr": "पुन्हा सुरू करा"
+  },
+  "ui.listening": {
+    "note": "Shown (not spoken) while the mic is open.",
+    "en": "I'm listening",
+    "kn": "ಕೇಳಿಸ್ಕೊಳ್ತಿದ್ದೀನಿ",
+    "ta": "கேக்குறேன்",
+    "hi": "सुन रही हूँ",
+    "mr": "ऐकतेय"
+  },
+  "ui.oneMoment": {
+    "note": "Shown while her answer is being understood.",
+    "en": "One moment",
+    "kn": "ಒಂದು ಕ್ಷಣ",
+    "ta": "ஒரு நிமிஷம்",
+    "hi": "एक पल",
+    "mr": "एक क्षण"
+  },
+  "ui.hear": {
+    "note": "Small button: plays the card out loud.",
+    "en": "Hear",
+    "kn": "ಕೇಳಿ",
+    "ta": "கேளுங்க",
+    "hi": "सुनें",
+    "mr": "ऐका"
+  },
+  "ui.done": {
+    "en": "Done",
+    "kn": "ಆಯ್ತು",
+    "ta": "முடிஞ்சது",
+    "hi": "हो गया",
+    "mr": "झालं"
+  },
+  "ui.close": {
+    "en": "Close",
+    "kn": "ಮುಚ್ಚಿ",
+    "ta": "மூடு",
+    "hi": "बंद करें",
+    "mr": "बंद करा"
+  },
+  "ui.sos": {
+    "note": "Fixed red button on every mother screen.",
+    "en": "SOS",
+    "kn": "SOS",
+    "ta": "SOS",
+    "hi": "SOS",
+    "mr": "SOS"
+  },
+  "ui.start": {
+    "en": "Start",
+    "kn": "ಪ್ರಾರಂಭಿಸಿ",
+    "ta": "தொடங்கு",
+    "hi": "शुरू करें",
+    "mr": "सुरू करा"
+  },
+  "ui.changeLanguage": {
+    "en": "Change language",
+    "kn": "ಭಾಷೆ ಬದಲಿಸಿ",
+    "ta": "மொழி மாற்று",
+    "hi": "भाषा बदलें",
+    "mr": "भाषा बदला"
+  },
+  "ui.sayAgain": {
+    "en": "Say again",
+    "kn": "ಮತ್ತೆ ಹೇಳಿ",
+    "ta": "மீண்டும் சொல்",
+    "hi": "फिर से बोलें",
+    "mr": "पुन्हा सांगा"
+  },
+  "ui.looksRight": {
+    "en": "Looks right",
+    "kn": "ಸರಿಯಾಗಿದೆ",
+    "ta": "சரியாக உள்ளது",
+    "hi": "सही है",
+    "mr": "बरोबर आहे"
+  },
+  "ui.enterCode": {
+    "en": "Enter code",
+    "kn": "ಕೋಡ್ ನಮೂದಿಸಿ",
+    "ta": "குறியீட்டை உள்ளிடு",
+    "hi": "कोड डालें",
+    "mr": "कोड टाका"
+  },
+  "ui.verifying": {
+    "en": "Verifying…",
+    "kn": "ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…",
+    "ta": "சரிபார்க்கிறது…",
+    "hi": "जाँच हो रही है…",
+    "mr": "तपासत आहे…"
+  }
+}

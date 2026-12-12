@@ -1,0 +1,28 @@
+{
+  "lang.ask": {
+    "note": "First screen, before anything is chosen. Played in the top suggested language. Language tiles speak their own names (generated separately from langs.ts).",
+    "demo": true,
+    "en": "Which language do you speak? Tap your language.",
+    "kn": "ನೀವು ಯಾವ ಭಾಷೆ ಮಾತಾಡ್ತೀರಾ? ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಒತ್ತಿ.",
+    "ta": "நீங்க எந்த மொழி பேசுவீங்க? உங்க மொழிய தொடுங்க.",
+    "hi": "आप कौन-सी भाषा बोलती हैं? अपनी भाषा दबाइए।",
+    "mr": "तुम्ही कोणती भाषा बोलता? तुमची भाषा दाबा."
+  },
+  "lang.more": {
+    "note": "Tile that shows additional supported languages.",
+    "en": "More languages",
+    "kn": "ಮತ್ತಷ್ಟು ಭಾಷೆಗಳು",
+    "ta": "இன்னும் மொழிகள்",
+    "hi": "और भाषाएँ",
+    "mr": "आणखी भाषा"
+  },
+  "lang.chosen": {
+    "note": "Spoken in the language just chosen, so each version names its own language.",
+    "demo": true,
+    "en": "Okay, let's talk in English.",
+    "kn": "ಸರಿ, ಕನ್ನಡದಲ್ಲಿ ಮಾತಾಡೋಣ.",
+    "ta": "சரி, தமிழ்ல பேசலாம்.",
+    "hi": "ठीक है, हिंदी में बात करते हैं।",
+    "mr": "बरं, मराठीत बोलूया."
+  }
+}

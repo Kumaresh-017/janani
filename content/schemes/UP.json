@@ -1,0 +1,79 @@
+[
+  {
+    "id": "up_kanya_sumangala",
+    "level": "state",
+    "state": "UP",
+    "kind": "cash",
+    "priority": 20,
+    "amount": 25000,
+    "name": {
+      "en": "Mukhyamantri Kanya Sumangala Yojana",
+      "kn": "ಮುಖ್ಯಮಂತ್ರಿ ಕನ್ಯಾ ಸುಮಂಗಲಾ ಯೋಜನೆ",
+      "ta": "முதலமைச்சர் கன்யா சுமங்களா திட்டம்",
+      "hi": "मुख्यमंत्री कन्या सुमंगला योजना",
+      "mr": "मुख्यमंत्री कन्या सुमंगला योजना"
+    },
+    "benefit": "Uttar Pradesh Mukhyamantri Kanya Sumangala Yojana: cash paid in stages for a girl child (from birth through her schooling), up to about ₹25,000 in total, for up to two girls in a family with annual income within the state limit.",
+    "say": {
+      "en": "If your baby is a girl, Uttar Pradesh gives money for her under Kanya Sumangala.",
+      "kn": "ನಿಮಗೆ ಹೆಣ್ಣು ಮಗುವಾದರೆ, ಉತ್ತರ ಪ್ರದೇಶ ಸರ್ಕಾರ ಕನ್ಯಾ ಸುಮಂಗಲಾ ಯೋಜನೆಯಡಿ ಅವಳಿಗೆ ಸಹಾಯಧನ ನೀಡುತ್ತದೆ.",
+      "ta": "பெண் குழந்தை பிறந்தா, உத்தரப் பிரதேச அரசு கன்யா சுமங்களா திட்டத்துல அவளுக்கு பணம் தருது.",
+      "hi": "अगर आपकी बेटी होती है, तो उत्तर प्रदेश कन्या सुमंगला योजना में उसके लिए पैसा देता है।",
+      "mr": "मुलगी झाली तर उत्तर प्रदेश कन्या सुमंगला योजनेत तिच्यासाठी पैसे देतं."
+    },
+    "next": {
+      "en": "After the birth, apply online or at the block office with the birth certificate and bank details.",
+      "kn": "ಹೆರಿಗೆಯ ನಂತರ ಜನನ ಪ್ರಮಾಣಪತ್ರ ಮತ್ತು ಬ್ಯಾಂಕ್ ವಿವರದೊಂದಿಗೆ ಆನ್‌ಲೈನ್ ಅಥವಾ ತಾಲ್ಲೂಕು ಕಚೇರಿಯಲ್ಲಿ ಅರ್ಜಿ ಹಾಕಿ.",
+      "ta": "பிறந்த பிறகு, பிறப்பு சான்றிதழ் மற்றும் பேங்க் விவரத்தோட ஆன்லைன்ல இல்லனா வட்டார அலுவலகத்துல விண்ணப்பிங்க.",
+      "hi": "जन्म के बाद, जन्म प्रमाण पत्र और बैंक विवरण के साथ ऑनलाइन या ब्लॉक कार्यालय में आवेदन कीजिए।",
+      "mr": "जन्मानंतर जन्म दाखला आणि बँक तपशिलासह ऑनलाइन किंवा गटकार्यालयात अर्ज करा."
+    },
+    "rules": {
+      "all": [
+        { "fact": "delivered", "op": "eq", "value": true },
+        { "fact": "babyGirl", "op": "eq", "value": true },
+        { "fact": "liveChildren", "op": "lte", "value": 1 }
+      ]
+    },
+    "documents": ["aadhaar", "bank_passbook", "birth_certificate"],
+    "office": "online",
+    "steps": ["After the girl's birth, obtain the birth certificate", "Apply on mksy.up.gov.in or at the block office", "Give bank account details for the staged payments"],
+    "source": { "url": "https://mksy.up.gov.in/", "checked": "2026-12-10" },
+    "review": "Demo-scope: total amount, income limit and the per-girl cap come from secondary sources; confirm on mksy.up.gov.in before the finale."
+  },
+  {
+    "id": "up_hausla_poshan",
+    "level": "state",
+    "state": "UP",
+    "kind": "service",
+    "priority": 14,
+    "name": {
+      "en": "Hausla Poshan Yojana",
+      "kn": "ಹೌಸ್ಲಾ ಪೋಷಣ್ ಯೋಜನೆ",
+      "ta": "ஹௌஸ்லா போஷன் திட்டம்",
+      "hi": "हौसला पोषण योजना",
+      "mr": "हौसला पोषण योजना"
+    },
+    "benefit": "Uttar Pradesh Hausla Poshan Yojana: a hot cooked meal with milk and fruit for pregnant and lactating mothers at the Anganwadi, to improve nutrition during and after pregnancy.",
+    "say": {
+      "en": "At the Anganwadi you can get a hot meal with milk and fruit while you are pregnant.",
+      "kn": "ಗರ್ಭಾವಸ್ಥೆಯಲ್ಲಿ ಅಂಗನವಾಡಿಯಲ್ಲಿ ಹಾಲು ಮತ್ತು ಹಣ್ಣಿನೊಂದಿಗೆ ಬಿಸಿ ಊಟ ಸಿಗುತ್ತದೆ.",
+      "ta": "கர்ப்ப காலத்துல அங்கன்வாடில பால் மற்றும் பழத்தோட சூடான சாப்பாடு கிடைக்கும்.",
+      "hi": "आंगनवाड़ी में गर्भावस्था के दौरान दूध और फल के साथ गरम खाना मिल सकता है।",
+      "mr": "अंगणवाडीत गरोदरपणात दूध आणि फळासह गरम जेवण मिळू शकतं."
+    },
+    "next": {
+      "en": "Ask your Anganwadi worker to add your name for the daily meal.",
+      "kn": "ದಿನನಿತ್ಯದ ಊಟಕ್ಕಾಗಿ ಅಂಗನವಾಡಿ ಕಾರ್ಯಕರ್ತೆಗೆ ನಿಮ್ಮ ಹೆಸರು ಸೇರಿಸಲು ಹೇಳಿ.",
+      "ta": "தினசரி சாப்பாட்டுக்கு அங்கன்வாடி அக்காகிட்ட உங்க பேர சேர்க்க சொல்லுங்க.",
+      "hi": "रोज़ाना खाने के लिए आंगनवाड़ी सेविका से अपना नाम जुड़वाइए।",
+      "mr": "रोजच्या जेवणासाठी अंगणवाडी सेविकेकडे तुमचं नाव नोंदवा."
+    },
+    "rules": { "always": true },
+    "documents": ["aadhaar", "mcp_card"],
+    "office": "anganwadi",
+    "steps": ["Register at the Anganwadi Centre", "Attend for the daily hot meal during pregnancy and feeding"],
+    "source": { "url": "https://en.vikaspedia.in/viewcontent/schemesall/state-specific-schemes/welfare-schemes-of-uttar-pradesh", "checked": "2026-12-10" },
+    "review": "Demo-scope: meal contents and coverage are from secondary sources; confirm local implementation."
+  }
+]

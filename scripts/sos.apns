@@ -1,0 +1,5 @@
+{
+  "Simulator Target Bundle": "com.janani.app",
+  "aps": { "alert": { "title": "Janani", "body": "URGENT · Lakshmi · bleeding · open Janani" }, "sound": "default", "interruption-level": "time-sensitive" },
+  "data": { "kind": "sos", "motherId": "00000000-0000-4000-8000-000300000001" }
+}

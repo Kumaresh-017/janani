@@ -1,0 +1,4007 @@
+{
+  "clips": {
+    "ta": {
+      "sos.count.3": {
+        "hash": "9b954fc5",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.intro": {
+        "hash": "06c19a9f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.start": {
+        "hash": "2fc6c0bf",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.bleeding.1": {
+        "hash": "8bb4a746",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.bleeding.2": {
+        "hash": "f12af822",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.bleeding.4": {
+        "hash": "439fa1e3",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.bleeding.3": {
+        "hash": "ea21d4c3",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.labour.2": {
+        "hash": "616bb235",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.labour.1": {
+        "hash": "fa3d25be",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.labour.3": {
+        "hash": "79f0a88e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.labour.4": {
+        "hash": "7030ff29",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.fits.1": {
+        "hash": "0231ef22",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.fits.2": {
+        "hash": "e0dcd913",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.reduced_movement.1": {
+        "hash": "8bb4a746",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.reduced_movement.2": {
+        "hash": "9987806d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.fits.3": {
+        "hash": "a406d018",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.fits.4": {
+        "hash": "11cdb95a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.reduced_movement.3": {
+        "hash": "ba723fba",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.pre_eclampsia.1": {
+        "hash": "a0bff7ac",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.reduced_movement.4": {
+        "hash": "d7aa4912",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.pre_eclampsia.2": {
+        "hash": "4314beba",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.other.1": {
+        "hash": "be1960b5",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.other.2": {
+        "hash": "30201f4c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.other.3": {
+        "hash": "d5eb9a67",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "ask.prompt": {
+        "hash": "10b58db8",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "ask.checking": {
+        "hash": "581e5de4",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.pre_eclampsia.3": {
+        "hash": "03e49c4f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "ask.dontKnow": {
+        "hash": "d8dd1c83",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "chat.sent": {
+        "hash": "965e2bc2",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "ask.offline": {
+        "hash": "4323751f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "ask.symptom": {
+        "hash": "c297ae0f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "chat.quick.coming": {
+        "hash": "d8e629f1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "chat.tellAsha": {
+        "hash": "3093753b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "chat.quick.phcTomorrow": {
+        "hash": "a9bdc39b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "chat.quick.bringCard": {
+        "hash": "4edbe208",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "chat.quick.callMe": {
+        "hash": "6c33ba25",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "chat.quick.wellDone": {
+        "hash": "cead9c1e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkin.feeling.ask": {
+        "hash": "0131cf3c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "mood.good": {
+        "hash": "e0d08581",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "mood.okay": {
+        "hash": "95a0d982",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "mood.low": {
+        "hash": "90029a64",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkin.feeling.good": {
+        "hash": "6cfd83ef",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkin.babyIntro": {
+        "hash": "62baf26b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkin.feeling.low": {
+        "hash": "1bc477c2",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkin.selfHarm": {
+        "hash": "300ad5f3",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkin.planIntro": {
+        "hash": "31527b13",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "time.morning": {
+        "hash": "c4324053",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "time.afternoon": {
+        "hash": "92e52eb9",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkin.phoneTime.ask": {
+        "hash": "03979b35",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "time.night": {
+        "hash": "3a3cd71d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "time.evening": {
+        "hash": "654c1298",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.yes": {
+        "hash": "40ef42b7",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.no": {
+        "hash": "90f03a14",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkin.bye": {
+        "hash": "6910525c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.dontKnow": {
+        "hash": "fe0fc846",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkin.safety": {
+        "hash": "3bdabb57",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.notSure": {
+        "hash": "ab7d241e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.ok": {
+        "hash": "1ce656bc",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.right": {
+        "hash": "23ddb014",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.thanks": {
+        "hash": "679d6010",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.saved": {
+        "hash": "d4bed363",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.notHeardShort": {
+        "hash": "d2d1a554",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.notHeard": {
+        "hash": "4a6a0bbf",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.tapPicture": {
+        "hash": "6cf9aff8",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.ashaWillHelp": {
+        "hash": "f3fc1ea7",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.waiting": {
+        "hash": "18cd8cff",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.offline": {
+        "hash": "dfe3eee9",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.tryAgain": {
+        "hash": "ad233217",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.familyHelp": {
+        "hash": "84d7e8aa",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.later": {
+        "hash": "9f39cf8d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.medical": {
+        "hash": "5a189d55",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "consent.what": {
+        "hash": "fc75f4e1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "consent.who": {
+        "hash": "6957c175",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "consent.hello": {
+        "hash": "14f1149b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "consent.ask": {
+        "hash": "ea7dd506",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "consent.no": {
+        "hash": "9371e1e6",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "consent.guardian": {
+        "hash": "e269df25",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "consent.guardianAsk": {
+        "hash": "75f449c9",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "consent.thanks": {
+        "hash": "97219c2b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "consent.age": {
+        "hash": "291fe240",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "login.phone": {
+        "hash": "436d19b1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "login.typeCode": {
+        "hash": "906deb1d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "login.codeSent": {
+        "hash": "bf449f30",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "login.wrongCode": {
+        "hash": "f17cacbb",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "doorA.notMe": {
+        "hash": "452cfa65",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.sign.bleeding": {
+        "hash": "e011bea6",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.grid.intro": {
+        "hash": "3f2dcf0c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.sign.fits": {
+        "hash": "d709196d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.sign.swelling": {
+        "hash": "9251c2de",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.sign.headache": {
+        "hash": "6548ee6b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.sign.movement": {
+        "hash": "7115ab4c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.sign.fever": {
+        "hash": "6ad67d9e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.sign.water": {
+        "hash": "03e34b13",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.ashaTold": {
+        "hash": "19711591",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.intro": {
+        "hash": "f12d9a33",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.overlay": {
+        "hash": "d96e150c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.cat.checkups": {
+        "hash": "d91b8820",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.cat.body": {
+        "hash": "2f414fde",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.cat.food": {
+        "hash": "8bbe4806",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.cat.baby": {
+        "hash": "ac4f4efe",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.cat.rest": {
+        "hash": "583be68f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.cat.money": {
+        "hash": "9b1ceafa",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.food.papaya.q": {
+        "hash": "30bdef0c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.food.iron.q": {
+        "hash": "9c73028d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.food.calcium.q": {
+        "hash": "c4c363d0",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.food.papaya.a": {
+        "hash": "c79461ba",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.food.iron.a": {
+        "hash": "6e9361d1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.food.eat.q": {
+        "hash": "64eb9583",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.nausea.q": {
+        "hash": "2138642f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.food.calcium.a": {
+        "hash": "51955162",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.food.eat.a": {
+        "hash": "6eee0cf7",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.blackStool.q": {
+        "hash": "8281fd77",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.swelling.q": {
+        "hash": "ed9d82a0",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.nausea.a": {
+        "hash": "4430b6c0",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.blackStool.a": {
+        "hash": "fc901128",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.backPain.q": {
+        "hash": "609bc8c3",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.discharge.q": {
+        "hash": "022e5869",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.swelling.a": {
+        "hash": "74f23ee1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.discharge.a": {
+        "hash": "a73f0309",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.backPain.a": {
+        "hash": "9a2c38a6",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.checkups.howMany.q": {
+        "hash": "ef0b3f73",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.checkups.whatHappens.q": {
+        "hash": "1f2d761a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.checkups.td.q": {
+        "hash": "1ccb13f5",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.checkups.whatHappens.a": {
+        "hash": "20c68ba7",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.checkups.howMany.a": {
+        "hash": "4ed456b6",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.baby.movement.q": {
+        "hash": "b2fe8332",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.checkups.td.a": {
+        "hash": "6f5429e2",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.baby.breastfeed.q": {
+        "hash": "1d83aec1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.rest.sleep.q": {
+        "hash": "07eaa710",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.baby.movement.a": {
+        "hash": "5fb61e87",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.rest.work.q": {
+        "hash": "3d32932f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.baby.breastfeed.a": {
+        "hash": "cd151667",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.rest.sleep.a": {
+        "hash": "fee174d0",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.rest.worried.q": {
+        "hash": "d91162f1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.money.free.q": {
+        "hash": "a631700d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.rest.work.a": {
+        "hash": "6b0d93f9",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.money.pmmvy.q": {
+        "hash": "83342a9f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.rest.worried.a": {
+        "hash": "a956284a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.money.jsy.q": {
+        "hash": "6fe701f5",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.money.free.a": {
+        "hash": "36e93d48",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.money.pmmvy.a": {
+        "hash": "e0afbabd",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.next.plan": {
+        "hash": "b7f9e9f6",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.checkupDone": {
+        "hash": "89127c04",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.askPrompt": {
+        "hash": "cd97efbe",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.money.jsy.a": {
+        "hash": "f4f4a7c0",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.pmsma": {
+        "hash": "08b980aa",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.rchMissing": {
+        "hash": "f5629359",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.jssk": {
+        "hash": "c8760038",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.section.checkups": {
+        "hash": "d91b8820",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.section.plan": {
+        "hash": "248c7b9b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.section.asha": {
+        "hash": "c1820420",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.section.danger": {
+        "hash": "8100ac90",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.section.money": {
+        "hash": "8e77a7b8",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.section.papers": {
+        "hash": "dd33c304",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkup.ANC1": {
+        "hash": "8c0e752e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkup.ANC2": {
+        "hash": "a2f4a36e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkup.ANC4": {
+        "hash": "0d050069",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkup.PMSMA": {
+        "hash": "fa0e719d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkup.USG": {
+        "hash": "840ef169",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkup.TT": {
+        "hash": "812e925e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkup.LAB": {
+        "hash": "c22755b6",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "lang.more": {
+        "hash": "031dce18",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkup.ANC3": {
+        "hash": "74abd4af",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "lang.ask": {
+        "hash": "4f0c4103",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "lang.chosen": {
+        "hash": "93211911",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.missingOnly": {
+        "hash": "d2bbf772",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.name.ask": {
+        "hash": "227b3c02",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.name.reask": {
+        "hash": "f3dd1155",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.months.ask": {
+        "hash": "5ec5b7a3",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.month.1": {
+        "hash": "8595c515",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.months.reask": {
+        "hash": "51ceca9a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.month.2": {
+        "hash": "e1988455",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.month.3": {
+        "hash": "9164273c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.month.4": {
+        "hash": "b425109a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.month.5": {
+        "hash": "5ba22259",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.month.6": {
+        "hash": "66fc1633",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.month.7": {
+        "hash": "1b436359",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.month.8": {
+        "hash": "86f9533a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.month.9": {
+        "hash": "ed5583d2",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.first.yes": {
+        "hash": "a713805a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.first.no": {
+        "hash": "3510c491",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.first.ask": {
+        "hash": "6c6222df",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.landmark.thanks": {
+        "hash": "3bd8d8db",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.landmark.ask": {
+        "hash": "4703269d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.asha.ask": {
+        "hash": "fb62b99b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.asha.dontKnow": {
+        "hash": "b59bbad3",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.place.askNoGps": {
+        "hash": "a9113aed",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.contact.ask": {
+        "hash": "be90c942",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.relation.husband": {
+        "hash": "bcf3da1f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.contact.pick": {
+        "hash": "2bd5c258",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.contact.relation": {
+        "hash": "8d9aafd1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.relation.mother": {
+        "hash": "42321c52",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.relation.motherInLaw": {
+        "hash": "7920399d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.relation.other": {
+        "hash": "9ce2518f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.card.photo": {
+        "hash": "58088cc6",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.card.ask": {
+        "hash": "8b7f9a07",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.contact.sms": {
+        "hash": "dbf958cb",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.card.thanks": {
+        "hash": "af7c01a7",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.shared.ask": {
+        "hash": "f7543973",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.card.no": {
+        "hash": "3feb0050",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.verify": {
+        "hash": "50fea549",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.done": {
+        "hash": "34a238cc",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.lmp.ask": {
+        "hash": "a2f2dc9e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.2": {
+        "hash": "f9de67f8",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.shared.yes": {
+        "hash": "4763c60a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.lmp.part": {
+        "hash": "95847f56",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.part.early": {
+        "hash": "249f7ba1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.part.middle": {
+        "hash": "7c6bc991",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.part.late": {
+        "hash": "13091967",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.1": {
+        "hash": "65bef972",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.3": {
+        "hash": "faf46857",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.4": {
+        "hash": "a46a444e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.5": {
+        "hash": "aaaf89ab",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.6": {
+        "hash": "7dcb2961",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.7": {
+        "hash": "82f1e591",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.8": {
+        "hash": "d5efde3f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.9": {
+        "hash": "88bdfb63",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.10": {
+        "hash": "f40800a4",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.11": {
+        "hash": "3ad8f7d0",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.12": {
+        "hash": "ff7f4745",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.moving.ask": {
+        "hash": "5e3854f6",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.belly.ask": {
+        "hash": "c21825ca",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.approx": {
+        "hash": "2a84b869",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.item.transport": {
+        "hash": "c7c472b1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.item.companion": {
+        "hash": "39b277b9",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.item.money": {
+        "hash": "44be5d7a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.item.hospital": {
+        "hash": "55ab386d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.item.bloodDonor": {
+        "hash": "db030661",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.transport.ask": {
+        "hash": "fab9e429",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.transport.help": {
+        "hash": "2e2e177f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.companion.ask": {
+        "hash": "f370f95d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.money.ask": {
+        "hash": "0112671a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.companion.help": {
+        "hash": "109570b5",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.money.help": {
+        "hash": "182d2649",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.hospital.ask": {
+        "hash": "3ad03448",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.hospital.help": {
+        "hash": "47bf4a6f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.bloodDonor.ask": {
+        "hash": "1bea1769",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.transport.ambulance": {
+        "hash": "82f97d6b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.transport.auto": {
+        "hash": "65a85961",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.bloodDonor.help": {
+        "hash": "0e8140f3",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.transport.bike": {
+        "hash": "3fea6fb5",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.transport.neighbour": {
+        "hash": "72cbc171",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.money.scheme": {
+        "hash": "53df1f3a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.money.savings": {
+        "hash": "ecafcbc0",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.money.family": {
+        "hash": "dc2679b4",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.hospital.phc": {
+        "hash": "8d8b6a4a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.donor.husband": {
+        "hash": "bcf3da1f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.hospital.district": {
+        "hash": "8e593327",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.hospital.private": {
+        "hash": "a9ce59be",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.donor.brother": {
+        "hash": "106f5a89",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.donor.neighbour": {
+        "hash": "87d06b35",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.donor.later": {
+        "hash": "3ae521b3",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.readback.intro": {
+        "hash": "8320dbbd",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.saved": {
+        "hash": "2cd68d93",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "remind.checkupTomorrow": {
+        "hash": "411b3c4e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "remind.pmsma": {
+        "hash": "78a21ef1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "call.sos.generic": {
+        "hash": "d02c363c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "remind.callBye": {
+        "hash": "f31f996c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.countdown": {
+        "hash": "e3fd11b7",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.count.5": {
+        "hash": "e786a002",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.count.4": {
+        "hash": "8e7f9a6b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.count.2": {
+        "hash": "3d51032e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.count.1": {
+        "hash": "0d19f0bf",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.stop": {
+        "hash": "42eb5aac",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.cancelled": {
+        "hash": "715d6a03",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.cat.fits": {
+        "hash": "d709196d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.cat.bleeding": {
+        "hash": "84849b16",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.cat.labour": {
+        "hash": "7f4db8e6",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.cat.reduced_movement": {
+        "hash": "ad6ef77c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.cat.pre_eclampsia": {
+        "hash": "a31bb761",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.cat.other": {
+        "hash": "4932cf8c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.sending": {
+        "hash": "8a701558",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.offline": {
+        "hash": "34368d89",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.say108.generic": {
+        "hash": "e4abca4b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.calling": {
+        "hash": "6eadb447",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.calledAsk": {
+        "hash": "8fff9930",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.callAgain": {
+        "hash": "daad443f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.coming": {
+        "hash": "e6e83007",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.ashaComing.generic": {
+        "hash": "2079ff60",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.familyKnows": {
+        "hash": "e8eebc26",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.getReady": {
+        "hash": "ecf8c02d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.close.ask": {
+        "hash": "c75ced4f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.close.hospital": {
+        "hash": "f22ecb19",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.close.okay": {
+        "hash": "171d1b84",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.close.mistake": {
+        "hash": "fb7f038b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.close.mistakeSaid": {
+        "hash": "34386dcc",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.5": {
+        "hash": "5c9b475c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.close.hospitalSaid": {
+        "hash": "33de6599",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.4": {
+        "hash": "0b452846",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.6": {
+        "hash": "13f9ae4a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.7": {
+        "hash": "9c6bb558",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.8": {
+        "hash": "13d6d1a7",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.9": {
+        "hash": "7aba6b85",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.10": {
+        "hash": "16ca928e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.11": {
+        "hash": "3e88f8e2",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.12": {
+        "hash": "1b181301",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.13": {
+        "hash": "0b404263",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.14": {
+        "hash": "58e7a939",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.15": {
+        "hash": "d3c9e6d9",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.16": {
+        "hash": "807643a1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.17": {
+        "hash": "694604ec",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.18": {
+        "hash": "6c08916a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.19": {
+        "hash": "8a380fa3",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.20": {
+        "hash": "0ac68637",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.21": {
+        "hash": "5fe311b0",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.22": {
+        "hash": "5975231f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.23": {
+        "hash": "39625f27",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.24": {
+        "hash": "fcc43ec3",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.25": {
+        "hash": "1dd4fd98",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.26": {
+        "hash": "c5ac9337",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.27": {
+        "hash": "3e713219",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.28": {
+        "hash": "5802254d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.29": {
+        "hash": "6f73d9c8",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.30": {
+        "hash": "a0ba8abe",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.31": {
+        "hash": "7c1b5179",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.32": {
+        "hash": "f736e912",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.33": {
+        "hash": "4c3f048d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.34": {
+        "hash": "fab281dd",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.35": {
+        "hash": "6ad07a4b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.36": {
+        "hash": "abc923e8",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.37": {
+        "hash": "ab6b865d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.38": {
+        "hash": "17f3d5c3",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.39": {
+        "hash": "1dbbf384",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.40": {
+        "hash": "f9187026",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.tip.m1": {
+        "hash": "8b2b52c4",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.tip.m2": {
+        "hash": "4c13bfba",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.tip.m3": {
+        "hash": "f0d52d0e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.tip.m4": {
+        "hash": "0db83c70",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.tip.m5": {
+        "hash": "b508ba60",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.tip.m6": {
+        "hash": "be128387",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.tip.m7": {
+        "hash": "2b73c8a9",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.tip.m8": {
+        "hash": "932c3908",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.tip.m9": {
+        "hash": "7098b322",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      }
+    },
+    "hi": {
+      "aid.bleeding.1": {
+        "hash": "471fc900",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.bleeding.2": {
+        "hash": "a0310673",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.bleeding.4": {
+        "hash": "4283bc6b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.bleeding.3": {
+        "hash": "08452534",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.labour.1": {
+        "hash": "74da5f2a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.labour.2": {
+        "hash": "6c742e71",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.labour.3": {
+        "hash": "66bed381",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.labour.4": {
+        "hash": "583e9e15",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.fits.1": {
+        "hash": "076da63f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.fits.2": {
+        "hash": "0e8bca5d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.reduced_movement.1": {
+        "hash": "471fc900",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.fits.3": {
+        "hash": "3501f683",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.fits.4": {
+        "hash": "31810f4c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.reduced_movement.2": {
+        "hash": "536d3088",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.reduced_movement.3": {
+        "hash": "2690caa3",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.reduced_movement.4": {
+        "hash": "669283c6",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.pre_eclampsia.1": {
+        "hash": "43533495",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.pre_eclampsia.2": {
+        "hash": "521b1791",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.pre_eclampsia.3": {
+        "hash": "fa018980",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.other.1": {
+        "hash": "d4d46a05",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.other.2": {
+        "hash": "189627d1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.other.3": {
+        "hash": "2768c6df",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "ask.prompt": {
+        "hash": "b592a73a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "ask.checking": {
+        "hash": "fd326514",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "ask.dontKnow": {
+        "hash": "041049f0",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "ask.symptom": {
+        "hash": "3cc6fbfa",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "ask.offline": {
+        "hash": "20e44ae4",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "chat.sent": {
+        "hash": "4fc77324",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "chat.tellAsha": {
+        "hash": "5ad8a3aa",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "chat.quick.coming": {
+        "hash": "d2010e80",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "chat.quick.phcTomorrow": {
+        "hash": "122112df",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "chat.quick.bringCard": {
+        "hash": "3f49712c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "chat.quick.callMe": {
+        "hash": "c0673dc6",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "chat.quick.wellDone": {
+        "hash": "4a9c7e8c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkin.feeling.ask": {
+        "hash": "57b38a24",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "mood.good": {
+        "hash": "7396638d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "mood.okay": {
+        "hash": "49e6a1a7",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "mood.low": {
+        "hash": "97252415",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkin.feeling.good": {
+        "hash": "10e9a90a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkin.feeling.low": {
+        "hash": "c0ec8ce6",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkin.selfHarm": {
+        "hash": "f3e9e668",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkin.babyIntro": {
+        "hash": "fe6ce231",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkin.planIntro": {
+        "hash": "dd52c3a0",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkin.phoneTime.ask": {
+        "hash": "7083bac3",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "time.morning": {
+        "hash": "9093aee0",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "time.afternoon": {
+        "hash": "957d1e3a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "time.evening": {
+        "hash": "17135975",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "time.night": {
+        "hash": "8480be21",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkin.safety": {
+        "hash": "0409a04a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkin.bye": {
+        "hash": "49c642e8",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.yes": {
+        "hash": "19f50fa1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.no": {
+        "hash": "c3c809a7",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.dontKnow": {
+        "hash": "e9d760e3",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.notSure": {
+        "hash": "63921939",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.ok": {
+        "hash": "cf56234e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.right": {
+        "hash": "ab6a75d6",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.thanks": {
+        "hash": "10b30b69",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.saved": {
+        "hash": "733eaad4",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.notHeard": {
+        "hash": "cc7ad390",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.notHeardShort": {
+        "hash": "1a8c9104",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.tapPicture": {
+        "hash": "4eec4f17",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.ashaWillHelp": {
+        "hash": "39b27b12",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.familyHelp": {
+        "hash": "484a9d8a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.waiting": {
+        "hash": "71042db2",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.offline": {
+        "hash": "42463f0e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.tryAgain": {
+        "hash": "afe2473d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.medical": {
+        "hash": "84eb3a19",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.later": {
+        "hash": "e62dbedb",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "consent.hello": {
+        "hash": "d074516f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "consent.what": {
+        "hash": "06e86c33",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "consent.who": {
+        "hash": "736d34d2",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "consent.ask": {
+        "hash": "70968628",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "consent.no": {
+        "hash": "5104cb70",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "consent.age": {
+        "hash": "9c2ceca4",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "consent.guardian": {
+        "hash": "91bc2036",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "consent.thanks": {
+        "hash": "6b0abdb8",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "login.phone": {
+        "hash": "debb8b5f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "consent.guardianAsk": {
+        "hash": "88999d29",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "login.codeSent": {
+        "hash": "b981b9b7",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "login.typeCode": {
+        "hash": "7991c9c9",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "login.wrongCode": {
+        "hash": "6bef9fee",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "doorA.notMe": {
+        "hash": "2dca1763",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.grid.intro": {
+        "hash": "f13cead3",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.sign.bleeding": {
+        "hash": "0c7f7564",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.sign.fits": {
+        "hash": "2e77ae7f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.sign.headache": {
+        "hash": "c9d9b740",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.sign.swelling": {
+        "hash": "08bb6a36",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.sign.movement": {
+        "hash": "fc0cdb70",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.sign.fever": {
+        "hash": "55cfdf43",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.sign.water": {
+        "hash": "c1677b4c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.overlay": {
+        "hash": "25938105",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.ashaTold": {
+        "hash": "619cbe9f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.cat.food": {
+        "hash": "1c2aa431",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.intro": {
+        "hash": "a73eb755",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.cat.body": {
+        "hash": "e7412b7f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.cat.checkups": {
+        "hash": "4ff86fad",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.cat.baby": {
+        "hash": "24c707fe",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.cat.rest": {
+        "hash": "23893321",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.cat.money": {
+        "hash": "67265458",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.food.papaya.q": {
+        "hash": "2f5b6811",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.food.papaya.a": {
+        "hash": "d16101d7",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.food.iron.q": {
+        "hash": "40573bce",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.food.iron.a": {
+        "hash": "fdb31890",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.food.calcium.q": {
+        "hash": "bada977d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.food.eat.q": {
+        "hash": "fdf520ee",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.food.calcium.a": {
+        "hash": "23bb7bbc",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.nausea.q": {
+        "hash": "4f959be7",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.food.eat.a": {
+        "hash": "d4a0ab3f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.nausea.a": {
+        "hash": "b764bb1a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.blackStool.q": {
+        "hash": "a79c49b9",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.blackStool.a": {
+        "hash": "22815482",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.swelling.q": {
+        "hash": "b47a2432",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.swelling.a": {
+        "hash": "39f954bd",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.backPain.q": {
+        "hash": "4164fead",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.discharge.q": {
+        "hash": "16957c89",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.backPain.a": {
+        "hash": "ca5c0b87",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.discharge.a": {
+        "hash": "b0c0b4a4",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.checkups.howMany.q": {
+        "hash": "1cb6588f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.checkups.whatHappens.q": {
+        "hash": "f4530a55",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.checkups.howMany.a": {
+        "hash": "442be3dd",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.checkups.td.q": {
+        "hash": "424e26df",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.checkups.whatHappens.a": {
+        "hash": "ee70b233",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.checkups.td.a": {
+        "hash": "cf9d29e9",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.baby.movement.q": {
+        "hash": "0c36e092",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.baby.breastfeed.q": {
+        "hash": "1bf5c929",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.baby.movement.a": {
+        "hash": "41bd34c7",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.rest.sleep.q": {
+        "hash": "1699eabd",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.baby.breastfeed.a": {
+        "hash": "f3939fa9",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.rest.work.q": {
+        "hash": "10b3ead1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.rest.sleep.a": {
+        "hash": "1b3ac656",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.rest.work.a": {
+        "hash": "1c42c26f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.rest.worried.q": {
+        "hash": "aaf6ba49",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.rest.worried.a": {
+        "hash": "2b4f72f9",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.money.free.q": {
+        "hash": "3660ee1d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.money.pmmvy.q": {
+        "hash": "925b929c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.money.free.a": {
+        "hash": "4cc9e986",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.money.pmmvy.a": {
+        "hash": "f6e9fd8d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.money.jsy.q": {
+        "hash": "7bff7cf4",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.money.jsy.a": {
+        "hash": "6738240c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.next.plan": {
+        "hash": "bcc31a41",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.checkupDone": {
+        "hash": "f2f1ab3e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.askPrompt": {
+        "hash": "51a9393b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.rchMissing": {
+        "hash": "0903e6d7",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.pmsma": {
+        "hash": "ac0b63bb",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.jssk": {
+        "hash": "d369ffad",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.section.checkups": {
+        "hash": "4ff86fad",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.section.plan": {
+        "hash": "d05c8adf",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.section.asha": {
+        "hash": "476b4908",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.section.money": {
+        "hash": "93472ca3",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.section.danger": {
+        "hash": "ffb159c8",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.section.papers": {
+        "hash": "6e978dfd",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkup.ANC1": {
+        "hash": "d7e5128e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkup.ANC2": {
+        "hash": "497cebe0",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkup.ANC3": {
+        "hash": "2be7943c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkup.ANC4": {
+        "hash": "25f1c673",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkup.PMSMA": {
+        "hash": "a9eb02eb",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkup.USG": {
+        "hash": "19c40b9e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkup.TT": {
+        "hash": "2067e517",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkup.LAB": {
+        "hash": "f41a1d61",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "lang.ask": {
+        "hash": "04e83318",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "lang.more": {
+        "hash": "e785db05",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "lang.chosen": {
+        "hash": "79d771c0",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.intro": {
+        "hash": "db6633b6",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.missingOnly": {
+        "hash": "f33bee24",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.name.ask": {
+        "hash": "c853fe5f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.name.reask": {
+        "hash": "bc339287",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.months.ask": {
+        "hash": "5c0f282d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.months.reask": {
+        "hash": "c8fd8974",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.month.1": {
+        "hash": "f2e8a980",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.month.2": {
+        "hash": "4973ee0e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.month.3": {
+        "hash": "63be79b2",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.month.4": {
+        "hash": "cdc19a2d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.month.5": {
+        "hash": "e85989ec",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.month.6": {
+        "hash": "f3ee9810",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.month.7": {
+        "hash": "8bd0a6bd",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.month.8": {
+        "hash": "3310ccf7",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.month.9": {
+        "hash": "2498f09e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.first.ask": {
+        "hash": "cb37c518",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.first.yes": {
+        "hash": "4e9234e5",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.first.no": {
+        "hash": "abc23fab",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.place.askNoGps": {
+        "hash": "a0e5bca1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.landmark.ask": {
+        "hash": "4a63b182",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.landmark.thanks": {
+        "hash": "0ab20eb7",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.asha.ask": {
+        "hash": "b705c5fe",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.asha.dontKnow": {
+        "hash": "a9a64659",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.contact.ask": {
+        "hash": "0f01d0c7",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.contact.pick": {
+        "hash": "3910f151",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.contact.relation": {
+        "hash": "a2fe49b3",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.relation.husband": {
+        "hash": "6645f5f8",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.relation.mother": {
+        "hash": "c15c4040",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.relation.motherInLaw": {
+        "hash": "7e2aebfd",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.relation.other": {
+        "hash": "fee11e80",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.contact.sms": {
+        "hash": "ee1d0a43",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.card.ask": {
+        "hash": "d1347f8f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.card.photo": {
+        "hash": "4a0d1bd6",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.card.thanks": {
+        "hash": "692729c7",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.card.no": {
+        "hash": "225e31de",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.shared.ask": {
+        "hash": "3dee07b4",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.shared.yes": {
+        "hash": "412baab4",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.verify": {
+        "hash": "d768816e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.done": {
+        "hash": "0da98c80",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.lmp.ask": {
+        "hash": "25841d12",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.lmp.part": {
+        "hash": "d73487b1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.part.early": {
+        "hash": "e6f9f11d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.part.middle": {
+        "hash": "8ed48cfe",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.part.late": {
+        "hash": "f3065528",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.1": {
+        "hash": "2d514b41",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.2": {
+        "hash": "aecde1c0",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.3": {
+        "hash": "9bf82a5f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.4": {
+        "hash": "5d0a143d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.5": {
+        "hash": "a9a857a3",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.6": {
+        "hash": "97f2c89e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.7": {
+        "hash": "f2b1b029",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.8": {
+        "hash": "9f4029b9",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.9": {
+        "hash": "103f296e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.10": {
+        "hash": "f51276df",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.11": {
+        "hash": "f71ddbfc",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.12": {
+        "hash": "2b016bc8",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.moving.ask": {
+        "hash": "9d694f80",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.belly.ask": {
+        "hash": "29c20ff1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.approx": {
+        "hash": "834eca51",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.item.transport": {
+        "hash": "fec98f6a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.item.companion": {
+        "hash": "ecc189f4",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.item.money": {
+        "hash": "52415404",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.item.hospital": {
+        "hash": "bfdcf6d8",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.item.bloodDonor": {
+        "hash": "f8c64de5",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.transport.ask": {
+        "hash": "abf88715",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.transport.help": {
+        "hash": "63131caf",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.companion.ask": {
+        "hash": "3f428307",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.companion.help": {
+        "hash": "f3efc71f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.money.ask": {
+        "hash": "274b46d0",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.money.help": {
+        "hash": "f8ffaec1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.hospital.ask": {
+        "hash": "adc2238f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.hospital.help": {
+        "hash": "b7ab2f29",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.bloodDonor.ask": {
+        "hash": "9cccfd20",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.bloodDonor.help": {
+        "hash": "2a9671e0",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.transport.ambulance": {
+        "hash": "5c267f42",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.transport.auto": {
+        "hash": "a6da5a63",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.transport.bike": {
+        "hash": "aacf854e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.transport.neighbour": {
+        "hash": "7474a4aa",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.money.scheme": {
+        "hash": "88e1448c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.money.savings": {
+        "hash": "8c310e4d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.money.family": {
+        "hash": "7df29535",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.hospital.phc": {
+        "hash": "f9536624",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.donor.husband": {
+        "hash": "6645f5f8",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.hospital.district": {
+        "hash": "5b519ea9",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.hospital.private": {
+        "hash": "f6668b55",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.donor.brother": {
+        "hash": "b111877a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.donor.neighbour": {
+        "hash": "404b6929",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.donor.later": {
+        "hash": "0915de4f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.readback.intro": {
+        "hash": "8e2aa0bd",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.saved": {
+        "hash": "b87755c9",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "remind.checkupTomorrow": {
+        "hash": "d4acb11d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "remind.pmsma": {
+        "hash": "79b3273f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "remind.callBye": {
+        "hash": "184a7f0f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "call.sos.generic": {
+        "hash": "f8961217",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.start": {
+        "hash": "573b925e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.countdown": {
+        "hash": "36e8fadd",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.count.5": {
+        "hash": "efd6939e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.count.4": {
+        "hash": "49f5e2ef",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.count.3": {
+        "hash": "2ffe9954",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.count.2": {
+        "hash": "98b4c95f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.count.1": {
+        "hash": "2d6bb601",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.stop": {
+        "hash": "8b284ae4",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.cancelled": {
+        "hash": "a2f340bb",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.cat.bleeding": {
+        "hash": "01765bbf",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.cat.labour": {
+        "hash": "93ba9d6f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.cat.fits": {
+        "hash": "728c1a46",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.cat.reduced_movement": {
+        "hash": "75ec82da",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.cat.pre_eclampsia": {
+        "hash": "c371e0cc",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.cat.other": {
+        "hash": "071a51e7",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.sending": {
+        "hash": "56da5cd4",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.offline": {
+        "hash": "f5250767",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.say108.generic": {
+        "hash": "b311a72d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.calling": {
+        "hash": "81824a92",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.calledAsk": {
+        "hash": "d32ad929",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.callAgain": {
+        "hash": "4146c26a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.coming": {
+        "hash": "a19a8fb6",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.ashaComing.generic": {
+        "hash": "ba73651e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.familyKnows": {
+        "hash": "a6c2c9d2",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.getReady": {
+        "hash": "a871a720",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.close.ask": {
+        "hash": "00895a20",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.close.hospital": {
+        "hash": "52bb6588",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.close.okay": {
+        "hash": "cd846586",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.close.mistake": {
+        "hash": "0eb3473f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.close.mistakeSaid": {
+        "hash": "a251beb9",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.close.hospitalSaid": {
+        "hash": "6b074184",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.4": {
+        "hash": "58c3b9f0",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.5": {
+        "hash": "b6e65195",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.6": {
+        "hash": "d77c7ccd",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.7": {
+        "hash": "672d6c6f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.8": {
+        "hash": "d61f6880",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.9": {
+        "hash": "0d32f5bd",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.10": {
+        "hash": "674b4670",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.11": {
+        "hash": "40be17bf",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.12": {
+        "hash": "f7a318a8",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.13": {
+        "hash": "f7321e06",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.14": {
+        "hash": "fedf6eae",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.15": {
+        "hash": "05c69081",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.16": {
+        "hash": "8dfb3543",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.17": {
+        "hash": "2cd2414d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.18": {
+        "hash": "a3d9bd37",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.19": {
+        "hash": "037ccfed",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.20": {
+        "hash": "fe58e456",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.21": {
+        "hash": "b31b30d6",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.22": {
+        "hash": "9dfc62e7",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.23": {
+        "hash": "5fd28ddb",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.24": {
+        "hash": "e38bf79b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.25": {
+        "hash": "37210b87",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.26": {
+        "hash": "8c850542",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.27": {
+        "hash": "6dc4c143",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.28": {
+        "hash": "7087dd39",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.29": {
+        "hash": "144a650c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.30": {
+        "hash": "8407fdb1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.31": {
+        "hash": "d87f0261",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.32": {
+        "hash": "66368bd5",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.33": {
+        "hash": "ca436910",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.34": {
+        "hash": "86d8acc5",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.35": {
+        "hash": "1d8addb2",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.36": {
+        "hash": "45b9ef81",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.37": {
+        "hash": "fabfa465",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.38": {
+        "hash": "e0dff8ef",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.39": {
+        "hash": "45bb8521",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.40": {
+        "hash": "971b4b34",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.tip.m1": {
+        "hash": "a3d64848",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.tip.m2": {
+        "hash": "28bdfa38",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.tip.m3": {
+        "hash": "554a9639",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.tip.m4": {
+        "hash": "f388a30a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.tip.m5": {
+        "hash": "99ba6c90",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.tip.m6": {
+        "hash": "d0d9867b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.tip.m7": {
+        "hash": "c0d826d9",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.tip.m8": {
+        "hash": "ae3a43f1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.tip.m9": {
+        "hash": "86b566c2",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      }
+    },
+    "mr": {
+      "aid.bleeding.1": {
+        "hash": "4fc8cf2c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.bleeding.2": {
+        "hash": "db63b477",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.bleeding.3": {
+        "hash": "67224785",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.bleeding.4": {
+        "hash": "2a4ab72b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.labour.1": {
+        "hash": "70e33630",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.labour.2": {
+        "hash": "b8bfbd4d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.labour.3": {
+        "hash": "e72423ae",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.labour.4": {
+        "hash": "aa441c79",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.fits.1": {
+        "hash": "000542ab",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.fits.2": {
+        "hash": "76a5d47f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.reduced_movement.1": {
+        "hash": "4fc8cf2c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.fits.3": {
+        "hash": "9bf6e6bf",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.fits.4": {
+        "hash": "ad989672",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.reduced_movement.2": {
+        "hash": "0fbd8181",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.reduced_movement.3": {
+        "hash": "0a4dabc3",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.reduced_movement.4": {
+        "hash": "d1a4d5e5",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.pre_eclampsia.1": {
+        "hash": "32488be2",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.pre_eclampsia.2": {
+        "hash": "f1b6dd8a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.pre_eclampsia.3": {
+        "hash": "fd61a24a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.other.1": {
+        "hash": "b2b8e935",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.other.2": {
+        "hash": "d85066f9",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "aid.other.3": {
+        "hash": "83c47977",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "ask.prompt": {
+        "hash": "8be61701",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "ask.checking": {
+        "hash": "44aa4660",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "ask.dontKnow": {
+        "hash": "464c9652",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "ask.symptom": {
+        "hash": "165ba7f8",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "ask.offline": {
+        "hash": "445190b7",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "chat.sent": {
+        "hash": "84a997ae",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "chat.tellAsha": {
+        "hash": "0e8d40fe",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "chat.quick.coming": {
+        "hash": "2efc5dd8",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "chat.quick.phcTomorrow": {
+        "hash": "55136d54",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "chat.quick.bringCard": {
+        "hash": "e8000716",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "chat.quick.callMe": {
+        "hash": "b1c85865",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "chat.quick.wellDone": {
+        "hash": "e361aa2c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkin.feeling.ask": {
+        "hash": "cab8e0b7",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "mood.good": {
+        "hash": "62e8f968",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "mood.okay": {
+        "hash": "c167e30f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "mood.low": {
+        "hash": "a3702271",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkin.feeling.good": {
+        "hash": "a69d1a99",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkin.feeling.low": {
+        "hash": "2d880d5a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkin.selfHarm": {
+        "hash": "ca6c2100",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkin.babyIntro": {
+        "hash": "19a310b2",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkin.planIntro": {
+        "hash": "f378d6a2",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkin.phoneTime.ask": {
+        "hash": "37006df9",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "time.morning": {
+        "hash": "1d36845e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "time.afternoon": {
+        "hash": "081cb760",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "time.evening": {
+        "hash": "ef9a106e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "time.night": {
+        "hash": "c7f684f4",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkin.safety": {
+        "hash": "f444cf0a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkin.bye": {
+        "hash": "8573b20f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.yes": {
+        "hash": "eb91e624",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.no": {
+        "hash": "8a5c2883",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.dontKnow": {
+        "hash": "f268be7b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.notSure": {
+        "hash": "28d2114a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.ok": {
+        "hash": "13fc92d9",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.right": {
+        "hash": "9328de37",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.thanks": {
+        "hash": "aa07a382",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.saved": {
+        "hash": "e1eac88c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.notHeard": {
+        "hash": "4b02e0f5",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.notHeardShort": {
+        "hash": "8a5abb05",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.tapPicture": {
+        "hash": "ee5548b1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.ashaWillHelp": {
+        "hash": "339b58ed",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.familyHelp": {
+        "hash": "263015b1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.waiting": {
+        "hash": "1eacb747",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.offline": {
+        "hash": "3673bf2e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.tryAgain": {
+        "hash": "4beb197e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.medical": {
+        "hash": "0b211c49",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "common.later": {
+        "hash": "78702150",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "consent.hello": {
+        "hash": "c2be1f5f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "consent.what": {
+        "hash": "28c5ae57",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "consent.who": {
+        "hash": "9be06bc4",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "consent.ask": {
+        "hash": "c8a329a9",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "consent.no": {
+        "hash": "a17df366",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "consent.age": {
+        "hash": "12f644be",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "consent.guardian": {
+        "hash": "38f7b330",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "consent.guardianAsk": {
+        "hash": "9ba88ffc",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "consent.thanks": {
+        "hash": "ccc18bc2",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "login.phone": {
+        "hash": "1f661496",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "login.codeSent": {
+        "hash": "3db7581f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "login.typeCode": {
+        "hash": "f25b3b39",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "login.wrongCode": {
+        "hash": "a6c26dd1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "doorA.notMe": {
+        "hash": "46129525",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.grid.intro": {
+        "hash": "3dbd48c5",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.sign.bleeding": {
+        "hash": "a1b37fef",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.sign.fits": {
+        "hash": "c808390e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.sign.headache": {
+        "hash": "3b98ebd6",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.sign.swelling": {
+        "hash": "4b313e3f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.sign.movement": {
+        "hash": "9f010837",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.sign.fever": {
+        "hash": "0df59be3",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.sign.water": {
+        "hash": "0c9edd06",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.overlay": {
+        "hash": "25db8f6f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.intro": {
+        "hash": "0f745b08",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.cat.food": {
+        "hash": "436cbc0c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "danger.ashaTold": {
+        "hash": "b74cc42f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.cat.body": {
+        "hash": "5c57ce6c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.cat.checkups": {
+        "hash": "706f6a01",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.cat.baby": {
+        "hash": "aa69baf4",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.cat.rest": {
+        "hash": "6dea05b7",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.cat.money": {
+        "hash": "c856b74e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.food.papaya.q": {
+        "hash": "89bcdd99",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.food.papaya.a": {
+        "hash": "9c69931d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.food.iron.q": {
+        "hash": "0b9fd59d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.food.iron.a": {
+        "hash": "eab796be",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.food.calcium.q": {
+        "hash": "91549d3c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.food.eat.q": {
+        "hash": "8e749df9",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.food.calcium.a": {
+        "hash": "90b8ca2b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.nausea.q": {
+        "hash": "7e3f0ac3",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.food.eat.a": {
+        "hash": "440a0b95",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.nausea.a": {
+        "hash": "e21cce0b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.blackStool.q": {
+        "hash": "b08390d4",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.swelling.q": {
+        "hash": "b80c7806",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.blackStool.a": {
+        "hash": "13563289",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.backPain.q": {
+        "hash": "0dd95f83",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.swelling.a": {
+        "hash": "34b0b2f2",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.discharge.q": {
+        "hash": "cb670621",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.backPain.a": {
+        "hash": "2b1936d0",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.body.discharge.a": {
+        "hash": "a3e1eb0b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.checkups.howMany.q": {
+        "hash": "337e0400",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.checkups.whatHappens.q": {
+        "hash": "479766cd",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.checkups.howMany.a": {
+        "hash": "67219ef0",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.checkups.td.q": {
+        "hash": "7edffd5d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.checkups.whatHappens.a": {
+        "hash": "599dc54b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.baby.movement.q": {
+        "hash": "f4701bc4",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.checkups.td.a": {
+        "hash": "56bc333b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.baby.breastfeed.q": {
+        "hash": "89b3a9e2",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.baby.movement.a": {
+        "hash": "904b10a0",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.rest.sleep.q": {
+        "hash": "20967bb1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.baby.breastfeed.a": {
+        "hash": "8978778e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.rest.work.q": {
+        "hash": "0930bd7e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.rest.sleep.a": {
+        "hash": "be4243ec",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.rest.work.a": {
+        "hash": "d12618db",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.rest.worried.q": {
+        "hash": "34f5a9bb",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.rest.worried.a": {
+        "hash": "9ec58c8b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.money.free.q": {
+        "hash": "c84f969d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.money.pmmvy.q": {
+        "hash": "b15cb461",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.money.free.a": {
+        "hash": "27155f52",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.money.pmmvy.a": {
+        "hash": "588e3040",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.money.jsy.q": {
+        "hash": "20a932b5",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.next.plan": {
+        "hash": "23901d4d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "faq.money.jsy.a": {
+        "hash": "d232a42f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.checkupDone": {
+        "hash": "b4812fb5",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.askPrompt": {
+        "hash": "b06bde5b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.rchMissing": {
+        "hash": "c5443a15",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.pmsma": {
+        "hash": "7f9556e7",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.jssk": {
+        "hash": "a6bcbb3f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.section.checkups": {
+        "hash": "706f6a01",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.section.plan": {
+        "hash": "e3044075",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.section.asha": {
+        "hash": "ea958f37",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.section.money": {
+        "hash": "90f53574",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.section.danger": {
+        "hash": "8045ea13",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "home.section.papers": {
+        "hash": "6c10f17a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkup.ANC1": {
+        "hash": "a17a84b4",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkup.ANC2": {
+        "hash": "ae709508",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkup.ANC3": {
+        "hash": "dbf1f031",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkup.ANC4": {
+        "hash": "a45da4fc",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkup.PMSMA": {
+        "hash": "61865189",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkup.USG": {
+        "hash": "706ea0f4",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkup.TT": {
+        "hash": "bfa8aea5",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "checkup.LAB": {
+        "hash": "e7af7675",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "lang.ask": {
+        "hash": "0248ec66",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "lang.more": {
+        "hash": "d8539945",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "lang.chosen": {
+        "hash": "0a708954",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.intro": {
+        "hash": "8512983d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.missingOnly": {
+        "hash": "fe7adfe4",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.name.ask": {
+        "hash": "c001b296",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.name.reask": {
+        "hash": "22114807",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.months.ask": {
+        "hash": "e49d45b0",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.months.reask": {
+        "hash": "71323192",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.month.1": {
+        "hash": "f2cd9e85",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.month.2": {
+        "hash": "acd60b39",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.month.3": {
+        "hash": "54e3744a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.month.4": {
+        "hash": "ad47aded",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.month.5": {
+        "hash": "a9ec11c2",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.month.6": {
+        "hash": "73bb1d23",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.month.7": {
+        "hash": "36b0ed0e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.month.8": {
+        "hash": "36075428",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.month.9": {
+        "hash": "d4a56bd1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.first.ask": {
+        "hash": "0a4d90fa",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.first.yes": {
+        "hash": "4763425c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.first.no": {
+        "hash": "6ea76a39",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.place.askNoGps": {
+        "hash": "44b57cec",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.landmark.ask": {
+        "hash": "64af4e67",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.landmark.thanks": {
+        "hash": "0d40050f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.asha.ask": {
+        "hash": "c906cf0a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.asha.dontKnow": {
+        "hash": "fa7e42fb",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.contact.ask": {
+        "hash": "a5e36e7c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.contact.pick": {
+        "hash": "6f0a3463",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.contact.relation": {
+        "hash": "791a1e57",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.relation.husband": {
+        "hash": "919a8d1c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.relation.mother": {
+        "hash": "76975a6b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.relation.motherInLaw": {
+        "hash": "396e092c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.relation.other": {
+        "hash": "49bca498",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.contact.sms": {
+        "hash": "4279a57d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.card.photo": {
+        "hash": "bcdb2b19",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.card.thanks": {
+        "hash": "016eaafd",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.card.ask": {
+        "hash": "e676e9a8",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.card.no": {
+        "hash": "4c2a04b6",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.shared.ask": {
+        "hash": "05910c3f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.shared.yes": {
+        "hash": "854f0df9",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.done": {
+        "hash": "3db7c185",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "onb.verify": {
+        "hash": "fce416db",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.lmp.ask": {
+        "hash": "eadeab7a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.lmp.part": {
+        "hash": "48644e45",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.part.early": {
+        "hash": "1ce56e12",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.part.middle": {
+        "hash": "dddd7f4b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.part.late": {
+        "hash": "e5b6b668",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.1": {
+        "hash": "b499f811",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.2": {
+        "hash": "bb1796c8",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.3": {
+        "hash": "9bf82a5f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.4": {
+        "hash": "39b0e14f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.5": {
+        "hash": "86a44ef3",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.6": {
+        "hash": "97f2c89e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.7": {
+        "hash": "09154c30",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.8": {
+        "hash": "5af97d34",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.9": {
+        "hash": "024b66fa",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.10": {
+        "hash": "e1d28a60",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.11": {
+        "hash": "9794f26b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.month.12": {
+        "hash": "f011a54d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.moving.ask": {
+        "hash": "0de4c71d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.belly.ask": {
+        "hash": "23705990",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "date.approx": {
+        "hash": "51d64103",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.item.transport": {
+        "hash": "c8048af8",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.item.companion": {
+        "hash": "7b0e5700",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.item.money": {
+        "hash": "5b4533c6",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.item.hospital": {
+        "hash": "2ccfff84",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.item.bloodDonor": {
+        "hash": "9333fa98",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.transport.ask": {
+        "hash": "32720107",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.transport.help": {
+        "hash": "f18c5cb6",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.companion.ask": {
+        "hash": "6aef01b6",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.companion.help": {
+        "hash": "ecda7abe",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.money.ask": {
+        "hash": "c40426fc",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.money.help": {
+        "hash": "4deefdb1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.hospital.ask": {
+        "hash": "0a95aeef",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.hospital.help": {
+        "hash": "edf014b2",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.bloodDonor.ask": {
+        "hash": "ac4cb3e1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.bloodDonor.help": {
+        "hash": "0b1e1168",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.transport.ambulance": {
+        "hash": "e245e4a9",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.transport.auto": {
+        "hash": "cb98655e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.transport.bike": {
+        "hash": "73c5d12c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.transport.neighbour": {
+        "hash": "b6b6f56d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.money.scheme": {
+        "hash": "53843593",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.money.savings": {
+        "hash": "132c37f0",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.money.family": {
+        "hash": "3fe05009",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.hospital.phc": {
+        "hash": "49f10e5c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.donor.husband": {
+        "hash": "919a8d1c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.hospital.district": {
+        "hash": "b7b8f7e3",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.hospital.private": {
+        "hash": "70c02caa",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.donor.brother": {
+        "hash": "af118454",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.donor.neighbour": {
+        "hash": "f0ddec90",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.opt.donor.later": {
+        "hash": "52e7520a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.readback.intro": {
+        "hash": "15acacf8",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "plan.saved": {
+        "hash": "545299a7",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "remind.checkupTomorrow": {
+        "hash": "c53c795e",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "remind.pmsma": {
+        "hash": "d71165bc",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "remind.callBye": {
+        "hash": "ce813914",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "call.sos.generic": {
+        "hash": "81136425",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.start": {
+        "hash": "9ca95f70",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.countdown": {
+        "hash": "983f075f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.count.5": {
+        "hash": "f5a19b3d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.count.4": {
+        "hash": "49f5e2ef",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.count.3": {
+        "hash": "2ffe9954",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.count.2": {
+        "hash": "a80bc739",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.count.1": {
+        "hash": "2d6bb601",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.stop": {
+        "hash": "daa11302",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.cancelled": {
+        "hash": "f60cc685",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.cat.bleeding": {
+        "hash": "da392f6d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.cat.labour": {
+        "hash": "d41228cb",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.cat.fits": {
+        "hash": "4469ed1c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.cat.reduced_movement": {
+        "hash": "ebcd5305",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.cat.pre_eclampsia": {
+        "hash": "c34934a2",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.cat.other": {
+        "hash": "e84893e8",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.sending": {
+        "hash": "2abeacb0",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.offline": {
+        "hash": "5e210feb",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.say108.generic": {
+        "hash": "10048a51",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.calling": {
+        "hash": "2bda2857",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.calledAsk": {
+        "hash": "b5daf060",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.callAgain": {
+        "hash": "81bb6291",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.coming": {
+        "hash": "beab48eb",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.ashaComing.generic": {
+        "hash": "56202ff6",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.familyKnows": {
+        "hash": "1f6aa1ae",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.getReady": {
+        "hash": "27f955eb",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.close.ask": {
+        "hash": "4788fe20",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.close.hospital": {
+        "hash": "770447d1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.close.okay": {
+        "hash": "e3143611",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.close.mistake": {
+        "hash": "8718bf44",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.close.hospitalSaid": {
+        "hash": "651b446f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "sos.close.mistakeSaid": {
+        "hash": "bd37b8cb",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.4": {
+        "hash": "7ab48f0a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.5": {
+        "hash": "84608a29",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.6": {
+        "hash": "f6158b90",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.7": {
+        "hash": "00be0df2",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.8": {
+        "hash": "02f91388",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.9": {
+        "hash": "6fa2e590",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.10": {
+        "hash": "be221aec",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.11": {
+        "hash": "fc7dff64",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.12": {
+        "hash": "77072238",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.13": {
+        "hash": "c955c4c8",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.14": {
+        "hash": "9416007b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.15": {
+        "hash": "e7a01bbf",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.16": {
+        "hash": "db0c3d51",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.17": {
+        "hash": "82c93fea",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.18": {
+        "hash": "514bd0cc",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.19": {
+        "hash": "74902da8",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.20": {
+        "hash": "f5429053",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.21": {
+        "hash": "795133a9",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.22": {
+        "hash": "edd3b39d",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.23": {
+        "hash": "a7642da3",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.24": {
+        "hash": "21f9471b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.25": {
+        "hash": "b29b24ef",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.26": {
+        "hash": "737e9b88",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.27": {
+        "hash": "3ef01b5c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.28": {
+        "hash": "4412e8a2",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.29": {
+        "hash": "478161b1",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.31": {
+        "hash": "e74a2065",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.30": {
+        "hash": "9e9ebc52",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.32": {
+        "hash": "f54307bd",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.33": {
+        "hash": "c9510b74",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.34": {
+        "hash": "e11f9c9b",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.35": {
+        "hash": "b6b689af",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.36": {
+        "hash": "d276486a",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.37": {
+        "hash": "72b6f060",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.38": {
+        "hash": "98069d58",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.39": {
+        "hash": "9c5e05a6",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.40": {
+        "hash": "053b8cab",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.tip.m1": {
+        "hash": "dfe76ea7",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.tip.m2": {
+        "hash": "a2ae2d52",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.tip.m3": {
+        "hash": "73c5ab8c",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.tip.m4": {
+        "hash": "b49c0d04",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.tip.m5": {
+        "hash": "2c7f8019",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.tip.m6": {
+        "hash": "4daf4042",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.tip.m7": {
+        "hash": "34ef45fc",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.tip.m8": {
+        "hash": "6b39399f",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      },
+      "week.tip.m9": {
+        "hash": "b4946518",
+        "voice": "bulbul:v4-flash/roopa_hi_companion/1"
+      }
+    }
+  },
+  "tiles": {}
+}

@@ -1,0 +1,476 @@
+{
+  "version": "1.0",
+  "flow": "mother_onboarding",
+  "defaults": {
+    "noSpeechMs": 10000,
+    "silenceMs": 2000,
+    "maxReasks": 1,
+    "afterReasksExhausted": "fallback_tap_or_type",
+    "infoScreenAutoAdvanceMs": 3000,
+    "confirm": {
+      "listenMs": 3000,
+      "onSilence": "continue",
+      "onYes": "continue",
+      "onNo": "clear_and_reask"
+    }
+  },
+  "lines": {
+    "onb.lang.ta": {
+      "ta": "வணக்கம், நான் ஜனனி. தமிழ்ல பேச 'தமிழ்'னு சொல்லுங்க."
+    },
+    "onb.lang.en": {
+      "en": "Hello, I'm Janani. For English, say 'English'."
+    },
+    "onb.lang.mr": {
+      "mr": "नमस्ते, मी जननी. मराठीसाठी 'मराठी' म्हणा."
+    },
+    "onb.lang.hi": {
+      "hi": "नमस्ते, मैं जननी हूँ. हिंदी के लिए 'हिंदी' बोलिए."
+    },
+    "onb.lang.kn": {
+      "kn": "ನಮಸ್ಕಾರ, ನಾನು ಜನನಿ. ಕನ್ನಡಕ್ಕಾಗಿ 'ಕನ್ನಡ' ಎಂದು ಹೇಳಿ."
+    },
+    "onb.intro.welcome": {
+      "en": "I'm your helper, and I'll be with you throughout your pregnancy. I'll tell you how your body is doing, when to see the doctor, and about government benefits — I'll remind you of all of this. You can talk to me any time.",
+      "ta": "நான் உங்க பிரசவ காலம் முழுக்க உங்க கூடவே இருக்கப்போற உதவியாளர். உங்க உடம்பு எப்படி இருக்கு, எப்போ டாக்டரைப் பார்க்கணும், அரசாங்கச் சலுகைகள் பற்றியும் கூறுவேன். — இதெல்லாம் நான் உங்களுக்கு நினைவுபடுத்துவேன். நீங்க எப்போ வேணாலும் என்கிட்ட பேசலாம்.",
+      "kn": "ನಾನು ನಿಮ್ಮ ಗರ್ಭಾವಸ್ಥೆಯ ಪೂರ್ತಿ ಸಮಯ ನಿಮ್ಮ ಜೊತೆ ಇರೋ ಸಹಾಯಕಿ. ನಿಮ್ಮ ಆರೋಗ್ಯ ಹೇಗಿದೆ, ಡಾಕ್ಟರ್‌ನ ಯಾವಾಗ ನೋಡಬೇಕು, ಸರ್ಕಾರದ ಸೌಲಭ್ಯಗಳ ಬಗ್ಗೆನೂ ಹೇಳ್ತೀನಿ — ಇದನ್ನೆಲ್ಲಾ ನಾನು ನಿಮಗೆ ನೆನಪಿಸ್ತೀನಿ. ನೀವು ಯಾವಾಗ ಬೇಕಾದ್ರೂ ನನ್ನ ಜೊತೆ ಮಾತಾಡಬಹುದು.",
+      "mr": "मी तुमच्या संपूर्ण गरोदरपणात तुमच्यासोबत असणारी मदतनीस आहे. तुमची तब्येत कशी आहे, डॉक्टरांना कधी दाखवायचं, आणि सरकारी योजनांबद्दलही सांगेन — या सगळ्याची मी तुम्हाला आठवण करून देईन. तुम्ही कधीही माझ्याशी बोलू शकता.",
+      "hi": "मैं आपकी पूरी गर्भावस्था में आपके साथ रहने वाली सहायक हूँ। आपकी तबीयत कैसी है, डॉक्टर को कब दिखाना है, और सरकारी योजनाओं के बारे में भी बताऊँगी — ये सब मैं आपको याद दिलाऊँगी। आप कभी भी मुझसे बात कर सकती हैं।"
+    },
+    "onb.consent.ask": {
+      "en": "First, I need to ask you a few short questions about yourself. It will only take two minutes. The information you share will also be shared with your ASHA didi. Shall we start?",
+      "ta": "முதல்ல உங்களைப் பத்தி சில சின்ன கேள்விகள் கேக்கணும். இரண்டு நிமிஷம் தான் ஆகும். நீங்க சொல்ற தகவல் உங்க ஆஷா அக்காவுக்கும் பகிரப்படும். தொடங்கலாமா?",
+      "kn": "ಮೊದಲು ನಿಮ್ಮ ಬಗ್ಗೆ ಕೆಲವು ಚಿಕ್ಕ ಪ್ರಶ್ನೆಗಳನ್ನ ಕೇಳಬೇಕು. ಎರಡೇ ನಿಮಿಷ ಆಗುತ್ತೆ. ನೀವು ಹೇಳೋ ಮಾಹಿತಿ ನಿಮ್ಮ ಆಶಾ ಅಕ್ಕನಿಗೂ ಹಂಚಲಾಗುತ್ತೆ. ಶುರು ಮಾಡೋಣವಾ?",
+      "mr": "आधी तुमच्याबद्दल काही छोटे प्रश्न विचारायचे आहेत. फक्त दोन मिनिटं लागतील. तुम्ही सांगितलेली माहिती तुमच्या आशा ताईंनाही दिली जाईल. सुरू करूया का?",
+      "hi": "पहले आपके बारे में कुछ छोटे सवाल पूछने हैं। बस दो मिनट लगेंगे। आप जो जानकारी देंगी, वो आपकी आशा दीदी के साथ भी साझा की जाएगी। शुरू करें?",
+      "note": "TOO LONG for 12-word question rule if validated strictly; consider splitting into statement + 'Shall we start?'"
+    },
+    "onb.consent.later": {
+      "en": "No problem! Whenever you're ready, just call 'Janani'. I'll be waiting.",
+      "ta": "பரவாயில்ல! நீங்க தயாரா இருக்கும்போது 'ஜனனி'ன்னு கூப்பிடுங்க. நான் காத்திருக்கேன்.",
+      "kn": "ಪರವಾಗಿಲ್ಲ! ನೀವು ರೆಡಿ ಇದ್ದಾಗ 'ಜನನಿ' ಅಂತ ಕರೀರಿ. ನಾನು ಕಾಯ್ತಾ ಇರ್ತೀನಿ.",
+      "mr": "काही हरकत नाही! तुम्ही तयार असाल तेव्हा 'जननी' म्हणून हाक मारा. मी वाट पाहते.",
+      "hi": "कोई बात नहीं! जब आप तैयार हों, तब 'जननी' बोलकर बुलाइए। मैं इंतज़ार करूँगी।"
+    },
+    "onb.consent.why": {
+      "en": "It's so I can give you the right advice at the right time. We won't share your information with anyone else. Shall we begin?",
+      "ta": "உங்களுக்கு சரியான நேரத்துல சரியான ஆலோசனை சொல்லத்தான். உங்க தகவலை வேற யாருக்கும் பகிரமாட்டோம். ஆரம்பிக்கலாமா?",
+      "kn": "ನಿಮಗೆ ಸರಿಯಾದ ಸಮಯಕ್ಕೆ ಸರಿಯಾದ ಸಲಹೆ ಕೊಡೋಕೆ ಅಷ್ಟೇ. ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನ ಬೇರೆ ಯಾರಿಗೂ ಹಂಚಲ್ಲ. ಶುರು ಮಾಡೋಣವಾ?",
+      "mr": "तुम्हाला योग्य वेळी योग्य सल्ला देण्यासाठीच. तुमची माहिती आम्ही दुसऱ्या कोणालाही देणार नाही. सुरू करूया का?",
+      "hi": "आपको सही समय पर सही सलाह देने के लिए। आपकी जानकारी हम किसी और के साथ साझा नहीं करेंगे। शुरू करें?",
+      "note": "TOO LONG for 12-word question rule if validated strictly"
+    },
+    "onb.name.ask": {
+      "en": "What's your name?",
+      "ta": "உங்க பேரு என்ன?",
+      "kn": "ನಿಮ್ಮ ಹೆಸರು ಏನು?",
+      "mr": "तुमचं नाव काय?",
+      "hi": "आपका नाम क्या है?"
+    },
+    "onb.name.readback": {
+      "en": "{name}, what a lovely name! Did I say it right?",
+      "ta": "{name}, ரொம்ப நல்ல பேரு! சரியா சொன்னேனா?",
+      "kn": "{name}, ತುಂಬಾ ಚೆನ್ನಾಗಿರೋ ಹೆಸರು! ಸರಿಯಾಗಿ ಹೇಳಿದ್ನಾ?",
+      "mr": "{name}, किती छान नाव आहे! मी बरोबर म्हटलं ना?",
+      "hi": "{name}, बहुत प्यारा नाम है! मैंने सही बोला ना?"
+    },
+    "onb.name.reask": {
+      "en": "Sorry, could you say it once more, slowly?",
+      "ta": "மன்னிச்சுக்கோங்க, இன்னொரு தடவை மெதுவா சொல்லுங்களேன்.",
+      "kn": "ಕ್ಷಮಿಸಿ, ಇನ್ನೊಂದು ಸಲ ನಿಧಾನವಾಗಿ ಹೇಳ್ತೀರಾ?",
+      "mr": "माफ करा, पुन्हा एकदा हळू सांगाल का?",
+      "hi": "माफ़ कीजिए, एक बार फिर धीरे से बताइए ना।"
+    },
+    "onb.months.ask": {
+      "en": "Which month of pregnancy are you in now?",
+      "ta": "நீங்க இப்போ எத்தனையாவது மாசம்?",
+      "kn": "ನೀವು ಈಗ ಎಷ್ಟನೇ ತಿಂಗಳು?",
+      "mr": "तुम्हाला आता कितवा महिना चालू आहे?",
+      "hi": "आपको अभी कौन-सा महीना चल रहा है?"
+    },
+    "onb.months.lmpAsk": {
+      "en": "Do you remember when you last had your period? Just telling me the month is enough.",
+      "ta": "கடைசியா மாதவிடாய் எப்போ வந்துச்சுன்னு நினைவிருக்கா? எந்த மாசம்னு சொன்னா போதும்.",
+      "kn": "ಕೊನೆಯ ಸಲ ಮುಟ್ಟು ಯಾವಾಗ ಆಯ್ತು ಅಂತ ನೆನಪಿದೆಯಾ? ಯಾವ ತಿಂಗಳು ಅಂತ ಹೇಳಿದ್ರೆ ಸಾಕು.",
+      "mr": "शेवटची पाळी कधी आली होती ते आठवतंय का? कोणता महिना ते सांगितलं तरी पुरे.",
+      "hi": "आखिरी बार माहवारी कब आई थी, याद है? बस महीना बता दीजिए, काफ़ी है।"
+    },
+    "onb.months.readback": {
+      "en": "Okay, you're in month {month} now. Is that right?",
+      "ta": "சரி, நீங்க இப்போ {month} மாசம். சரிதானே?",
+      "kn": "ಸರಿ, ನೀವು ಈಗ {month}ನೇ ತಿಂಗಳು. ಸರಿ ತಾನೇ?",
+      "mr": "बरं, तुम्हाला आता {month}वा महिना चालू आहे. बरोबर ना?",
+      "hi": "ठीक है, आपका अभी {month} महीना चल रहा है। सही है ना?"
+    },
+    "onb.phone.ask": {
+      "en": "I need a mobile number to send you reminders and to call you if needed. Please tell me your number — slowly, two digits at a time is best.",
+      "ta": "உங்களுக்கு நினைவூட்டல்கள் அனுப்பவும், தேவைப்பட்டா கூப்பிடவும் ஒரு மொபைல் நம்பர் வேணும். உங்க நம்பர் சொல்லுங்க — மெதுவா, ரெண்டு ரெண்டு எண்ணா சொன்னா நல்லது.",
+      "kn": "ನಿಮಗೆ ರಿಮೈಂಡರ್‌ಗಳನ್ನ ಕಳಿಸೋಕೆ, ಬೇಕಾದಾಗ ಕಾಲ್ ಮಾಡೋಕೆ ಒಂದು ಮೊಬೈಲ್ ನಂಬರ್ ಬೇಕು. ನಿಮ್ಮ ನಂಬರ್ ಹೇಳಿ — ನಿಧಾನವಾಗಿ, ಎರಡೆರಡು ಅಂಕಿ ಹೇಳಿದ್ರೆ ಒಳ್ಳೇದು.",
+      "mr": "तुम्हाला आठवण करून देणारे मेसेज पाठवण्यासाठी आणि गरज पडल्यास फोन करण्यासाठी एक मोबाईल नंबर हवा आहे. तुमचा नंबर सांगा — हळूहळू, दोन-दोन अंक करून सांगितलं तर चांगलं.",
+      "hi": "आपको रिमाइंडर भेजने और ज़रूरत पड़ने पर फ़ोन करने के लिए एक मोबाइल नंबर चाहिए। अपना नंबर बताइए — धीरे-धीरे, दो-दो अंक करके बताएँ तो अच्छा रहेगा।"
+    },
+    "onb.phone.readback": {
+      "en": "Your phone number is {phone}. Is that right?",
+      "ta": "உங்க போன் நம்பர் {phone}. சரிதானா?",
+      "kn": "ನಿಮ್ಮ ಫೋನ್ ನಂಬರ್ {phone}. ಸರಿನಾ?",
+      "mr": "तुमचा फोन नंबर {phone} आहे. बरोबर ना?",
+      "hi": "आपका फ़ोन नंबर {phone} है। सही है ना?",
+      "note": "App formats {phone} cleanly in pairs/groups for readback"
+    },
+    "onb.phone.short": {
+      "en": "I think a digit was missed. Could you say it once more?",
+      "ta": "ஒரு எண் விட்டுப்போச்சுன்னு நினைக்கிறேன். இன்னொரு தடவை சொல்லுங்களேன்.",
+      "kn": "ಒಂದು ಅಂಕಿ ಬಿಟ್ಟು ಹೋಯ್ತು ಅನ್ಸುತ್ತೆ. ಇನ್ನೊಂದು ಸಲ ಹೇಳ್ತೀರಾ?",
+      "mr": "एखादा अंक राहिला असं वाटतंय. पुन्हा एकदा सांगाल का?",
+      "hi": "लगता है एक अंक छूट गया। एक बार फिर बताइए ना।"
+    },
+    "onb.phone.noOwnPhone": {
+      "en": "That's fine. Can you give your husband's number, or someone else's at home?",
+      "ta": "பரவாயில்ல. உங்க கணவர் அல்லது வீட்டுல யாரோட நம்பர் கொடுக்கலாம்?",
+      "kn": "ಪರವಾಗಿಲ್ಲ. ನಿಮ್ಮ ಗಂಡನ ಅಥವಾ ಮನೆಯಲ್ಲಿ ಯಾರ ನಂಬರ್ ಕೊಡಬಹುದು?",
+      "mr": "काही हरकत नाही. तुमच्या नवऱ्याचा किंवा घरातल्या कोणाचा नंबर देऊ शकता?",
+      "hi": "कोई बात नहीं। आपके पति या घर में किसी और का नंबर दे सकती हैं?",
+      "note": "TOO LONG (14 words) if validated strictly"
+    },
+    "onb.loginSuccess": {
+      "en": "Your details will also have reached your local ASHA didi. If you have any doubts, call 'Janani' any time. Wishing you and your baby good health!",
+      "ta": "உங்க பகுதி ஆஷா அக்காவுக்கும் உங்க விவரம் போயிருக்கும். ஏதாவது சந்தேகம்னா, எப்போ வேணாலும் 'ஜனனி'ன்னு கூப்பிடுங்க. நீங்களும் குழந்தையும் நல்லா இருக்கணும்!",
+      "kn": "ನಿಮ್ಮ ಏರಿಯಾದ ಆಶಾ ಅಕ್ಕನಿಗೂ ನಿಮ್ಮ ವಿವರಗಳು ಹೋಗಿರುತ್ತೆ. ಏನಾದ್ರೂ ಸಂದೇಹ ಇದ್ರೆ, ಯಾವಾಗ ಬೇಕಾದ್ರೂ 'ಜನನಿ' ಅಂತ ಕರೀರಿ. ನೀವು ಮತ್ತು ಮಗು ಚೆನ್ನಾಗಿರಬೇಕು!",
+      "mr": "तुमच्या भागातल्या आशा ताईंनाही तुमची माहिती पोहोचली असेल. काही शंका असेल तर कधीही 'जननी' म्हणून हाक मारा. तुम्ही आणि बाळ दोघंही सुखरूप राहा!",
+      "hi": "आपके इलाके की आशा दीदी तक भी आपकी जानकारी पहुँच गई होगी। कोई भी शंका हो तो कभी भी 'जननी' बोलकर बुलाइए। आप और आपका बच्चा दोनों स्वस्थ रहें!"
+    },
+    "onb.asha.intro": {
+      "en": "ASHA didi is a government health worker from your own village. Her help is completely free. Your ASHA didi is {asha_name}. She will also know what you tell me, so the two of us will look after you together.",
+      "ta": "ஆஷா அக்கா உங்க ஊர்லயே இருக்குற அரசாங்க சுகாதாரப் பணியாளர். அவங்க உதவி முழுக்க இலவசம். உங்க ஆஷா அக்கா {asha_name}. நீங்க என்கிட்ட சொல்றது அவங்களுக்கும் தெரியும், அதனால நாங்க ரெண்டு பேரும் சேர்ந்து உங்களைப் பார்த்துக்குவோம்.",
+      "kn": "ಆಶா ಅಕ್ಕ ನಿಮ್ಮ ಊರಲ್ಲೇ ಇರೋ ಸರ್ಕಾರಿ ಆರೋಗ್ಯ ಕಾರ್ಯಕರ್ತೆ. ಅವರ ಸಹಾಯ ಪೂರ್ತಿ ಉಚಿತ. ನಿಮ್ಮ ಆಶಾ ಅಕ್ಕ {asha_name}. ನೀವು ನನಗೆ ಹೇಳೋದು ಅವರಿಗೂ ಗೊತ್ತಾಗುತ್ತೆ, ಅದಕ್ಕೆ ನಾವಿಬ್ಬರೂ ಸೇರಿ ನಿಮ್ಮನ್ನ ನೋಡಿಕೊಳ್ತೀವಿ.",
+      "mr": "आशा ताई तुमच्याच गावात असणाऱ्या सरकारी आरोग्य सेविका आहेत. त्यांची मदत पूर्णपणे मोफत आहे. तुमच्या आशा ताई {asha_name} आहेत. तुम्ही मला जे सांगता ते त्यांनाही कळेल, म्हणून आम्ही दोघी मिळून तुमची काळजी घेऊ.",
+      "hi": "आशा दीदी आपके ही गाँव की सरकारी स्वास्थ्य कार्यकर्ता हैं। उनकी मदद बिल्कुल मुफ़्त है। आपकी आशा दीदी {asha_name} हैं। आप मुझे जो बताएँगी, वो उन्हें भी पता रहेगा, इसलिए हम दोनों मिलकर आपका ख़्याल रखेंगे।"
+    }
+  },
+  "steps": [
+    {
+      "id": "language",
+      "order": 1,
+      "type": "single_choice",
+      "required": true,
+      "confirmModify": false,
+      "saveAs": { "field": "lang", "when": "before_login" },
+      "prompt": {
+        "lineIds": ["onb.lang.ta", "onb.lang.en", "onb.lang.mr", "onb.lang.hi", "onb.lang.kn"],
+        "reaskLineId": "lang.ask",
+        "explainFirstLineId": null
+      },
+      "input": {
+        "voice": true,
+        "tiles": [
+          { "key": "ta", "label": "தமிழ்", "sub": "Tamil", "spokenLineId": "onb.lang.ta" },
+          { "key": "en", "label": "English", "sub": "English", "spokenLineId": "onb.lang.en" },
+          { "key": "mr", "label": "मराठी", "sub": "Marathi", "spokenLineId": "onb.lang.mr" },
+          { "key": "hi", "label": "हिन्दी", "sub": "Hindi", "spokenLineId": "onb.lang.hi" },
+          { "key": "kn", "label": "ಕನ್ನಡ", "sub": "Kannada", "spokenLineId": "onb.lang.kn" }
+        ],
+        "textField": { "enabled": true, "keyboard": "default" },
+        "parser": "language"
+      },
+      "responses": [
+        { "id": "lang_picked", "match": { "parser": "language", "result": "valid" }, "sayLineIds": ["lang.chosen"], "action": "save", "next": "intro_consent" },
+        { "id": "auto_unclear", "match": { "parser": "language", "result": "invalid" }, "sayLineIds": ["common.notHeard"], "action": "reask" },
+        { "id": "auto_danger", "match": { "intent": "danger" }, "action": "goto_sos_overlay" }
+      ],
+      "confirmations": [],
+      "edgeCases": [
+        { "case": "user_taps_tile_while_speaking", "action": "stop_speech_and_choose" },
+        { "case": "mic_permission_denied", "sayLineIds": ["common.tapPicture"], "action": "fallback_tap_or_type" }
+      ],
+      "ui": { "progress": { "step": 1, "total": 7 }, "avatarMood": "welcoming", "showBack": false }
+    },
+    {
+      "id": "intro_consent",
+      "order": 2,
+      "type": "yes_no",
+      "required": true,
+      "confirmModify": false,
+      "saveAs": { "field": "consent", "when": "before_login" },
+      "prompt": {
+        "lineIds": ["onb.intro.welcome", "onb.consent.ask"],
+        "reaskLineId": "onb.consent.ask",
+        "explainFirstLineId": null
+      },
+      "input": {
+        "voice": true,
+        "tiles": [
+          { "key": "yes", "labelLineId": "common.yes", "icon": "✅" },
+          { "key": "later", "labelLineId": "ui.later", "icon": "⏸️" },
+          { "key": "why", "label": "Why is this needed?", "icon": "❓" }
+        ],
+        "textField": { "enabled": true, "keyboard": "default" },
+        "parser": "yes_no"
+      },
+      "responses": [
+        {
+          "id": "consent_yes",
+          "match": { "intent": "yes", "examples": ["Okay", "Yes", "Sure", "சரி", "ஆமா", "ஓகே", "ಸರಿ", "ಹೌದು", "हो", "बरं", "ठीक है", "हाँ"] },
+          "sayLineIds": [],
+          "action": "save",
+          "next": "name"
+        },
+        {
+          "id": "consent_later",
+          "match": { "intent": "no", "examples": ["Not now", "Later", "இப்போ இல்ல", "அப்புறம்", "ಈಗ ಬೇಡ", "ಆಮೇಲೆ", "आता नको", "नंतर", "अभी नहीं", "बाद में"] },
+          "sayLineIds": ["onb.consent.later"],
+          "action": "show_waiting_screen"
+        },
+        {
+          "id": "consent_why",
+          "match": { "intent": "help", "examples": ["Why is this needed?", "இது எதுக்கு?", "ಇದು ಯಾಕೆ?", "हे कशासाठी?", "ये किसलिए?"] },
+          "sayLineIds": ["onb.consent.why"],
+          "action": "reask"
+        },
+        { "id": "auto_unclear", "match": { "parser": "yes_no", "result": "invalid" }, "sayLineIds": ["common.notHeard"], "action": "reask" },
+        { "id": "auto_danger", "match": { "intent": "danger" }, "action": "goto_sos_overlay" }
+      ],
+      "confirmations": [],
+      "edgeCases": [
+        { "case": "user_taps_tile_while_speaking", "action": "stop_speech_and_choose" },
+        { "case": "mic_permission_denied", "sayLineIds": ["common.tapPicture"], "action": "fallback_tap_or_type" }
+      ],
+      "ui": { "progress": { "step": 2, "total": 7 }, "avatarMood": "welcoming", "showBack": true }
+    },
+    {
+      "id": "name",
+      "order": 3,
+      "type": "free_text",
+      "required": true,
+      "confirmModify": true,
+      "saveAs": { "field": "name", "when": "before_login" },
+      "prompt": {
+        "lineIds": ["onb.name.ask"],
+        "reaskLineId": "onb.name.reask",
+        "explainFirstLineId": null
+      },
+      "input": {
+        "voice": true,
+        "tiles": [],
+        "textField": { "enabled": true, "keyboard": "default", "maxLength": 60, "placeholder": "👤" },
+        "parser": "name"
+      },
+      "responses": [
+        { "id": "valid_name", "match": { "parser": "name", "result": "valid" }, "action": "save", "next": "phone" },
+        { "id": "unclear_name", "match": { "parser": "name", "result": "invalid" }, "sayLineIds": ["onb.name.reask"], "action": "reask" },
+        { "id": "auto_danger", "match": { "intent": "danger" }, "action": "goto_sos_overlay" }
+      ],
+      "confirmations": [
+        {
+          "id": "confirm_name",
+          "trigger": "after_valid",
+          "lineId": "onb.name.readback",
+          "params": { "name": "$value" },
+          "listenMs": 3000,
+          "onYes": "next",
+          "onSilence": "next",
+          "onNo": "clear_and_reask",
+          "onNoSayLineIds": ["onb.name.reask"]
+        }
+      ],
+      "edgeCases": [
+        { "case": "user_types_instead", "action": "stop_listening_use_typed" },
+        { "case": "mic_permission_denied", "sayLineIds": ["common.tapPicture"], "action": "fallback_tap_or_type" }
+      ],
+      "ui": { "progress": { "step": 3, "total": 7 }, "avatarMood": "speaking", "showBack": true }
+    },
+    {
+      "id": "phone",
+      "order": 4,
+      "type": "phone",
+      "required": true,
+      "confirmModify": true,
+      "saveAs": { "field": "phone", "when": "login" },
+      "prompt": {
+        "lineIds": ["onb.phone.ask"],
+        "reaskLineId": "onb.phone.short",
+        "explainFirstLineId": null
+      },
+      "input": {
+        "voice": true,
+        "tiles": [],
+        "textField": { "enabled": true, "keyboard": "phone-pad", "maxLength": 12, "placeholder": "98765 43210" },
+        "parser": "phone"
+      },
+      "responses": [
+        { "id": "valid_phone", "match": { "parser": "phone", "result": "valid" }, "action": "direct_login_and_sync", "next": "months" },
+        { "id": "not_10_digits", "match": { "parser": "phone", "result": "invalid" }, "sayLineIds": ["onb.phone.short"], "action": "reask" },
+        {
+          "id": "no_own_phone",
+          "match": { "intent": "no_phone", "examples": ["I don't have a phone", "No phone", "என்கிட்ட போன் இல்ல", "ನನ್ನ ಹತ್ತಿರ ಫೋನ್ ಇಲ್ಲ", "माझ्याकडे फोन नाही", "मेरे पास फ़ोन नहीं है"] },
+          "sayLineIds": ["onb.phone.noOwnPhone"],
+          "action": "reask"
+        },
+        { "id": "auto_danger", "match": { "intent": "danger" }, "action": "goto_sos_overlay" }
+      ],
+      "confirmations": [
+        {
+          "id": "confirm_phone",
+          "trigger": "after_valid",
+          "lineId": "onb.phone.readback",
+          "params": { "phone": "$spokenDigitsInPairs" },
+          "listenMs": 3000,
+          "onYes": "next",
+          "onSilence": "next",
+          "onNo": "clear_and_reask"
+        }
+      ],
+      "edgeCases": [
+        { "case": "user_types_instead", "action": "stop_listening_use_typed" },
+        { "case": "mic_permission_denied", "sayLineIds": ["common.tapPicture"], "action": "fallback_tap_or_type" }
+      ],
+      "ui": { "progress": { "step": 4, "total": 7 }, "avatarMood": "speaking", "showBack": true }
+    },
+    {
+      "id": "months",
+      "order": 5,
+      "type": "single_choice",
+      "required": true,
+      "confirmModify": true,
+      "saveAs": { "field": "months", "when": "after_login" },
+      "prompt": {
+        "lineIds": ["onb.months.ask"],
+        "reaskLineId": "onb.months.reask",
+        "explainFirstLineId": null
+      },
+      "input": {
+        "voice": true,
+        "tiles": [
+          { "key": "1", "labelLineId": "onb.month.1", "icon": "1" },
+          { "key": "2", "labelLineId": "onb.month.2", "icon": "2" },
+          { "key": "3", "labelLineId": "onb.month.3", "icon": "3" },
+          { "key": "4", "labelLineId": "onb.month.4", "icon": "4" },
+          { "key": "5", "labelLineId": "onb.month.5", "icon": "5" },
+          { "key": "6", "labelLineId": "onb.month.6", "icon": "6" },
+          { "key": "7", "labelLineId": "onb.month.7", "icon": "7" },
+          { "key": "8", "labelLineId": "onb.month.8", "icon": "8" },
+          { "key": "9", "labelLineId": "onb.month.9", "icon": "9" },
+          { "key": "unknown", "labelLineId": "common.dontKnow", "icon": "🤷‍♀️" }
+        ],
+        "textField": { "enabled": true, "keyboard": "numeric" },
+        "parser": "months"
+      },
+      "responses": [
+        { "id": "valid_month", "match": { "parser": "months", "result": "valid" }, "action": "save_and_assign_nearest_asha", "next": "login_success" },
+        { "id": "dont_know_month", "match": { "intent": "dont_know" }, "sayLineIds": ["onb.months.lmpAsk"], "action": "goto:lmp_month" },
+        { "id": "auto_unclear", "match": { "parser": "months", "result": "invalid" }, "sayLineIds": ["common.notHeard"], "action": "reask" },
+        { "id": "auto_danger", "match": { "intent": "danger" }, "action": "goto_sos_overlay" }
+      ],
+      "confirmations": [
+        {
+          "id": "confirm_months",
+          "trigger": "after_valid",
+          "lineId": "onb.months.readback",
+          "params": { "month": "$value" },
+          "listenMs": 3000,
+          "onYes": "next",
+          "onSilence": "next",
+          "onNo": "clear_and_reask"
+        }
+      ],
+      "edgeCases": [
+        { "case": "user_taps_tile_while_speaking", "action": "stop_speech_and_choose" },
+        { "case": "mic_permission_denied", "sayLineIds": ["common.tapPicture"], "action": "fallback_tap_or_type" }
+      ],
+      "ui": { "progress": { "step": 5, "total": 7 }, "avatarMood": "speaking", "showBack": true }
+    },
+    {
+      "id": "lmp_month",
+      "order": 5.5,
+      "type": "single_choice",
+      "required": false,
+      "confirmModify": true,
+      "saveAs": { "field": "lmpMonth", "when": "after_login" },
+      "prompt": {
+        "lineIds": ["onb.months.lmpAsk"],
+        "reaskLineId": "date.lmp.ask",
+        "explainFirstLineId": null
+      },
+      "input": {
+        "voice": true,
+        "tiles": [
+          { "key": "1", "labelLineId": "date.month.1" },
+          { "key": "2", "labelLineId": "date.month.2" },
+          { "key": "3", "labelLineId": "date.month.3" },
+          { "key": "4", "labelLineId": "date.month.4" },
+          { "key": "5", "labelLineId": "date.month.5" },
+          { "key": "6", "labelLineId": "date.month.6" },
+          { "key": "7", "labelLineId": "date.month.7" },
+          { "key": "8", "labelLineId": "date.month.8" },
+          { "key": "9", "labelLineId": "date.month.9" },
+          { "key": "10", "labelLineId": "date.month.10" },
+          { "key": "11", "labelLineId": "date.month.11" },
+          { "key": "12", "labelLineId": "date.month.12" },
+          { "key": "unknown", "labelLineId": "common.dontKnow" }
+        ],
+        "textField": { "enabled": true, "keyboard": "default" },
+        "parser": "option_match"
+      },
+      "responses": [
+        { "id": "lmp_picked", "match": { "parser": "option_match", "result": "valid" }, "action": "compute_approx_month_and_save", "next": "login_success" },
+        { "id": "lmp_unknown", "match": { "intent": "dont_know" }, "sayLineIds": ["common.ashaWillHelp"], "action": "skip", "next": "login_success" },
+        { "id": "auto_danger", "match": { "intent": "danger" }, "action": "goto_sos_overlay" }
+      ],
+      "confirmations": [
+        {
+          "id": "confirm_approx_month",
+          "trigger": "after_valid",
+          "lineId": "onb.months.readback",
+          "params": { "month": "$computedMonth" },
+          "listenMs": 3000,
+          "onYes": "next",
+          "onSilence": "next",
+          "onNo": "clear_and_reask"
+        }
+      ],
+      "edgeCases": [
+        { "case": "user_taps_tile_while_speaking", "action": "stop_speech_and_choose" }
+      ],
+      "ui": { "progress": { "step": 5, "total": 7 }, "avatarMood": "speaking", "showBack": true }
+    },
+    {
+      "id": "login_success",
+      "order": 6,
+      "type": "info",
+      "required": false,
+      "confirmModify": false,
+      "prompt": {
+        "lineIds": ["onb.loginSuccess"],
+        "reaskLineId": null,
+        "explainFirstLineId": null
+      },
+      "input": { "voice": false, "tiles": [], "textField": { "enabled": false } },
+      "responses": [
+        { "id": "auto_advance", "match": { "event": "speech_finished_plus_3s" }, "action": "next", "next": "asha_intro" }
+      ],
+      "confirmations": [],
+      "edgeCases": [],
+      "ui": { "progress": { "step": 6, "total": 7 }, "avatarMood": "happy", "showBack": false }
+    },
+    {
+      "id": "asha_intro",
+      "order": 7,
+      "type": "info",
+      "required": false,
+      "confirmModify": false,
+      "prompt": {
+        "lineIds": ["onb.asha.intro"],
+        "params": { "asha_name": "$nearestAshaName" },
+        "reaskLineId": null,
+        "explainFirstLineId": null
+      },
+      "input": { "voice": false, "tiles": [], "textField": { "enabled": false } },
+      "responses": [
+        { "id": "auto_advance_home", "match": { "event": "speech_finished_plus_3s" }, "action": "goto:/home" }
+      ],
+      "confirmations": [],
+      "edgeCases": [],
+      "ui": { "progress": { "step": 7, "total": 7 }, "avatarMood": "supportive", "showBack": false }
+    }
+  ],
+  "openQuestions": []
+}

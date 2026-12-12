@@ -1,0 +1,45 @@
+# dependencies
+node_modules/
+
+# env: real files hold keys; only the examples are committed
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# secrets and signing
+credentials/
+*.keystore
+*.jks
+google-services.json
+GoogleService-Info.plist
+
+# generated native projects (Expo CNG: regenerate with `expo prebuild`)
+apps/mobile/android/
+apps/mobile/ios/
+
+# Expo / Metro / build output
+.expo/
+dist/
+web-build/
+build/
+*.tsbuildinfo
+coverage/
+
+# logs
+logs/
+*.log
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# raw TTS mp3 cache (regenerable; costs money to rebuild, so keep it locally)
+content/.audio-cache/
+
+# simulator app copies (scripts/build-ios.sh)
+/dist/

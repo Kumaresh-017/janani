@@ -1,0 +1,47 @@
+[
+  {
+    "id": "gj_namo_shree",
+    "level": "state",
+    "state": "GJ",
+    "kind": "cash",
+    "priority": 15,
+    "amount": 12000,
+    "name": {
+      "en": "Namo Shree scheme",
+      "kn": "ನಮೋ ಶ್ರೀ ಯೋಜನೆ",
+      "ta": "நமோ ஸ்ரீ திட்டம்",
+      "hi": "नमो श्री योजना",
+      "mr": "नमो श्री योजना"
+    },
+    "benefit": "Gujarat Namo Shree Yojana: ₹12,000 in instalments to pregnant and lactating mothers (first two live births), for SC/ST, PM-JAY and other listed families (income up to ₹8 lakh as reported). Registration through the ASHA/ANM at the Anganwadi.",
+    "say": {
+      "en": "Gujarat gives up to twelve thousand rupees to pregnant women and new mothers.",
+      "kn": "ಗುಜರಾತ್ ಸರ್ಕಾರ ಗರ್ಭಿಣಿಯರು ಮತ್ತು ಹೊಸ ತಾಯಂದಿರಿಗೆ ಹನ್ನೆರಡು ಸಾವಿರ ರೂಪಾಯಿಗಳವರೆಗೆ ಕೊಡುತ್ತದೆ.",
+      "ta": "குஜராத் அரசு, கர்ப்பிணிகளுக்கும் புது அம்மாக்களுக்கும் பன்னிரண்டாயிரம் ரூபா வரைக்கும் தருது.",
+      "hi": "गुजरात सरकार गर्भवती और नई माँओं को बारह हज़ार रुपये तक देती है।",
+      "mr": "गुजरात सरकार गरोदर आणि नव्या आईंना बारा हजार रुपयांपर्यंत देतं."
+    },
+    "next": {
+      "en": "Ask your ASHA to register you at the Anganwadi.",
+      "kn": "ಅಂಗನವಾಡಿಯಲ್ಲಿ ಹೆಸರು ನೋಂದಾಯಿಸಲು ನಿಮ್ಮ ಆಶಾ ಅಕ್ಕನನ್ನು ಕೇಳಿ.",
+      "ta": "அங்கன்வாடில பதிவு பண்ண ஆஷா அக்காகிட்ட கேளுங்க.",
+      "hi": "आंगनवाड़ी में नाम लिखवाने के लिए आशा दीदी से कहिए।",
+      "mr": "अंगणवाडीत नोंदणीसाठी आशा ताईंना सांगा."
+    },
+    "rules": {
+      "all": [
+        { "fact": "liveChildren", "op": "lte", "value": 1 },
+        { "any": [
+          { "fact": "scSt", "op": "eq", "value": true },
+          { "fact": "pmjayCard", "op": "eq", "value": true },
+          { "fact": "welfareCategory", "op": "eq", "value": true }
+        ] }
+      ]
+    },
+    "documents": ["aadhaar", "bank_passbook", "mcp_card"],
+    "office": "anganwadi",
+    "steps": ["ASHA/ANM registers the pregnancy at the Anganwadi Centre", "Instalments follow check-ups, delivery and the baby's vaccines"],
+    "source": { "url": "https://en.vikaspedia.in/viewcontent/schemesall/state-specific-schemes/welfare-schemes-of-gujarat/namo-shree-yojana", "checked": "2026-12-10" },
+    "review": "Lighter check (demo-scope.md): category list and income limit come from secondary sources."
+  }
+]

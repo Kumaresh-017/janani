@@ -1,0 +1,57 @@
+{
+  "name": "janani",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Janani: voice-first pregnancy companion for rural mothers and ASHA workers",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "setup:env": "node scripts/link-env.mjs",
+    "postinstall": "node scripts/link-env.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc -p scripts",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "db:push": "set -a && . ./.env && set +a && supabase db push --remote=\"$SUPABASE_DB_URL\"",
+    "db:push:dry": "set -a && . ./.env && set +a && supabase db push --remote=\"$SUPABASE_DB_URL\" --dry-run",
+    "db:seed": "tsx --env-file=.env scripts/seed.ts",
+    "db:delete-mother": "tsx --env-file=.env scripts/delete-mother.ts",
+    "db:vault": "tsx --env-file=.env scripts/vault.ts",
+    "db:test-rls": "tsx --env-file=.env scripts/rls-test.ts",
+    "e2e:onboarding": "tsx --env-file=.env scripts/e2e-onboarding.ts",
+    "e2e:care": "tsx --env-file=.env scripts/e2e-care.ts",
+    "content:translate": "tsx --env-file=.env scripts/translate-ui.ts",
+    "content:review": "tsx scripts/review-sheets.ts",
+    "audio:gen": "tsx --env-file=.env scripts/gen-audio.ts",
+    "audio:check": "AUDIO_CHECK=1 npm -w packages/shared test -- audio-manifest",
+    "audio:upload-call": "tsx --env-file=.env scripts/upload-call-audio.ts",
+    "api:dev": "npm -w apps/api run dev",
+    "voice:roundtrip": "npm -w apps/api run roundtrip",
+    "tunnel": "cloudflared tunnel --url http://localhost:8080",
+    "mobile:start": "npm -w apps/mobile run start",
+    "mobile:android": "npm -w apps/mobile run android",
+    "mobile:ios": "npm -w apps/mobile run ios",
+    "keystore:gen": "bash scripts/gen-keystore.sh",
+    "build:apk": "bash scripts/build-android.sh",
+    "install:apk": "adb install -r apps/mobile/android/app/build/outputs/apk/release/app-release.apk",
+    "build:ios-sim": "bash scripts/build-ios.sh",
+    "check:secrets": "node scripts/check-bundle-secrets.mjs",
+    "logs:android": "bash scripts/logs-android.sh",
+    "logs:ios": "bash scripts/logs-ios.sh",
+    "push:sim": "xcrun simctl push booted com.janani.app scripts/sos.apns"
+  },
+  "overrides": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "postgres": "^4.3.0",
+    "supabase": "^3.5.0",
+    "tsx": "^4.23.15"
+  }
+}

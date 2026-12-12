@@ -1,0 +1,203 @@
+{
+  "money.status.eligible": {
+    "note": "Money you can get: status chips.",
+    "en": "You can get this",
+    "kn": "ಇದು ನಿಮಗೆ ಸಿಗುತ್ತದೆ",
+    "ta": "உங்களுக்கு கிடைக்கும்",
+    "hi": "आपको मिल सकता है",
+    "mr": "तुम्हाला मिळू शकतं"
+  },
+  "money.status.maybe": {
+    "en": "Ask your ASHA",
+    "kn": "ಆಶಾ ಅಕ್ಕನನ್ನು ಕೇಳಿ",
+    "ta": "ஆஷா அக்காகிட்ட கேளுங்க",
+    "hi": "आशा दीदी से पूछिए",
+    "mr": "आशा ताईंना विचारा"
+  },
+  "money.status.applied": {
+    "en": "Applied",
+    "kn": "ಅರ್ಜಿ ಹಾಕಲಾಗಿದೆ",
+    "ta": "விண்ணப்பிச்சாச்சு",
+    "hi": "आवेदन हो गया",
+    "mr": "अर्ज केला"
+  },
+  "money.status.received": {
+    "en": "Received",
+    "kn": "ಬಂದಿದೆ",
+    "ta": "கிடைச்சுடுச்சு",
+    "hi": "मिल गया",
+    "mr": "मिळालं"
+  },
+  "money.take": {
+    "note": "Above the document pictures.",
+    "en": "Take these",
+    "kn": "ಇವುಗಳನ್ನು ತೆಗೆದುಕೊಂಡು ಹೋಗಿ",
+    "ta": "இதெல்லாம் எடுத்துட்டு போங்க",
+    "hi": "यह साथ ले जाइए",
+    "mr": "हे घेऊन जा"
+  },
+  "money.where": {
+    "en": "Where to go",
+    "kn": "ಎಲ್ಲಿಗೆ ಹೋಗಬೇಕು",
+    "ta": "எங்க போகணும்",
+    "hi": "कहाँ जाना है",
+    "mr": "कुठे जायचं"
+  },
+  "money.upTo": {
+    "note": "Amount chip. {amount} is formatted with Indian digit grouping.",
+    "en": "Up to ₹{amount}",
+    "kn": "₹{amount} ವರೆಗೆ",
+    "ta": "₹{amount} வரை",
+    "hi": "₹{amount} तक",
+    "mr": "₹{amount} पर्यंत"
+  },
+  "money.free": {
+    "en": "Free",
+    "kn": "ಉಚಿತ",
+    "ta": "இலவசம்",
+    "hi": "मुफ़्त",
+    "mr": "मोफत"
+  },
+  "doc.aadhaar": {
+    "note": "Document names under their pictures.",
+    "en": "Aadhaar card",
+    "kn": "ಆಧಾರ್ ಕಾರ್ಡ್",
+    "ta": "ஆதார் கார்டு",
+    "hi": "आधार कार्ड",
+    "mr": "आधार कार्ड"
+  },
+  "doc.bank_passbook": {
+    "en": "Bank passbook",
+    "kn": "ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್",
+    "ta": "பேங்க் பாஸ்புக்",
+    "hi": "बैंक पासबुक",
+    "mr": "बँक पासबुक"
+  },
+  "doc.mcp_card": {
+    "en": "Mother and baby card",
+    "kn": "ತಾಯಿ-ಮಗು ಕಾರ್ಡ್",
+    "ta": "தாய்-சேய் கார்டு",
+    "hi": "ममता कार्ड",
+    "mr": "माता-बाल कार्ड"
+  },
+  "doc.rch_number": {
+    "en": "RCH number",
+    "kn": "RCH ನಂಬರ್",
+    "ta": "RCH நம்பர்",
+    "hi": "RCH नंबर",
+    "mr": "RCH नंबर"
+  },
+  "doc.bpl_card": {
+    "en": "BPL card",
+    "kn": "BPL ಕಾರ್ಡ್",
+    "ta": "BPL கார்டு",
+    "hi": "बीपीएल कार्ड",
+    "mr": "बीपीएल कार्ड"
+  },
+  "doc.ration_card": {
+    "en": "Ration card",
+    "kn": "ರೇಷನ್ ಕಾರ್ಡ್",
+    "ta": "ரேஷன் கார்டு",
+    "hi": "राशन कार्ड",
+    "mr": "रेशन कार्ड"
+  },
+  "doc.caste_certificate": {
+    "en": "Caste certificate",
+    "kn": "ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ",
+    "ta": "சாதி சான்றிதழ்",
+    "hi": "जाति प्रमाण पत्र",
+    "mr": "जातीचा दाखला"
+  },
+  "doc.birth_certificate": {
+    "en": "Birth certificate",
+    "kn": "ಜನನ ಪ್ರಮಾಣಪತ್ರ",
+    "ta": "பிறப்பு சான்றிதழ்",
+    "hi": "जन्म प्रमाण पत्र",
+    "mr": "जन्माचा दाखला"
+  },
+  "doc.discharge_slip": {
+    "en": "Hospital discharge paper",
+    "kn": "ಆಸ್ಪತ್ರೆ ಡಿಸ್ಚಾರ್ಜ್ ಪೇಪರ್",
+    "ta": "ஆஸ்பத்திரி டிஸ்சார்ஜ் பேப்பர்",
+    "hi": "अस्पताल की छुट्टी का कागज़",
+    "mr": "दवाखान्याचा डिस्चार्ज कागद"
+  },
+  "doc.photo": {
+    "en": "Your photo",
+    "kn": "ನಿಮ್ಮ ಫೋಟೋ",
+    "ta": "உங்க போட்டோ",
+    "hi": "आपकी फ़ोटो",
+    "mr": "तुमचा फोटो"
+  },
+  "doc.pmjay_card": {
+    "en": "Ayushman card",
+    "kn": "ಆಯುಷ್ಮಾನ್ ಕಾರ್ಡ್",
+    "ta": "ஆயுஷ்மான் கார்டு",
+    "hi": "आयुष्मान कार्ड",
+    "mr": "आयुष्मान कार्ड"
+  },
+  "doc.mobile_number": {
+    "en": "Your phone number",
+    "kn": "ನಿಮ್ಮ ಫೋನ್ ನಂಬರ್",
+    "ta": "உங்க போன் நம்பர்",
+    "hi": "आपका फ़ोन नंबर",
+    "mr": "तुमचा फोन नंबर"
+  },
+  "office.asha": {
+    "note": "Where to go, under its picture.",
+    "en": "Your ASHA",
+    "kn": "ಆಶಾ ಅಕ್ಕ",
+    "ta": "ஆஷா அக்கா",
+    "hi": "आशा दीदी",
+    "mr": "आशा ताई"
+  },
+  "office.anganwadi": {
+    "en": "Anganwadi",
+    "kn": "ಅಂಗನವಾಡಿ",
+    "ta": "அங்கன்வாடி",
+    "hi": "आंगनवाड़ी",
+    "mr": "अंगणवाडी"
+  },
+  "office.sub_centre": {
+    "en": "Village nurse (sub-centre)",
+    "kn": "ಗ್ರಾಮದ ನರ್ಸ್ (ಉಪಕೇಂದ್ರ)",
+    "ta": "கிராம செவிலியர் (துணை சுகாதார நிலையம்)",
+    "hi": "गाँव का उपकेंद्र",
+    "mr": "गावातलं उपकेंद्र"
+  },
+  "office.phc": {
+    "en": "Government health centre",
+    "kn": "ಸರ್ಕಾರಿ ಆರೋಗ್ಯ ಕೇಂದ್ರ",
+    "ta": "அரசு ஆரம்ப சுகாதார நிலையம்",
+    "hi": "सरकारी स्वास्थ्य केंद्र",
+    "mr": "सरकारी आरोग्य केंद्र"
+  },
+  "office.chc": {
+    "en": "Government hospital (block)",
+    "kn": "ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆ (ತಾಲ್ಲೂಕು)",
+    "ta": "அரசு மருத்துவமனை (வட்டம்)",
+    "hi": "सामुदायिक स्वास्थ्य केंद्र",
+    "mr": "ग्रामीण रुग्णालय"
+  },
+  "office.district_hospital": {
+    "en": "District hospital",
+    "kn": "ಜಿಲ್ಲಾ ಆಸ್ಪತ್ರೆ",
+    "ta": "மாவட்ட மருத்துவமனை",
+    "hi": "ज़िला अस्पताल",
+    "mr": "जिल्हा रुग्णालय"
+  },
+  "office.block_office": {
+    "en": "Block office",
+    "kn": "ತಾಲ್ಲೂಕು ಕಚೇರಿ",
+    "ta": "வட்டார அலுவலகம்",
+    "hi": "ब्लॉक ऑफ़िस",
+    "mr": "तालुका कार्यालय"
+  },
+  "office.online": {
+    "en": "On the phone (online)",
+    "kn": "ಫೋನ್‌ನಲ್ಲಿ (ಆನ್‌ಲೈನ್)",
+    "ta": "போன்லயே (ஆன்லைன்)",
+    "hi": "फ़ोन पर (ऑनलाइन)",
+    "mr": "फोनवर (ऑनलाइन)"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "common.yes": {
+    "note": "Tile label and spoken when tapped.",
+    "en": "Yes", "kn": "ಹೌದು", "ta": "ஆமா", "hi": "हाँ", "mr": "हो"
+  },
+  "common.no": {
+    "en": "No", "kn": "ಇಲ್ಲ", "ta": "இல்ல", "hi": "नहीं", "mr": "नाही"
+  },
+  "common.dontKnow": {
+    "en": "I don't know", "kn": "ಗೊತ್ತಿಲ್ಲ", "ta": "தெரியல", "hi": "पता नहीं", "mr": "माहीत नाही"
+  },
+  "common.notSure": {
+    "en": "Not sure", "kn": "ಖಚಿತವಾಗಿ ಗೊತ್ತಿಲ್ಲ", "ta": "சரியா தெரியல", "hi": "पक्का नहीं पता", "mr": "नक्की माहीत नाही"
+  },
+  "common.ok": {
+    "note": "Light confirmation after a tap.",
+    "en": "Okay.", "kn": "ಸರಿ.", "ta": "சரி.", "hi": "ठीक है।", "mr": "बरं."
+  },
+  "common.right": {
+    "note": "Asked after reading back what she said (name, number, month).",
+    "en": "Is that right?", "kn": "ಸರಿ ತಾನೇ?", "ta": "சரிதானா?", "hi": "सही है ना?", "mr": "बरोबर आहे ना?"
+  },
+  "common.thanks": {
+    "en": "Thank you.", "kn": "ಧನ್ಯವಾದಗಳು.", "ta": "நன்றி.", "hi": "धन्यवाद।", "mr": "धन्यवाद."
+  },
+  "common.saved": {
+    "en": "Okay, I've saved it.", "kn": "ಸರಿ, ನಾನು ಉಳಿಸಿಕೊಂಡಿದ್ದೇನೆ.", "ta": "சரி, சேமிச்சு வச்சுட்டேன்.", "hi": "ठीक है, मैंने लिख लिया।", "mr": "बरं, मी लिहून ठेवलं."
+  },
+  "common.notHeard": {
+    "note": "First time she is not heard (silence or noise).",
+    "en": "Sorry, I couldn't hear you. Please say it again.",
+    "kn": "ಕ್ಷಮಿಸಿ, ಸರಿಯಾಗಿ ಕೇಳಿಸಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಇನ್ನೊಮ್ಮೆ ಹೇಳಿ.",
+    "ta": "மன்னிக்கணும், சரியா கேக்கல. இன்னொரு தடவ சொல்லுங்க.",
+    "hi": "माफ़ कीजिए, ठीक से सुनाई नहीं दिया। एक बार फिर बोलिए।",
+    "mr": "माफ करा, नीट ऐकू आलं नाही. पुन्हा एकदा सांगा."
+  },
+  "common.notHeardShort": {
+    "note": "Second time: shorter.",
+    "en": "Please say it again.", "kn": "ದಯವಿಟ್ಟು ಮತ್ತೆ ಹೇಳಿ.", "ta": "இன்னொரு தடவ சொல்லுங்க.", "hi": "फिर से बोलिए।", "mr": "पुन्हा सांगा."
+  },
+  "common.tapPicture": {
+    "note": "After two misses: switch to tiles only.",
+    "en": "You can tap a picture instead.",
+    "kn": "ನೀವು ಚಿತ್ರವನ್ನು ಒತ್ತಿ ಕೂಡ ಹೇಳಬಹುದು.",
+    "ta": "படத்த தொட்டும் சொல்லலாம்.",
+    "hi": "आप तस्वीर दबाकर भी बता सकती हैं।",
+    "mr": "तुम्ही चित्रावर दाबूनही सांगू शकता."
+  },
+  "common.ashaWillHelp": {
+    "note": "After three misses, or any 'don't know' we cannot resolve. She is never left stuck.",
+    "demo": true,
+    "en": "No problem. Your ASHA will help you with this.",
+    "kn": "ಪರವಾಗಿಲ್ಲ. ಇದರಲ್ಲಿ ನಿಮ್ಮ ಆಶಾ ಅಕ್ಕ ಸಹಾಯ ಮಾಡ್ತಾರೆ.",
+    "ta": "பரவாயில்ல. இத உங்க ஆஷா அக்கா பாத்துக்குவாங்க.",
+    "hi": "कोई बात नहीं। इसमें आपकी आशा दीदी मदद करेंगी।",
+    "mr": "काही हरकत नाही. यात तुमची आशा ताई मदत करेल."
+  },
+  "common.familyHelp": {
+    "en": "Can someone at home help you answer?",
+    "kn": "ಮನೆಯಲ್ಲಿ ಯಾರಾದರೂ ಉತ್ತರ ಹೇಳಲು ಸಹಾಯ ಮಾಡಬಹುದೇ?",
+    "ta": "வீட்ல யாராவது பதில் சொல்ல உதவ முடியுமா?",
+    "hi": "क्या घर में कोई जवाब देने में मदद कर सकता है?",
+    "mr": "घरी कोणी उत्तर द्यायला मदत करू शकेल का?"
+  },
+  "common.waiting": {
+    "en": "I'll wait. Tap the mic when you're ready.",
+    "kn": "ನಾನು ಕಾಯ್ತೀನಿ. ಸಿದ್ಧವಾದಾಗ ಮೈಕ್ ಒತ್ತಿ.",
+    "ta": "நான் காத்திருக்கேன். ரெடியானதும் மைக்க தொடுங்க.",
+    "hi": "मैं रुकती हूँ। तैयार हों तो माइक दबाइए।",
+    "mr": "मी थांबते. तयार झालात की माइक दाबा."
+  },
+  "common.offline": {
+    "en": "There's no internet now. I'll send it when it comes back.",
+    "kn": "ಈಗ ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ. ಬಂದ ತಕ್ಷಣ ಕಳುಹಿಸ್ತೀನಿ.",
+    "ta": "இப்போ இன்டர்நெட் இல்ல. வந்ததும் அனுப்பிடறேன்.",
+    "hi": "अभी इंटरनेट नहीं है। आते ही भेज दूँगी।",
+    "mr": "आत्ता इंटरनेट नाही. आलं की लगेच पाठवते."
+  },
+  "common.tryAgain": {
+    "en": "Something went wrong. Let's try again.",
+    "kn": "ಏನೋ ತಪ್ಪಾಯಿತು. ಮತ್ತೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸೋಣ.",
+    "ta": "ஏதோ சரியா வரல. மறுபடி முயற்சி பண்ணலாம்.",
+    "hi": "कुछ गड़बड़ हो गई। चलिए फिर से करते हैं।",
+    "mr": "काहीतरी चुकलं. चला, पुन्हा करूया."
+  },
+  "common.medical": {
+    "note": "Any question about a symptom or a medicine (Ask Janani, check-ins). Raises an alert to the ASHA.",
+    "demo": true, "medical": true,
+    "en": "I can't advise on illness or medicines. I've told your ASHA. She will call you.",
+    "kn": "ಕಾಯಿಲೆ ಅಥವಾ ಔಷಧಿಗಳ ಬಗ್ಗೆ ನಾನು ಸಲಹೆ ಕೊಡುವಂತಿಲ್ಲ. ನಿಮ್ಮ ಆಶಾ ಅಕ್ಕನಿಗೆ ತಿಳಿಸಿದ್ದೇನೆ. ಅವರು ನಿಮಗೆ ಫೋನ್ ಮಾಡ್ತಾರೆ.",
+    "ta": "உடம்பு, மருந்து பத்தி நான் சொல்லக்கூடாது. உங்க ஆஷா அக்காகிட்ட சொல்லிட்டேன். அவங்க கூப்பிடுவாங்க.",
+    "hi": "बीमारी या दवाई के बारे में मैं सलाह नहीं दे सकती। मैंने आशा दीदी को बता दिया है। वो आपको फ़ोन करेंगी।",
+    "mr": "आजार किंवा औषधांबद्दल मी सल्ला देऊ शकत नाही. मी आशा ताईंना सांगितलं आहे. त्या तुम्हाला फोन करतील."
+  },
+  "common.later": {
+    "en": "Okay, we'll do this later.", "kn": "ಸರಿ, ಇದನ್ನು ಆಮೇಲೆ ಮಾಡೋಣ.", "ta": "சரி, இத அப்புறம் பாக்கலாம்.", "hi": "ठीक है, ये बाद में करेंगे।", "mr": "बरं, हे नंतर करू."
+  }
+}

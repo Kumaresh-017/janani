@@ -1,0 +1,65 @@
+{
+  "remind.checkupTomorrow": {
+    "note": "Reminder notification (opened) and the Twilio call the day before a check-up. Static so the phone call can play a pre-made clip.",
+    "demo": true,
+    "call": true,
+    "en": "Hello, this is Janani. Your check-up is tomorrow. Please go, and take your mother and baby card.",
+    "kn": "ನಮಸ್ಕಾರ, ನಾನು ಜನನಿ. ನಾಳೆ ನಿಮ್ಮ ತಪಾಸಣೆ ಇದೆ. ತಪ್ಪದೇ ಹೋಗಿ, ತಾಯಿ-ಮಗು ಕಾರ್ಡ್ ತೆಗೆದುಕೊಂಡು ಹೋಗಿ.",
+    "ta": "வணக்கம், நான் ஜனனி. நாளைக்கு உங்களுக்கு செக்கப் இருக்கு. தாய்-சேய் கார்ட எடுத்துட்டு மறக்காம போங்க.",
+    "hi": "नमस्ते, मैं जननी। कल आपका चेकअप है। माँ-बच्चे का कार्ड लेकर ज़रूर जाइए।",
+    "mr": "नमस्कार, मी जननी. उद्या तुमचं चेकअप आहे. आई-बाळाचं कार्ड घेऊन नक्की जा."
+  },
+  "remind.pmsma": {
+    "call": true,
+    "en": "Hello, this is Janani. Tomorrow is the ninth. There's a free check-up for pregnant women at the government hospital.",
+    "kn": "ನಮಸ್ಕಾರ, ನಾನು ಜನನಿ. ನಾಳೆ ಒಂಬತ್ತನೇ ತಾರೀಖು. ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆಯಲ್ಲಿ ಗರ್ಭಿಣಿಯರಿಗೆ ಉಚಿತ ತಪಾಸಣೆ ಇದೆ.",
+    "ta": "வணக்கம், நான் ஜனனி. நாளைக்கு ஒம்பதாம் தேதி. அரசு ஆஸ்பத்திரில கர்ப்பிணிகளுக்கு இலவச செக்கப் இருக்கு.",
+    "hi": "नमस्ते, मैं जननी। कल नौ तारीख़ है। सरकारी अस्पताल में गर्भवती महिलाओं का मुफ़्त चेकअप है।",
+    "mr": "नमस्कार, मी जननी. उद्या नऊ तारीख आहे. सरकारी दवाखान्यात गरोदर महिलांची मोफत तपासणी आहे."
+  },
+  "remind.callBye": {
+    "call": true,
+    "en": "Thank you. Take care.",
+    "kn": "ಧನ್ಯವಾದಗಳು. ಆರೋಗ್ಯ ನೋಡಿಕೊಳ್ಳಿ.",
+    "ta": "நன்றி. பாத்துக்கோங்க.",
+    "hi": "धन्यवाद। अपना ध्यान रखिए।",
+    "mr": "धन्यवाद. काळजी घ्या."
+  },
+  "call.sos.asha": {
+    "note": "Twilio voice call to the ASHA when a mother presses SOS. Live (mother's name, sign); the static version below is the fallback.",
+    "demo": true,
+    "call": true,
+    "en": "Urgent. {name} pressed SOS: {sign}. Please open Janani now.",
+    "kn": "ತುರ್ತು. {name} SOS ಒತ್ತಿದ್ದಾರೆ: {sign}. ದಯವಿಟ್ಟು ಈಗಲೇ ಜನನಿ ಆ್ಯಪ್ ತೆರೆಯಿರಿ.",
+    "ta": "அவசரம். {name} SOS அழுத்தியிருக்காங்க: {sign}. இப்பவே ஜனனி ஆப் திறங்க.",
+    "hi": "ज़रूरी। {name} ने SOS दबाया है: {sign}। अभी जननी ऐप खोलिए।",
+    "mr": "तातडीचं. {name} यांनी SOS दाबलं आहे: {sign}. आत्ताच जननी ॲप उघडा."
+  },
+  "call.sos.generic": {
+    "demo": true,
+    "call": true,
+    "en": "Urgent. A mother pressed SOS. Please open Janani now.",
+    "kn": "ತುರ್ತು. ಒಬ್ಬ ತಾಯಿ SOS ಒತ್ತಿದ್ದಾರೆ. ದಯವಿಟ್ಟು ಈಗಲೇ ಜನನಿ ಆ್ಯಪ್ ತೆರೆಯಿರಿ.",
+    "ta": "அவசரம். ஒரு அம்மா SOS அழுத்தியிருக்காங்க. இப்பவே ஜனனி ஆப் திறங்க.",
+    "hi": "ज़रूरी। एक माँ ने SOS दबाया है। अभी जननी ऐप खोलिए।",
+    "mr": "तातडीचं. एका आईने SOS दाबलं आहे. आत्ताच जननी ॲप उघडा."
+  },
+  "call.sos.family": {
+    "note": "Twilio call to her first family contact when the ASHA has not answered (escalation step 2). Live: name, sign.",
+    "call": true,
+    "en": "Urgent. {name} needs help: {sign}. Please go to her now, or call 108. The SMS has her location.",
+    "kn": "ತುರ್ತು. {name} ಅವರಿಗೆ ಸಹಾಯ ಬೇಕು: {sign}. ಈಗಲೇ ಅವರ ಹತ್ತಿರ ಹೋಗಿ ಅಥವಾ 108ಕ್ಕೆ ಕರೆ ಮಾಡಿ. ಅವರ ಸ್ಥಳ SMS ನಲ್ಲಿದೆ.",
+    "ta": "அவசரம். {name}க்கு உதவி தேவை: {sign}. இப்பவே அவங்ககிட்ட போங்க, இல்லனா 108க்கு கூப்பிடுங்க. இருக்குற இடம் SMSல இருக்கு.",
+    "hi": "ज़रूरी। {name} को मदद चाहिए: {sign}। अभी उनके पास जाइए या 108 पर कॉल कीजिए। उनकी लोकेशन SMS में है।",
+    "mr": "तातडीचं. {name} यांना मदत हवी आहे: {sign}. आत्ताच त्यांच्याकडे जा किंवा 108 ला फोन करा. त्यांचं ठिकाण SMS मध्ये आहे."
+  },
+  "call.sos.phc": {
+    "note": "Twilio call to the PHC when neither the ASHA nor the family answered (escalation step 3). Live: name, village, sign.",
+    "call": true,
+    "en": "Urgent. Janani SOS. {name} from {village} needs help: {sign}. Her location is in the SMS we sent.",
+    "kn": "ತುರ್ತು. ಜನನಿ SOS. {village} ಊರಿನ {name} ಅವರಿಗೆ ಸಹಾಯ ಬೇಕು: {sign}. ಅವರ ಸ್ಥಳ ನಾವು ಕಳುಹಿಸಿದ SMS ನಲ್ಲಿದೆ.",
+    "ta": "அவசரம். ஜனனி SOS. {village} {name}க்கு உதவி தேவை: {sign}. அவங்க இருக்குற இடம் நாங்க அனுப்புன SMSல இருக்கு.",
+    "hi": "ज़रूरी। जननी SOS। {village} की {name} को मदद चाहिए: {sign}। उनकी लोकेशन हमारे भेजे SMS में है।",
+    "mr": "तातडीचं. जननी SOS. {village} येथील {name} यांना मदत हवी आहे: {sign}. त्यांचं ठिकाण आम्ही पाठवलेल्या SMS मध्ये आहे."
+  }
+}

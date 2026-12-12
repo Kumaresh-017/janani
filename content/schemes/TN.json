@@ -1,0 +1,43 @@
+[
+  {
+    "id": "tn_mrmbs",
+    "level": "state",
+    "state": "TN",
+    "kind": "cash",
+    "priority": 15,
+    "amount": 18000,
+    "name": {
+      "en": "Muthulakshmi Reddy scheme",
+      "kn": "ಮುತ್ತುಲಕ್ಷ್ಮಿ ರೆಡ್ಡಿ ಯೋಜನೆ",
+      "ta": "முத்துலட்சுமி ரெட்டி திட்டம்",
+      "hi": "मुथुलक्ष्मी रेड्डी योजना",
+      "mr": "मुथुलक्ष्मी रेड्डी योजना"
+    },
+    "benefit": "Dr. Muthulakshmi Reddy Maternity Benefit Scheme: ₹18,000 (₹14,000 cash in instalments + ₹4,000 as two nutrition kits), for mothers aged 19+, for up to two deliveries. Registered through PICME with the RCH number; the VHN certifies economic status. Instalment schedule has changed over time (3 vs 5) — confirm with the PHC.",
+    "say": {
+      "en": "Tamil Nadu gives you up to eighteen thousand rupees, in money and nutrition kits.",
+      "kn": "ತಮಿಳುನಾಡು ಸರ್ಕಾರ ಹಣ ಮತ್ತು ಪೌಷ್ಟಿಕ ಕಿಟ್ ಸೇರಿ ಹದಿನೆಂಟು ಸಾವಿರ ರೂಪಾಯಿಗಳವರೆಗೆ ಕೊಡುತ್ತದೆ.",
+      "ta": "தமிழ்நாடு அரசு, பணமும் சத்து பெட்டகமுமா பதினெட்டாயிரம் ரூபா வரைக்கும் தருது.",
+      "hi": "तमिलनाडु सरकार पैसे और पोषण किट मिलाकर अठारह हज़ार रुपये तक देती है।",
+      "mr": "तमिळनाडू सरकार पैसे आणि पोषण किट मिळून अठरा हजार रुपयांपर्यंत देतं."
+    },
+    "next": {
+      "en": "Tell the village nurse your RCH number and bank details. She will register you.",
+      "kn": "ಗ್ರಾಮದ ನರ್ಸ್‌ಗೆ ನಿಮ್ಮ RCH ನಂಬರ್ ಮತ್ತು ಬ್ಯಾಂಕ್ ವಿವರ ತಿಳಿಸಿ. ಅವರು ನೋಂದಣಿ ಮಾಡುತ್ತಾರೆ.",
+      "ta": "கிராம செவிலியர் கிட்ட உங்க RCH நம்பரும் பேங்க் விவரமும் சொல்லுங்க. அவங்க பதிவு பண்ணுவாங்க.",
+      "hi": "गाँव की नर्स दीदी को अपना RCH नंबर और बैंक की जानकारी दीजिए। वे नाम लिखेंगी।",
+      "mr": "गावातल्या नर्स ताईंना तुमचा RCH नंबर आणि बँकेची माहिती द्या. त्या नोंद करतील."
+    },
+    "rules": {
+      "all": [
+        { "fact": "age", "op": "gte", "value": 19 },
+        { "fact": "liveChildren", "op": "lte", "value": 1 }
+      ]
+    },
+    "documents": ["aadhaar", "bank_passbook", "rch_number", "mcp_card"],
+    "office": "sub_centre",
+    "steps": ["Register the pregnancy early with the VHN (PICME / RCH number)", "Give bank account details", "Instalments follow check-ups, delivery and the baby's vaccines; nutrition kits at the PHC"],
+    "source": { "url": "https://en.vikaspedia.in/viewcontent/schemesall/state-specific-schemes/welfare-schemes-of-tamil-nadu/dr-muthulakshmi-reddy-maternity-benefit-scheme", "checked": "2026-12-10" },
+    "review": "Secondary sources disagree on the instalment count and the income test; confirm on picme3.tn.gov.in before the finale."
+  }
+]
