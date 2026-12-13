@@ -27,10 +27,7 @@ export type ElevenLabsOptions = {
 
 /** Map ElevenLabs Scribe ISO 639-3 / ISO 639-1 language codes back to our LangCode. */
 const ISO3_TO_LANG: Record<string, LangCode> = {
-  eng: 'en', hin: 'hi', tam: 'ta', mar: 'mr', guj: 'gu',
-  ben: 'bn', tel: 'te', kan: 'kn', mal: 'ml', ori: 'or', pan: 'pa',
-  asm: 'as', brx: 'brx', doi: 'doi', kas: 'ks', kok: 'kok', mai: 'mai',
-  mni: 'mni', nep: 'ne', san: 'sa', sat: 'sat', snd: 'sd', urd: 'ur',
+  eng: 'en', hin: 'hi', tam: 'ta', mar: 'mr', kan: 'kn',
 };
 
 export function fromElevenLabsCode(code: string | null | undefined): LangCode | null {
@@ -40,9 +37,8 @@ export function fromElevenLabsCode(code: string | null | undefined): LangCode | 
   return ISO3_TO_LANG[c] ?? null;
 }
 
-/** ISO 639-1 / 639-3 hint for ElevenLabs Scribe STT. */
+/** ISO 639-1 hint for ElevenLabs Scribe STT. */
 function toElevenLabsSttLang(lang: LangCode): string {
-  if (lang === 'or') return 'ori';
   return lang;
 }
 

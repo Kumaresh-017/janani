@@ -2,7 +2,6 @@ import { colors } from '@janani/shared';
 import { Redirect } from 'expo-router';
 import { ActivityIndicator, Text } from 'react-native';
 
-import { prefs } from '@/lib/prefs';
 import { useLang, useSession } from '@/lib/session';
 import { BigButton, Centered, lineText, Prompt, s, Screen } from '@/ui/kit';
 

@@ -24,7 +24,7 @@ import {
   LANGS, LINES, REVIEWED_LANGS, STATIC_LINE_IDS, clipName, textHash, tileVoice, type LangCode, type ReviewedLang,
 } from '@janani/shared';
 import {
-  P, flags, idMatcher, pacer, parseLangs, pool, readJson, rupees, sarvamFromEnv, sha256, whileBusy, writeJson, writeText,
+  P, flags, idMatcher, pacer, parseLangs, pool, readJson, rupees, sha256, ttsFromEnv, whileBusy, writeJson, writeText,
 } from './lib/content';
 
 const run = promisify(execFile);
@@ -61,9 +61,9 @@ const only = idMatcher(onlyArg);
 const withTiles = !args.flag('no-tiles') && (onlyArg === undefined || only('tile.ta'));
 const partial = args.flag('lang') !== undefined || onlyArg !== undefined;
 
-const sarvam = sarvamFromEnv({ requireKey: !dry });
-const model = sarvam.models.tts;
-const voiceOf = (lang: LangCode) => `${model}/${sarvam.speakerFor(lang)}/${PACE}`;
+const ttsClient = ttsFromEnv({ requireKey: !dry });
+const model = ttsClient.models.tts;
+const voiceOf = (lang: LangCode) => `${model}/${ttsClient.speakerFor(lang)}/${PACE}`;
 
 const manifest = readJson<AudioManifest>(P.audioManifestJson, { clips: {}, tiles: {} });
 
@@ -103,7 +103,7 @@ const needTts = todo.filter((j) => force || !existsSync(j.cache));
 const ttsChars = needTts.reduce((n, j) => n + j.text.length, 0);
 
 // ── report ──
-console.log(`voice: ${model} · ${[...new Set(langs.map((l) => sarvam.speakerFor(l)))].join(', ')} · pace ${PACE}`);
+console.log(`voice: ${model} · ${[...new Set(langs.map((l) => ttsClient.speakerFor(l)))].join(', ')} · pace ${PACE}`);
 const byFolder = new Map<string, { total: number; todo: number; tts: number; chars: number }>();
 for (const j of jobs) {
   const r = byFolder.get(j.folder) ?? { total: 0, todo: 0, tts: 0, chars: 0 };
@@ -144,7 +144,7 @@ await pool(todo, 3, async (j) => {
   if (aborted) return;
   try {
     if (force || !existsSync(j.cache)) {
-      const mp3 = await whileBusy(async () => { await pace(); return sarvam.tts(j.text, j.voiceLang, { pace: PACE }); });
+      const mp3 = await whileBusy(async () => { await pace(); return ttsClient.tts(j.text, j.voiceLang, { pace: PACE }); });
       mkdirSync(dirname(j.cache), { recursive: true });
       writeFileSync(j.cache, mp3);
     }

@@ -1,7 +1,20 @@
-import { colors, radius, space } from '@janani/shared';
+import { colors, radius, scriptFontStyle, space, t } from '@janani/shared';
 import { router } from 'expo-router';
 import type { ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+
+import { useLang } from '@/lib/session';
+import { FlaticonIcon } from '@/ui/FlaticonIcon';
+
+/** Navigate back to the ASHA dashboard homepage (Today tab). */
+export function goToAshaHome() {
+  const target = { pathname: '/asha' as const, params: { home: String(Date.now()) } };
+  if (router.canGoBack()) {
+    router.navigate(target);
+  } else {
+    router.replace(target);
+  }
+}
 
 /** ASHA side: dense, readable, English labels (ASHAs read; mothers listen). */
 export function Section({ title, count, children, light }: { title: string; count?: number; children: ReactNode; light?: boolean }) {
@@ -15,11 +28,15 @@ export function Section({ title, count, children, light }: { title: string; coun
 
 /** Back header for ASHA sub-screens. `light` = white text/arrow on the active-red SOS background. */
 export function Header({ title, light, onBack }: { title?: string; light?: boolean; onBack?: () => void }) {
+  const lang = useLang();
+  const font = scriptFontStyle(lang);
+  const backLabel = t('asha.dash.back', undefined, lang);
   return (
     <View style={a.header}>
-      <Pressable onPress={onBack ?? (() => (router.canGoBack() ? router.back() : router.replace('/asha')))} accessibilityRole="button" accessibilityLabel="Back"
+      <Pressable onPress={onBack ?? goToAshaHome} accessibilityRole="button" accessibilityLabel={backLabel}
         hitSlop={12} style={({ pressed }) => [a.back, pressed && { opacity: 0.7 }]}>
-        <Text style={[a.backText, light && { color: colors.white }]}>‹ Back</Text>
+        <FlaticonIcon name="angle-left" size={16} color={light ? colors.white : colors.navy} />
+        <Text style={[a.backText, font, light && { color: colors.white }]}>{backLabel}</Text>
       </Pressable>
       {title ? <Text style={[a.headerTitle, light && { color: colors.white }]} numberOfLines={1}>{title}</Text> : null}
     </View>
@@ -61,7 +78,7 @@ export const a = StyleSheet.create({
   section: { gap: space.sm, marginBottom: space.lg },
   h: { fontSize: 18, fontWeight: '800', color: colors.navy },
   header: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingHorizontal: space.lg, paddingVertical: space.sm },
-  back: { paddingVertical: 4, paddingRight: 4 },
+  back: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 4, paddingRight: 4 },
   backText: { fontSize: 17, fontWeight: '700', color: colors.navy },
   headerTitle: { flex: 1, fontSize: 17, fontWeight: '700', color: colors.navy },
   loading: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: space.xl },

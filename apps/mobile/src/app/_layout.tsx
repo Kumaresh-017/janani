@@ -20,6 +20,7 @@ export default function RootLayout() {
     Mukta: require('../../assets/fonts/Mukta-Regular.ttf'),
     Baloo2: require('../../assets/fonts/Baloo2-SemiBold.ttf'),
     NotoSansTamil: require('../../assets/fonts/NotoSansTamil-Regular.ttf'),
+    FlaticonRR: require('../../assets/fonts/uicons-regular-rounded.ttf'),
   });
 
   const [permsReady, setPermsReady] = useState(() => prefs.permsRequested());

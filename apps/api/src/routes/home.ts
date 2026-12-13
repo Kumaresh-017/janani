@@ -1,3 +1,4 @@
+import { isLangCode, type LangCode } from '@janani/shared';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { ZodTypeProvider } from 'fastify-type-provider-zod';
 import { z } from 'zod';
@@ -5,6 +6,7 @@ import { forbidden, HttpError, notConfigured } from '../lib/errors.js';
 import { stripJpegMetadata } from '../lib/jpeg.js';
 import { reportTarget, toBundle, type HomeStore } from '../services/home.js';
 import type { MotherRow, MotherStore } from '../services/mothers.js';
+import { detectScriptLang, hasTargetScript } from '../services/translate.js';
 
 const PlanItem = z.enum(['transport', 'companion', 'money', 'hospital', 'bloodDonor']);
 
@@ -30,13 +32,47 @@ export async function homeRoutes(app: FastifyInstance) {
     if (!m || !m.consent_at) throw new HttpError(409, 'consent_required', 'no registration yet');
     return m;
   }
-  async function bundle(motherId: string) {
-    const raw = await stores().home.raw(motherId);
-    if (!raw) throw new HttpError(404, 'no_mother', 'registration not found');
-    return toBundle(raw);
+  async function trForMother(text: string | null | undefined, targetLang: LangCode): Promise<string | null> {
+    const clean = text?.trim();
+    if (!clean) return text ?? null;
+    const src = detectScriptLang(clean, 'en');
+    if (src === targetLang && (targetLang === 'en' || hasTargetScript(clean, targetLang))) return clean;
+    if (src === targetLang) return clean;
+    return app.deps.sarvam.translate(clean, src, targetLang).catch(() => clean);
   }
 
-  r.get('/home', { preHandler: authenticate, config: limit(60) }, async (req) => bundle((await mine(req)).id));
+  async function bundle(motherId: string, overrideLang?: string) {
+    const raw = await stores().home.raw(motherId);
+    if (!raw) throw new HttpError(404, 'no_mother', 'registration not found');
+    const motherLang: LangCode =
+      overrideLang && isLangCode(overrideLang)
+        ? overrideLang
+        : (isLangCode(raw.mother.lang) ? raw.mother.lang : 'en');
+    if (overrideLang && isLangCode(overrideLang) && overrideLang !== raw.mother.lang) {
+      raw.mother.lang = motherLang;
+      void stores().mothers.update(motherId, { lang: motherLang }).catch(() => {});
+    }
+    const b = toBundle(raw);
+    if (b.asha?.name) {
+      b.asha = { ...b.asha, name: (await trForMother(b.asha.name, motherLang)) ?? b.asha.name };
+    }
+    if (b.plan.hospital?.value) {
+      b.plan.hospital = { ...b.plan.hospital, value: await trForMother(b.plan.hospital.value, motherLang) };
+    }
+    if (b.contacts[0]?.name) {
+      const first = b.contacts[0];
+      b.contacts = [
+        { ...first, name: (await trForMother(first.name, motherLang)) ?? first.name },
+        ...b.contacts.slice(1),
+      ];
+    }
+    return b;
+  }
+
+  r.get('/home', {
+    preHandler: authenticate, config: limit(60),
+    schema: { querystring: z.object({ lang: z.string().optional() }) },
+  }, async (req) => bundle((await mine(req)).id, req.query.lang));
 
   r.post(
     '/checkups/:id/done',

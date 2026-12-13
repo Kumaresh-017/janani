@@ -7,6 +7,7 @@ import { api, ApiError } from '@/lib/api';
 import { logger } from '@/lib/log';
 import { flush, pending } from '@/lib/outbox';
 import { prefs, type ActiveSos } from '@/lib/prefs';
+import { useLang } from '@/lib/session';
 
 /**
  * Home's data: the saved bundle at once (works in airplane mode), then a fresh one from the
@@ -14,6 +15,7 @@ import { prefs, type ActiveSos } from '@/lib/prefs';
  * stay right on a day with no internet.
  */
 export function useHome() {
+  const lang = useLang();
   const [bundle, setBundle] = useState<HomeBundle | null>(() => prefs.cachedHome());
   const [offline, setOffline] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -30,7 +32,7 @@ export function useHome() {
     setLoading(true);
     setToday(todayIso());
     try {
-      accept(await api.home());
+      accept(await api.home(lang));
       // Online again: send what waited (an SOS started with no internet), then check the SOS banner.
       if (pending().length) await flush().catch(() => 0);
       const local = prefs.activeSos();
@@ -46,7 +48,7 @@ export function useHome() {
       setActiveSos(prefs.activeSos());
       setLoading(false);
     }
-  }, [accept]);
+  }, [accept, lang]);
 
   useEffect(() => { void reload(); }, [reload]);
   // Coming back to the app (next morning, after a call): refresh.

@@ -38,7 +38,7 @@ function client(token: string) {
 
 async function main() {
   const mom = client(await login(need('DEMO_MOTHER_PHONE')));
-  const asha = client(await login(need('DEMO_ASHA_PHONE_TN')));
+  const asha = client(await login(need('DEMO_ASHA_PHONE')));
 
   console.log('SOS');
   const id = randomUUID();

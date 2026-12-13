@@ -130,4 +130,25 @@ describe('Home in other states', () => {
     expect(m.find((x) => x.scheme.id === 'pmmvy')?.status).toBe('maybe');
     expect(m.find((x) => x.scheme.id === 'jsy_hps')?.status).toBe('maybe');
   });
+  it('Karnataka (Kavya, first pregnancy, BPL): Prasooti Araike, Mathrupoorna, Madilu Kit, PMMVY, JSSK', () => {
+    const b = lakshmi({
+      state: 'KA',
+      lang: 'kn',
+      facts: { age: 23, gravida: 1, liveChildren: 0, bpl: true, welfareCategory: true, govtEmployee: false },
+    });
+    const ids = moneyFor(b, today).map((m) => m.scheme.id);
+    expect(ids).toEqual(expect.arrayContaining(['jssk', 'pmmvy', 'ka_prasooti_araike', 'ka_mathrupoorna', 'ka_madilu_kit']));
+    expect(ids).not.toContain('tn_mrmbs');
+    expect(ids).not.toContain('mp_shramik_prasuti');
+  });
+  it('Madhya Pradesh (Rekha, first pregnancy, Sambal/welfare): Shramik Seva Prasuti Sahayata, PMMVY, JSY LPS, JSSK', () => {
+    const b = lakshmi({
+      state: 'MP',
+      lang: 'hi',
+      facts: { age: 22, gravida: 1, liveChildren: 0, welfareCategory: true, govtEmployee: false },
+    });
+    const ids = moneyFor(b, today).map((m) => m.scheme.id);
+    expect(ids).toEqual(expect.arrayContaining(['jssk', 'jsy_lps', 'pmmvy', 'mp_shramik_prasuti']));
+    expect(ids).not.toContain('ka_prasooti_araike');
+  });
 });

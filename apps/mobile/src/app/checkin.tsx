@@ -8,7 +8,7 @@ import { api } from '@/lib/api';
 import { prefs } from '@/lib/prefs';
 import { useLang } from '@/lib/session';
 import { BigButton, lineText, Tile, Tiles } from '@/ui/kit';
-import { say, sayLines, stopSpeaking } from '@/voice/player';
+import { sayLines, stopSpeaking } from '@/voice/player';
 
 type Step = 'mood' | 'phone' | 'bye';
 

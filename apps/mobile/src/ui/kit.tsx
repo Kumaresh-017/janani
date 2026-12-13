@@ -80,19 +80,21 @@ export function Prompt({ text, mood = 'speaking', onReplay, small }: { text: str
 }
 
 /** A big answer tile: picture, label. `active` while its label is being read out. */
-export function Tile({ label, icon, sub, onPress, active, selected, tone = 'plain', testID, lines = 2 }: {
+export function Tile({ label, icon, sub, onPress, active, selected, disabled, tone = 'plain', testID, lines = 2 }: {
   label: string; icon?: ReactNode | string; sub?: string; onPress: () => void; active?: boolean; selected?: boolean;
-  tone?: 'plain' | 'yes' | 'no' | 'danger'; testID?: string; lines?: number;
+  disabled?: boolean; tone?: 'plain' | 'yes' | 'no' | 'danger'; testID?: string; lines?: number;
 }) {
   const font = scriptFontStyle(useLang());
   return (
     <Pressable
       onPress={onPress}
+      disabled={disabled}
       testID={testID}
       accessibilityRole="button"
       accessibilityLabel={label}
+      accessibilityState={{ disabled: Boolean(disabled) }}
       style={({ pressed }) => [s.tile, tone === 'yes' && s.tileYes, tone === 'no' && s.tileNo, tone === 'danger' && s.tileDanger,
-        selected && s.tileSelected, active && s.tileActive, pressed && s.pressed]}
+        selected && s.tileSelected, active && s.tileActive, !active && disabled && { opacity: 0.72 }, pressed && s.pressed]}
     >
       {typeof icon === 'string' ? <Text style={s.tileIcon}>{icon}</Text> : icon}
       <Text style={[s.tileLabel, font]} numberOfLines={lines}>{label}</Text>

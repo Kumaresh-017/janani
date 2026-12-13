@@ -1,0 +1,47 @@
+[
+  {
+    "id": "mp_shramik_prasuti",
+    "level": "state",
+    "state": "MP",
+    "kind": "cash",
+    "priority": 14,
+    "amount": 16000,
+    "name": {
+      "en": "Mukhyamantri Shramik Seva Prasuti Sahayata Yojana",
+      "kn": "ಮುಖ್ಯಮಂತ್ರಿ ಶ್ರಮಿಕ್ ಸೇವಾ ಪ್ರಸೂತಿ ಸಹಾಯತಾ ಯೋಜನೆ",
+      "ta": "முதலமைச்சர் தொழிலாளர் மகப்பேறு உதவித் திட்டம்",
+      "hi": "मुख्यमंत्री श्रमिक सेवा प्रसूति सहायता योजना",
+      "mr": "मुख्यमंत्री श्रमिक सेवा प्रसूती सहाय्य योजना"
+    },
+    "benefit": "Madhya Pradesh Mukhyamantri Shramik Seva Prasuti Sahayata Yojana: ₹16,000 total (₹4,000 during pregnancy + ₹12,000 after delivery in a government hospital) for registered unorganised workers holding a Sambal card, for up to two children.",
+    "say": {
+      "en": "Madhya Pradesh gives sixteen thousand rupees — four thousand during pregnancy and twelve thousand after government hospital delivery — if you or your family are registered as unorganised workers with a Sambal card, for up to two children.",
+      "kn": "ಸಂಬಲ್ ಕಾರ್ಡ್ ಇರುವ ಅಸಂಘಟಿತ ಕಾರ್ಮಿಕ ಮಹಿಳೆಯರಿಗೆ ಮಧ್ಯಪ್ರದೇಶ ಸರ್ಕಾರ ₹16,000 ಕೊಡುತ್ತದೆ: ಗರ್ಭಾವಸ್ಥೆಯಲ್ಲಿ ₹4,000 ಮತ್ತು ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆಯಲ್ಲಿ ಹೆರಿಗೆಯ ನಂತರ ₹12,000, ಎರಡು ಮಕ್ಕಳವರೆಗೆ.",
+      "ta": "சம்பல் அட்டை வைத்திருக்கும் அமைப்புசாரா தொழிலாளர் பெண்களுக்கு மத்தியப் பிரதேச அரசு ₹16,000 தருகிறது: கர்ப்ப காலத்தில் ₹4,000, அரசு மருத்துவமனை பிரசவத்திற்குப் பிறகு ₹12,000, இரண்டு குழந்தைகள் வரை.",
+      "hi": "जिन महिलाओं के पास संबल कार्ड है (असंगठित श्रमिक पंजीकरण), उन्हें मध्य प्रदेश सरकार कुल ₹16,000 देती है: गर्भावस्था में ₹4,000 और सरकारी अस्पताल में डिलीवरी के बाद ₹12,000। यह दो बच्चों तक मिलती है।",
+      "mr": "संबल कार्ड असलेल्या असंघटित कामगार महिलांना मध्य प्रदेश सरकार एकूण ₹16,000 देते: गरोदरपणात ₹4,000 आणि सरकारी रुग्णालयात बाळंतपणानंतर ₹12,000, दोन मुलांपर्यंत."
+    },
+    "next": {
+      "en": "Ask your ASHA to check whether you or your husband have a Sambal card, and keep your Aadhaar, bank passbook and MCP card ready.",
+      "kn": "ನಿಮ್ಮ ಅಥವಾ ನಿಮ್ಮ ಪತಿಯ ಬಳಿ ಸಂಬಲ್ ಕಾರ್ಡ್ ಇದೆಯೇ ಎಂದು ನಿಮ್ಮ ಆಶಾ ಕಾರ್ಯಕರ್ತೆಯನ್ನು ಕೇಳಿ, ಮತ್ತು ಆಧಾರ್, ಬ್ಯಾಂಕ್ ಖಾತೆ, MCP ಕಾರ್ಡ್ ಸಿದ್ಧವಾಗಿಡಿ.",
+      "ta": "உங்களிடமோ உங்கள் கணவரிடமோ சம்பல் அட்டை உள்ளதா என்று உங்கள் ஆஷாவிடம் சரிபாருங்கள்; ஆதார், வங்கிக் கணக்கு, MCP அட்டையைத் தயாராக வைத்திருங்கள்.",
+      "hi": "अपनी आशा दीदी से संबल कार्ड की जाँच करवाइए, और आधार, बैंक खाता व MCP कार्ड तैयार रखिए।",
+      "mr": "तुमच्या किंवा तुमच्या पतीकडे संबल कार्ड आहे का ते आशाताईंकडून तपासून घ्या, आणि आधार, बँक खाते व MCP कार्ड तयार ठेवा."
+    },
+    "rules": {
+      "all": [
+        { "fact": "liveChildren", "op": "lte", "value": 1 },
+        { "fact": "welfareCategory", "op": "eq", "value": true }
+      ]
+    },
+    "documents": ["aadhaar", "bank_passbook", "mcp_card", "rch_number", "ration_card"],
+    "office": "phc",
+    "steps": [
+      "Confirm Sambal card (unorganised worker registration) with your ASHA or Anganwadi",
+      "Complete antenatal check-ups and deliver at a government hospital",
+      "Submit Aadhaar, Aadhaar-linked bank account, MCP card, RCH ID and Sambal card for both instalments"
+    ],
+    "source": { "url": "https://sambal.mp.gov.in/", "checked": "2026-12-13" },
+    "review": "Confirm current Sambal portal eligibility criteria and instalment amounts before demo."
+  }
+]

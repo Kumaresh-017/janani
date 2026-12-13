@@ -1,14 +1,65 @@
 import Anthropic from '@anthropic-ai/sdk';
-import { LANGS, type LangCode } from '@janani/shared';
+import {
+  LANGS, normalizeGravida, normalizeRchNumber, normalizeVisitPhone,
+  type AshaVisitExtracted, type LangCode,
+} from '@janani/shared';
 
 export type AskResult = {
   /** A reviewed FAQ id (faq.<cat>.<name>) whose pre-recorded answer the app plays, or null. */
   faq: string | null;
   /** True when it is about a symptom, an illness or a medicine: her ASHA is told. */
   escalate: boolean;
-  category: 'faq' | 'symptom' | 'medicine' | 'schedule' | 'tell_asha' | 'unknown';
+  category: 'faq' | 'scheme' | 'symptom' | 'medicine' | 'schedule' | 'tell_asha' | 'unknown';
   /** For "tell my ASHA …": the message, in English. */
   message?: string;
+};
+
+export type SchemeChatTurn = {
+  role: 'mother' | 'janani';
+  text: string;
+};
+
+export type SchemeChatProfile = {
+  name: string | null;
+  state: string | null;
+  verified: boolean;
+  rchNumber: string | null;
+  gravida: number | null;
+  liveChildren: number | null;
+  month: number | null;
+  ashaName: string | null;
+  nearbyHospital: string | null;
+};
+
+export type SchemeChatEligibility = {
+  id: string;
+  name: string;
+  status: 'eligible' | 'maybe';
+  amount?: number;
+  benefit: string;
+  documents: string[];
+};
+
+export type SchemeChatInput = {
+  lang: LangCode;
+  question: string;
+  history: SchemeChatTurn[];
+  scriptDoc: string;
+  profile: SchemeChatProfile;
+  schemes: SchemeChatEligibility[];
+};
+
+export type SchemeChatResult = {
+  /** Janani's warm, spoken-style response in the mother's selected language. */
+  reply: string;
+  /** True when the mother asked Janani to apply or asked for ASHA help checking documents/applying. */
+  handoffToAsha: boolean;
+  /** Short plain-English note + document checklist for her ASHA (translated to ASHA's language before sending). */
+  ashaSummary?: string;
+  /** True when the mother says goodbye/thanks and the conversation is wrapping up. */
+  closing?: boolean;
+  /** True if the mother unexpectedly raised a symptom, illness, or medicine question mid-chat. */
+  escalate?: boolean;
 };
 
 export type OnboardingExtract = {
@@ -22,18 +73,31 @@ export type OnboardingExtract = {
 
 export interface Claude {
   ask(question: string, ctx: { faqs: { id: string; q: string }[]; month: number | null; nextCheckup: string | null }): Promise<AskResult>;
+  /** Answer a mother's multi-turn enquiry about government maternity schemes using the saved script and her profile. */
+  answerScheme(input: SchemeChatInput): Promise<SchemeChatResult>;
   summarize(notes: string[]): Promise<string>;
   /** Pull the name and how many months pregnant from an onboarding voice transcript. Never guesses. */
   extractOnboarding(transcript: string): Promise<OnboardingExtract>;
+  /** Pull ASHA first-visit verification fields (or partial follow-up / correction patches) from a voice transcript. */
+  extractAshaVisit(
+    transcript: string,
+    opts?: { lang?: LangCode; existing?: Partial<AshaVisitExtracted>; mode?: 'initial' | 'followup' | 'correction' },
+  ): Promise<Partial<AshaVisitExtracted>>;
   /** Translate a short spoken message between two Indian languages in everyday spoken register. */
   translate(text: string, from: LangCode, to: LangCode): Promise<string>;
 }
 
 const SYSTEM = `You route questions from a pregnant woman in rural India to pre-approved answers.
 You NEVER write medical advice yourself. Pick the single FAQ whose question matches hers, if one clearly does.
-category: symptom (any pain, bleeding, fever, swelling, illness she has now), medicine (any drug or dose),
-schedule (when is my check-up), tell_asha (she wants a message passed to her ASHA; put it in "message"), faq, unknown.
-escalate=true for symptom, medicine and unknown health worries.`;
+category:
+- scheme: any question about government schemes, maternity money/cash benefits, PMMVY (Modi scheme / Matru Vandana), JSY (Janani Suraksha), JSSK (free delivery/ambulance/hospital fees), state schemes (Muthulakshmi Reddy, Prasooti Araike, Mathrupoorna, Madilu Kit, Sambal / Shramik Seva, construction worker maternity aid), required documents for schemes, or asking Janani to apply for schemes.
+- symptom: any pain, bleeding, fever, swelling, illness she has now.
+- medicine: any drug or dose.
+- schedule: when is my check-up.
+- tell_asha: she wants a general message passed to her ASHA (not a scheme application); put it in "message".
+- faq: matches one of the listed FAQs.
+- unknown: anything else.
+escalate=true for symptom, medicine and unknown health worries. For scheme, set faq=null and escalate=false.`;
 
 const TOOL = {
   name: 'route',
@@ -43,10 +107,45 @@ const TOOL = {
     properties: {
       faq: { type: ['string', 'null'], description: 'FAQ id from the list, or null' },
       escalate: { type: 'boolean' },
-      category: { type: 'string', enum: ['faq', 'symptom', 'medicine', 'schedule', 'tell_asha', 'unknown'] },
+      category: { type: 'string', enum: ['faq', 'scheme', 'symptom', 'medicine', 'schedule', 'tell_asha', 'unknown'] },
       message: { type: 'string' },
     },
     required: ['faq', 'escalate', 'category'],
+  },
+};
+
+const SCHEME_SYSTEM_INSTRUCTIONS = `You are Janani, a warm, supportive voice assistant for pregnant women in rural India.
+Below is the official "Janani – Government Schemes Chat Script" reference document saved in this project. Read and follow its tone, structure, accuracy, state-specific details, and safety boundaries carefully before answering the mother's query.
+
+STRICT RULES:
+1. Respond ONLY in the mother's selected language (spoken, everyday, warm register — suitable to be read aloud by TTS). Keep replies concise and easy to follow when heard aloud (short sentences, bullet points only where helpful like the script).
+2. NEVER promise that money will definitely be paid. Always make clear that her ASHA worker or Anganwadi confirms eligibility and helps apply.
+3. NEVER invent profile details.
+   - If the mother is ASHA-verified and her profile has her name, RCH number, pregnancy number (gravida), nearby hospital, or ASHA name, use those real values naturally (just like the reference script).
+   - If she is NOT yet verified or a field (like RCH number, pregnancy number, or hospital) is null/missing, NEVER fabricate it. Instead, explain the general schemes for her state and warmly ask (e.g., whether this is her first or second pregnancy) when needed.
+4. Ground every scheme name, benefit amount, instalment split, and required document in the reference script below and the deterministic eligibility list provided for her state.
+   - For Tamil Nadu (TN), remember PMMVY is integrated with Dr. Muthulakshmi Reddy Maternity Benefit Scheme (₹18,000 total — not extra on top).
+   - For Madhya Pradesh (MP), remember the ₹16,000 Mukhyamantri Shramik Seva Prasuti Sahayata Yojana is only for registered unorganised workers with a Sambal card; if she doesn't know whether she has one, reassure her that her ASHA will check.
+   - Always reassure her that government hospital delivery (medicines, tests, food, blood, C-section, 108 ambulance) is free under JSSK when asked about hospital costs.
+5. ASHA handoff: If the mother asks you to apply for her, or asks for help applying/checking her documents:
+   - Tell her clearly that you cannot apply directly, that you have let her ASHA (by name if known) know she needs help with maternity schemes and document verification, and that she can also ask at her nearest Anganwadi centre.
+   - Set handoffToAsha=true and provide a short plain-English ashaSummary listing her name (if known) and the exact documents to verify (e.g. "Lakshmi: Asked about maternity schemes. Help check documents: Aadhaar, linked bank account, MCP card.").
+6. Closing: If the mother says she has no more questions / thanks / goodbye, give a warm closing (like the script) and set closing=true.
+7. Medical safety: NEVER give medical advice or prescribe medicine. If she suddenly mentions a symptom, pain, illness, or medicine question, set escalate=true and tell her to contact her ASHA or doctor right away.`;
+
+const SCHEME_TOOL = {
+  name: 'respond_scheme',
+  description: 'Return Janani\'s spoken reply in the mother\'s language and any ASHA handoff or closing flags.',
+  input_schema: {
+    type: 'object' as const,
+    properties: {
+      reply: { type: 'string', description: 'Janani\'s warm spoken reply in the mother\'s selected language' },
+      handoffToAsha: { type: 'boolean', description: 'True when the mother asked to apply or needs ASHA help checking documents/applying' },
+      ashaSummary: { type: 'string', description: 'Short plain-English summary + document checklist for her ASHA when handoffToAsha is true' },
+      closing: { type: 'boolean', description: 'True when the mother said goodbye/thanks and the chat is ending' },
+      escalate: { type: 'boolean', description: 'True only if she raised a symptom, illness, or medicine concern' },
+    },
+    required: ['reply', 'handoffToAsha'],
   },
 };
 
@@ -67,6 +166,30 @@ const EXTRACT_TOOL = {
       phone: { type: ['string', 'null'], description: '10-digit phone number (digits only, no +91), or null' },
     },
     required: ['name', 'months', 'phone'],
+  },
+};
+
+const VISIT_EXTRACT_SYSTEM = `You extract structured first-visit verification details from an English-translated transcript spoken by an ASHA worker in India.
+Extract each field strictly from the transcript using these tag cues. Return null for any field NOT clearly stated. NEVER guess or invent values.
+Fields (in order):
+- rchNumber: Preceded by the tag "RCH" (e.g. "RCH", "RCH ID", "RCH number"). Return ASCII digits 0-9 only (convert spoken number words to digits; strip spaces/dashes), or null.
+- emergencyContactPhone: Preceded by the tag "Phone" (e.g. "Phone", "Phone number", "Emergency phone", "Contact number"). Return 10 ASCII digits only (strip +91, leading 0, spaces, dashes; convert spoken number words to digits), or null.
+- nearbyHospital: Any hospital, PHC, CHC, GH, clinic, or medical centre name mentioned in the transcript (may or may not be preceded by "Hospital" / "Nearby hospital"), or null.
+- gravida: Whole integer >= 1 for the pregnancy number (e.g. "first pregnancy" / "1st" / "pregnancy 1" -> 1, "second" -> 2, "third" -> 3), or null.
+In followup or correction mode, ONLY populate fields explicitly spoken or corrected in the new transcript; return null for unchanged fields.`;
+
+const VISIT_EXTRACT_TOOL = {
+  name: 'extract_asha_visit',
+  description: 'Return the 4 ASHA first-visit verification fields extracted from the English-translated transcript, or null for each not spoken.',
+  input_schema: {
+    type: 'object' as const,
+    properties: {
+      rchNumber: { type: ['string', 'null'], description: 'RCH number preceded by "RCH" tag, ASCII digits 0-9 only, or null' },
+      emergencyContactPhone: { type: ['string', 'null'], description: '10-digit phone number preceded by "Phone" tag (digits only), or null' },
+      nearbyHospital: { type: ['string', 'null'], description: 'Any nearby hospital / PHC / CHC / GH / clinic name mentioned, or null' },
+      gravida: { type: ['integer', 'null'], description: 'Pregnancy number integer >= 1 (1 for first pregnancy), or null' },
+    },
+    required: ['rchNumber', 'emergencyContactPhone', 'nearbyHospital', 'gravida'],
   },
 };
 
@@ -92,6 +215,66 @@ export function makeClaude(apiKey: string, model: string): Claude | null {
       const category = raw.category ?? 'unknown';
       return { faq, escalate: !!raw.escalate || category === 'symptom' || category === 'medicine', category, message: raw.message };
     },
+    async answerScheme(input) {
+      const langMeta = LANGS[input.lang];
+      const profileBlock = [
+        `Target response language: ${langMeta.english} (${langMeta.native}, code: ${input.lang})`,
+        `Mother profile:`,
+        `- Name: ${input.profile.name ?? 'unknown'}`,
+        `- State: ${input.profile.state ?? 'unknown (infer from language: ta=TN, kn=KA, mr=MH, hi=MP)'}`,
+        `- ASHA verified: ${input.profile.verified ? 'yes' : 'no (do NOT invent an RCH number)'}`,
+        `- RCH number: ${input.profile.rchNumber ?? 'not recorded yet'}`,
+        `- Pregnancy number (gravida): ${input.profile.gravida ?? 'unknown'}`,
+        `- Living children: ${input.profile.liveChildren ?? 'unknown'}`,
+        `- Months pregnant: ${input.profile.month ?? 'unknown'}`,
+        `- Assigned ASHA: ${input.profile.ashaName ?? 'unknown'}`,
+        `- Nearby hospital: ${input.profile.nearbyHospital ?? 'not recorded yet'}`,
+        ``,
+        `Deterministic eligible/possible schemes for her state:`,
+        ...input.schemes.map(
+          (s) =>
+            `- [${s.status}] ${s.name}${s.amount ? ` (up to ₹${s.amount})` : ''}: ${s.benefit} | Docs: ${s.documents.join(', ')}`,
+        ),
+      ].join('\n');
+
+      const messages: Anthropic.MessageParam[] = [
+        ...input.history.slice(-16).map((t) => ({
+          role: (t.role === 'mother' ? 'user' : 'assistant') as 'user' | 'assistant',
+          content: t.text,
+        })),
+        { role: 'user', content: input.question },
+      ];
+
+      const res = await client.messages.create({
+        model,
+        max_tokens: 800,
+        system: [
+          {
+            type: 'text',
+            text: `${SCHEME_SYSTEM_INSTRUCTIONS}\n\n<government_schemes_chat_script>\n${input.scriptDoc}\n</government_schemes_chat_script>`,
+            cache_control: { type: 'ephemeral' },
+          },
+          {
+            type: 'text',
+            text: profileBlock,
+          },
+        ],
+        tools: [SCHEME_TOOL],
+        tool_choice: { type: 'tool', name: 'respond_scheme' },
+        messages,
+      });
+
+      const block = res.content.find((b) => b.type === 'tool_use');
+      const raw = (block && block.type === 'tool_use' ? block.input : {}) as Partial<SchemeChatResult>;
+      const reply = typeof raw.reply === 'string' && raw.reply.trim() ? raw.reply.trim() : '';
+      return {
+        reply,
+        handoffToAsha: !!raw.handoffToAsha,
+        ashaSummary: typeof raw.ashaSummary === 'string' && raw.ashaSummary.trim() ? raw.ashaSummary.trim().slice(0, 400) : undefined,
+        closing: !!raw.closing,
+        escalate: !!raw.escalate,
+      };
+    },
     async extractOnboarding(transcript) {
       const res = await client.messages.create({
         model,
@@ -109,6 +292,46 @@ export function makeClaude(apiKey: string, model: string): Claude | null {
       const trimmedPhone = rawPhone.length === 12 && rawPhone.startsWith('91') ? rawPhone.slice(2) : rawPhone.length === 11 && rawPhone.startsWith('0') ? rawPhone.slice(1) : rawPhone;
       const phone = /^\d{10}$/.test(trimmedPhone) ? trimmedPhone : null;
       return { name, months, phone };
+    },
+    async extractAshaVisit(transcript, opts) {
+      const mode = opts?.mode ?? 'initial';
+      const contextLines: string[] = [];
+      if (opts?.lang) contextLines.push(`Language: ${LANGS[opts.lang].english}`);
+      contextLines.push(`Mode: ${mode}`);
+      if (opts?.existing && (mode === 'followup' || mode === 'correction')) {
+        contextLines.push(`Already captured: ${JSON.stringify(opts.existing)}`);
+      }
+      const res = await client.messages.create({
+        model,
+        max_tokens: 250,
+        system: VISIT_EXTRACT_SYSTEM,
+        tools: [VISIT_EXTRACT_TOOL],
+        tool_choice: { type: 'tool', name: 'extract_asha_visit' },
+        messages: [{ role: 'user', content: `${contextLines.join('\n')}\n<transcript>${transcript}</transcript>` }],
+      });
+      const block = res.content.find((b) => b.type === 'tool_use');
+      const raw = (block && block.type === 'tool_use' ? block.input : {}) as {
+        rchNumber?: unknown;
+        emergencyContactName?: unknown;
+        emergencyContactPhone?: unknown;
+        nearbyHospital?: unknown;
+        gravida?: unknown;
+      };
+      const rchNumber = typeof raw.rchNumber === 'string' ? normalizeRchNumber(raw.rchNumber) : null;
+      const emergencyContactName =
+        typeof raw.emergencyContactName === 'string' && raw.emergencyContactName.trim()
+          ? raw.emergencyContactName.trim().slice(0, 80)
+          : null;
+      const emergencyContactPhone =
+        typeof raw.emergencyContactPhone === 'string'
+          ? (normalizeVisitPhone(raw.emergencyContactPhone)?.tenDigits ?? null)
+          : null;
+      const nearbyHospital =
+        typeof raw.nearbyHospital === 'string' && raw.nearbyHospital.trim()
+          ? raw.nearbyHospital.trim().slice(0, 120)
+          : null;
+      const gravida = normalizeGravida(raw.gravida);
+      return { rchNumber, emergencyContactName, emergencyContactPhone, nearbyHospital, gravida };
     },
     async summarize(notes) {
       const res = await client.messages.create({

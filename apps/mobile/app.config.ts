@@ -1,6 +1,7 @@
 /// <reference types="node" />
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { AndroidConfig, withAndroidManifest } from 'expo/config-plugins';
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 
 /**
@@ -15,8 +16,10 @@ const googleServicesPath = process.env.GOOGLE_SERVICES_JSON || '../../credential
 // Only wire Firebase in once the file exists, so builds work before Firebase is set up.
 const googleServicesFile = existsSync(resolve(__dirname, googleServicesPath)) ? googleServicesPath : undefined;
 
-export default ({ config }: ConfigContext): ExpoConfig => ({
-  ...config,
+export default ({ config }: ConfigContext): ExpoConfig =>
+  withAndroidManifest(
+    {
+      ...config,
   name: 'Janani',
   slug: 'janani',
   owner: 'kumaresh2001s-team',
@@ -35,6 +38,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       NSContactsUsageDescription: 'Pick the person Janani should call if you need help.',
       NSCameraUsageDescription: 'Take a photo of your MCP card or reports to share with your ASHA.',
       NSPhotoLibraryUsageDescription: 'Choose a photo of your MCP card or reports to share with your ASHA.',
+      NSAppTransportSecurity: {
+        NSAllowsLocalNetworking: true,
+      },
     },
   },
   android: {
@@ -74,4 +80,10 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     variant,
     eas: { projectId: EAS_PROJECT_ID },
   },
-});
+    },
+    (mod) => {
+      const app = AndroidConfig.Manifest.getMainApplicationOrThrow(mod.modResults);
+      app.$['android:usesCleartextTraffic'] = 'true';
+      return mod;
+    },
+  );

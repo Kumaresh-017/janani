@@ -1,12 +1,13 @@
-import { colors, isLangCode, LANGS, normalizePhone, parseMonths, parseName, phoneForReadback, REVIEWED_LANGS, space, type LangCode } from '@janani/shared';
+import { colors, isLangCode, LANGS, parseMonths, parseName, phoneForReadback, REVIEWED_LANGS, space, t, type LangCode } from '@janani/shared';
 import * as Location from 'expo-location';
 import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Alert, StyleSheet, Text, View } from 'react-native';
 
-import { a, Chip } from '@/asha/ui';
+import { a, Chip, goToAshaHome } from '@/asha/ui';
 import { api, ApiError } from '@/lib/api';
 import { logger } from '@/lib/log';
+import { useLang } from '@/lib/session';
 import { BigButton, Field, MicButton, Screen } from '@/ui/kit';
 import { useVoiceRecorder } from '@/voice/recorder';
 
@@ -53,6 +54,7 @@ const COUNT_FROM = 25; // guardrail 3: countdown shown to the ASHA
  * server. The classic typed form stays as a secondary fallback.
  */
 export default function AddMother() {
+  const uiLang = useLang();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState(''); // 10 digits
   const [village, setVillage] = useState('');
@@ -125,10 +127,8 @@ export default function AddMother() {
 
   const startMic = (field: Field | null) => { setFilling(field); void rec.start(); };
 
-  const goBack = () => { if (router.canGoBack()) router.back(); else router.replace('/asha'); };
-
   return (
-    <Screen onBack={goBack} backLabel="Cancel" footer={<BigButton label="Add and send invite" disabled={!valid} busy={busy} onPress={() => void save()} />}>
+    <Screen onBack={goToAshaHome} backLabel={t('asha.dash.back', undefined, uiLang)} footer={<BigButton label="Add and send invite" disabled={!valid} busy={busy} onPress={() => void save()} />}>
       <Text style={x.title}>Add mother</Text>
 
       {!manual ? (

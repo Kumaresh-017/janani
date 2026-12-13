@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { LANGS, LINE_FILES, type LangCode, type LineEntry, type LineGroup } from '@janani/shared';
+import { ElevenLabsClient } from '../../apps/api/src/services/elevenlabs';
 import { parseSpeakerMap, SarvamClient } from '../../apps/api/src/services/sarvam';
 import { env } from './db';
 
@@ -95,6 +96,22 @@ export function csvObjects(text: string): Record<string, string>[] {
 }
 
 // ── Sarvam ──
+
+/** Prefer ElevenLabs when configured (ELEVENLABS_API_KEY), falling back to Sarvam. */
+export function ttsFromEnv(opts: { requireKey?: boolean } = {}): ElevenLabsClient | SarvamClient {
+  const elKey = env('ELEVENLABS_API_KEY');
+  if (elKey || !env('SARVAM_API_KEY')) {
+    return new ElevenLabsClient({
+      apiKey: elKey || env('ELEVENLABS_API_KEY', { required: opts.requireKey ?? true }),
+      sttModel: env('ELEVENLABS_STT_MODEL') || 'scribe_v2',
+      ttsModel: env('ELEVENLABS_TTS_MODEL') || 'eleven_flash_v2_5',
+      voiceId: env('ELEVENLABS_VOICE_ID') || 'EXAVITQu4vr4xnSDxMaL',
+      voiceByLang: parseSpeakerMap(env('ELEVENLABS_VOICE_BY_LANG').split(',').map((s) => s.trim()).filter(Boolean)),
+      retryDelayMs: 2000,
+    });
+  }
+  return sarvamFromEnv(opts);
+}
 
 /** A dry run needs the models and voices but no key (calls would fail with not_configured). */
 export function sarvamFromEnv(opts: { requireKey?: boolean } = {}): SarvamClient {

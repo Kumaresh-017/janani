@@ -50,7 +50,7 @@ export function isReviewed(lang: LangCode): lang is ReviewedLang {
 
 /** Language whose health content and pre-generated audio she gets. */
 export function contentLang(lang: LangCode): ReviewedLang {
-  return isReviewed(lang) ? lang : LANGS[lang].contentFallback;
+  return lang;
 }
 
 /** ISO 3166-2:IN state codes used in the app. */

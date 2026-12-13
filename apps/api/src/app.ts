@@ -34,6 +34,7 @@ import { makeSos, supabaseSosStore, type SosEngine, type SosStore } from './serv
 import { makeTwilioCalls, makeTwilioSms, type Calls, type Sms } from './services/twilio.js';
 import { ElevenLabsClient } from './services/elevenlabs.js';
 import { parseSpeakerMap, SarvamClient } from './services/sarvam.js';
+import { createTranslator } from './services/translate.js';
 import { makeTtsCache, supabaseBlobStore, type TtsKeyInput } from './services/ttsCache.js';
 
 /** Everything routes use. Built from config; tests pass fakes. */
@@ -91,6 +92,10 @@ export async function buildApp(config: Config, missing: string[] = [], overrides
   const db = adminClient(config);
   const claude = overrides.claude !== undefined ? overrides.claude : makeClaude(config.ANTHROPIC_API_KEY, config.ANTHROPIC_MODEL);
   const useSarvamFallback = !config.ELEVENLABS_API_KEY && !!config.SARVAM_API_KEY;
+  const googleTranslator = createTranslator({
+    googleApiKey: config.GOOGLE_TRANSLATE_API_KEY || undefined,
+    claude,
+  });
   const sarvam = overrides.sarvam ?? (useSarvamFallback
     ? new SarvamClient({
         apiKey: config.SARVAM_API_KEY,
@@ -106,7 +111,7 @@ export async function buildApp(config: Config, missing: string[] = [], overrides
         ttsModel: config.ELEVENLABS_TTS_MODEL,
         voiceId: config.ELEVENLABS_VOICE_ID,
         voiceByLang: parseSpeakerMap(config.ELEVENLABS_VOICE_BY_LANG),
-        translateFn: claude ? (t, f, to) => claude.translate(t, f, to) : undefined,
+        translateFn: (t, f, to) => googleTranslator(t, f, to),
       }));
   const deps: Deps = {
     authenticate: overrides.authenticate ?? makeAuthenticator(

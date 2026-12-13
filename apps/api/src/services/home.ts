@@ -1,5 +1,6 @@
-import type { CheckupKind, HomeBundle, KnownFacts, PaperKind, PlanItem, SchemeRecord } from '@janani/shared';
+import { rchTypeFromGravida, type CheckupKind, type HomeBundle, type KnownFacts, type PaperKind, type PlanItem, type RchType, type SchemeRecord } from '@janani/shared';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { resolveLocalizedVisitValue } from './ashaVisit.js';
 import { km } from './mothers.js';
 
 /** The rows behind Home, as the database holds them. toBundle turns them into GET /home. */
@@ -7,7 +8,8 @@ export type HomeRaw = {
   mother: {
     id: string; name: string | null; village: string | null; district: string | null; state: string | null; lang: string;
     lat: number | null; lng: number | null; edd: string | null; edd_source: HomeBundle['mother']['eddSource'];
-    edd_verified: boolean; shared_phone: boolean; rch_status: HomeBundle['mother']['rchStatus']; delivered_at: string | null;
+    edd_verified: boolean; shared_phone: boolean; status?: 'invited' | 'active' | 'verified';
+    rch_status: HomeBundle['mother']['rchStatus']; rch_number?: string | null; delivered_at: string | null;
     age: number | null; gravida: number | null; live_children: number | null; facts: Record<string, unknown> | null;
     mcp_photo_url: string | null; updated_at: string | null; asha_id: string | null;
   };
@@ -71,7 +73,9 @@ export function toBundle(r: HomeRaw, now: Date = new Date()): HomeBundle {
 
   const plan = Object.fromEntries(PLAN_ITEMS.map((i) => {
     const row = r.plan.find((p) => p.item === i);
-    return [i, { status: row?.status ?? 'missing', value: row?.value ?? null }];
+    const rawVal = row?.value ?? null;
+    const value = i === 'hospital' ? resolveLocalizedVisitValue(m.facts, 'nearbyHospital', m.lang, rawVal) : rawVal;
+    return [i, { status: row?.status ?? 'missing', value }];
   })) as HomeBundle['plan'];
 
   const papers: HomeBundle['papers'] = [];
@@ -80,6 +84,18 @@ export function toBundle(r: HomeRaw, now: Date = new Date()): HomeBundle {
   for (const i of r.insurance) if (i.photo_url) papers.push({ ref: i.photo_url, kind: 'insurance', at: i.created_at, label: i.scheme });
   papers.sort((a, b) => b.at.localeCompare(a.at));
 
+  const rchType: RchType | null =
+    m.facts?.rchType === 'new' || m.facts?.rchType === 'existing'
+      ? m.facts.rchType
+      : m.rch_number && m.gravida != null
+        ? rchTypeFromGravida(m.gravida)
+        : null;
+  const sortedContacts = [...r.contacts].sort((a, b) => a.priority - b.priority).map(({ name, relation, phone }, idx) => ({
+    name: idx === 0 ? (resolveLocalizedVisitValue(m.facts, 'emergencyContactName', m.lang, name) ?? name) : name,
+    relation,
+    phone,
+  }));
+
   const n = r.numbers;
   return {
     v: 1,
@@ -87,7 +103,9 @@ export function toBundle(r: HomeRaw, now: Date = new Date()): HomeBundle {
     mother: {
       id: m.id, name: m.name, village: m.village, district: m.district, state: m.state, lang: m.lang,
       edd: m.edd, eddSource: m.edd_source, eddVerified: m.edd_verified, sharedPhone: m.shared_phone,
-      rchStatus: m.rch_status, deliveredAt: m.delivered_at, facts,
+      status: m.status ?? (m.edd_verified ? 'verified' : 'active'),
+      rchStatus: m.rch_status, rchNumber: m.rch_number ?? null, rchType, gravida: m.gravida,
+      deliveredAt: m.delivered_at, facts,
     },
     asha: r.asha && { id: r.asha.id, name: r.asha.name, phone: r.asha.phone, photoUrl: r.asha.photo_url },
     facility: fac ? { name: fac.name, phone: fac.phone, pmsma: fac.pmsma } : null,
@@ -97,7 +115,7 @@ export function toBundle(r: HomeRaw, now: Date = new Date()): HomeBundle {
     })),
     plan,
     schemes: Object.fromEntries(r.schemes.map((s) => [s.scheme_id, s.status])),
-    contacts: [...r.contacts].sort((a, b) => a.priority - b.priority).map(({ name, relation, phone }) => ({ name, relation, phone })),
+    contacts: sortedContacts,
     papers,
     numbers: n
       ? { ambulance: n.ambulance, emergency: n.emergency, maternalTransport: n.maternal_transport, healthHelpline: n.health_helpline, womenHelpline: n.women_helpline }
@@ -125,7 +143,7 @@ export function supabaseHomeStore(db: SupabaseClient): HomeStore {
   return {
     async raw(motherId) {
       const mother = must(await db.from('mothers').select(
-        'id, name, village, district, state, lang, lat, lng, edd, edd_source, edd_verified, shared_phone, rch_status, delivered_at, ' +
+        'id, name, village, district, state, lang, lat, lng, edd, edd_source, edd_verified, shared_phone, status, rch_status, rch_number, delivered_at, ' +
         'age, gravida, live_children, facts, mcp_photo_url, updated_at, asha_id',
       ).eq('id', motherId).maybeSingle(), 'mother') as HomeRaw['mother'] | null;
       if (!mother) return null;

@@ -1,6 +1,8 @@
 import central from '../../../../content/schemes/central.json';
 import gj from '../../../../content/schemes/GJ.json';
+import ka from '../../../../content/schemes/KA.json';
 import mh from '../../../../content/schemes/MH.json';
+import mp from '../../../../content/schemes/MP.json';
 import tn from '../../../../content/schemes/TN.json';
 import up from '../../../../content/schemes/UP.json';
 import { contentLang, type LangCode } from '../langs';
@@ -11,7 +13,7 @@ import type { Scheme } from './engine';
  * official sources). The engine decides eligibility on the phone, so "Money you can get"
  * works offline.
  */
-export const SCHEMES: readonly Scheme[] = [...central, ...tn, ...gj, ...mh, ...up] as Scheme[];
+export const SCHEMES: readonly Scheme[] = [...central, ...tn, ...ka, ...mp, ...gj, ...mh, ...up] as Scheme[];
 
 export const SCHEME_BY_ID: Readonly<Record<string, Scheme>> = Object.fromEntries(SCHEMES.map((s) => [s.id, s]));
 

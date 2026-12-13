@@ -43,6 +43,8 @@ const schema = z.object({
   ANTHROPIC_API_KEY: z.string().default(''),
   ANTHROPIC_MODEL: z.string().default('claude-opus-5-5'),
 
+  GOOGLE_TRANSLATE_API_KEY: z.string().default(''),
+
   TWILIO_ACCOUNT_SID: z.string().default(''),
   TWILIO_AUTH_TOKEN: z.string().default(''),
   TWILIO_FROM_NUMBER: z.string().default(''),
@@ -83,6 +85,6 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env): { config: C
 
 /** Every secret value, so the logger can scrub them from any message. */
 export function secretValues(c: Config): string[] {
-  return [c.SUPABASE_SERVICE_ROLE_KEY, c.ELEVENLABS_API_KEY, c.SARVAM_API_KEY, c.ANTHROPIC_API_KEY, c.TWILIO_AUTH_TOKEN,
+  return [c.SUPABASE_SERVICE_ROLE_KEY, c.ELEVENLABS_API_KEY, c.SARVAM_API_KEY, c.ANTHROPIC_API_KEY, c.GOOGLE_TRANSLATE_API_KEY, c.TWILIO_AUTH_TOKEN,
     c.EXPO_ACCESS_TOKEN, c.JOBS_SECRET, c.LOC_TOKEN_SECRET].filter((v) => v.length >= 8);
 }

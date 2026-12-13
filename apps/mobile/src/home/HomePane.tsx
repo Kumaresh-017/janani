@@ -1,20 +1,19 @@
 import {
-  colors, DANGER_SIGNS_HOME, rupees, schemeText, space, typography, weekLineId,
-  type HomeBundle, type HomeView, type LangCode, type MoneyItem, type PlanItem, type TimelineItem,
+  colors, DANGER_SIGNS_HOME, gravidaOrdinalLabel, rchTypeFromGravida, rchTypeLabel,
+  resolveAshaVisitLine, rupees, schemeText, space, typography, visitFieldLabel,
+  type HomeBundle, type HomeView, type LangCode, type MoneyItem, type PlanItem,
 } from '@janani/shared';
 import { useState } from 'react';
-import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Pressable, Text, View } from 'react-native';
 
 import { ApiError } from '@/lib/api';
 import { logger } from '@/lib/log';
 import { lineText, Prompt, Tile, Tiles, toast } from '@/ui/kit';
 import { say, sayLines, speakText, stopSpeaking } from '@/voice/player';
 import { planValueText } from './PlanSheet';
-import { Card, Chip, DOC_ICON, nextLine, OFFICE_ICON, p, Section, SmallButton, spokenDate } from './parts';
+import { ashaNotifiedLine, Card, Chip, DOC_ICON, OFFICE_ICON, p, Section, SmallButton } from './parts';
 
 export type HomeActions = {
-  checkupDone: (id: string) => Promise<void>;
   openPlan: (item: PlanItem) => void;
   danger: (sign: string) => void;
 };
@@ -23,7 +22,6 @@ type Scheme = MoneyItem['scheme'];
 
 export function HomePane({ b, v, lang, offline, actions }: { b: HomeBundle; v: HomeView; lang: LangCode; offline: boolean; actions: HomeActions }) {
   const [openScheme, setOpenScheme] = useState<string | null>(null);
-  const [schemeModal, setSchemeModal] = useState<Scheme | null>(null);
   const g = v.gestation;
   const name = b.mother.sharedPhone ? '' : b.mother.name ?? '';
 
@@ -34,14 +32,10 @@ export function HomePane({ b, v, lang, offline, actions }: { b: HomeBundle; v: H
       <Prompt small mood="happy" text={`${lineText('home.hello', lang, { name })}${g ? ` ${lineText('home.month', lang, { month: g.month })}` : ''}`}
         onReplay={() => void sayLines([{ id: 'home.hello', params: { name } }, ...(g ? [{ id: 'home.month', params: { month: g.month } }] : [])], lang)} />
 
-      <BabyCard v={v} lang={lang} />
-      <NextCard b={b} v={v} lang={lang} actions={actions} onScheme={setSchemeModal} />
+      <AshaNotifiedCard b={b} lang={lang} />
 
       <Section id="home.section.plan" lang={lang} />
       <PlanCard v={v} lang={lang} onOpen={actions.openPlan} />
-
-      <Section id="home.section.checkups" lang={lang} />
-      <Timeline items={v.timeline} lang={lang} onDone={actions.checkupDone} />
 
       <Section id="home.section.money" lang={lang} />
       {v.money.map((m) => (
@@ -52,71 +46,100 @@ export function HomePane({ b, v, lang, offline, actions }: { b: HomeBundle; v: H
       <Section id="home.section.danger" lang={lang} />
       <DangerGrid lang={lang} onSign={actions.danger} />
       <View style={{ height: 24 }} />
-
-      <SchemeModal scheme={schemeModal} lang={lang} onClose={() => { stopSpeaking(); setSchemeModal(null); }} />
     </>
   );
 }
 
-/** Full scheme details in a sheet, opened from the "Next" card so they are not stranded below the fold. */
-function SchemeModal({ scheme, lang, onClose }: { scheme: Scheme | null; lang: LangCode; onClose: () => void }) {
-  return (
-    <Modal visible={!!scheme} animationType="slide" onRequestClose={onClose} presentationStyle="pageSheet">
-      <SafeAreaView style={{ flex: 1, backgroundColor: colors.cream }}>
-        <ScrollView contentContainerStyle={{ padding: space.lg, gap: space.md }}>
-          <Pressable onPress={onClose} style={{ alignSelf: 'flex-end' }} hitSlop={12} accessibilityRole="button" accessibilityLabel={lineText('ui.close', lang)}>
-            <Text style={{ fontSize: 28, color: colors.textMuted }}>✕</Text>
-          </Pressable>
-          {scheme ? (
-            <>
-              <Text style={[p.body, { fontWeight: '700' }]}>{scheme.kind === 'service' ? '🆓' : scheme.kind === 'insurance' ? '💳' : '💰'} {schemeText(scheme, 'name', lang)}</Text>
-              <SchemeDetails s={scheme} lang={lang} />
-            </>
-          ) : null}
-        </ScrollView>
-      </SafeAreaView>
-    </Modal>
-  );
-}
+function AshaNotifiedCard({ b, lang }: { b: HomeBundle; lang: LangCode }) {
+  const isVerified = b.mother.status === 'verified';
+  const statusLabel =
+    resolveAshaVisitLine(isVerified ? 'visit.status.verified' : 'visit.status.pending', lang)?.text ??
+    (isVerified ? 'Verified' : 'Pending ASHA visit');
 
-function BabyCard({ v, lang }: { v: HomeView; lang: LangCode }) {
-  const g = v.gestation;
-  if (!g) return null;
-  const id = weekLineId(g.weeks);
-  return (
-    <Card onPress={() => void say(id, lang)}>
-      <Text style={p.section}>👶 {lineText('home.baby.title', lang)}</Text>
-      <Text style={p.body}>{lineText(id, lang)}</Text>
-      {v.approx ? <Chip label={`~ ${lineText('home.approx', lang)}`} tone="warn" /> : null}
-    </Card>
-  );
-}
+  if (isVerified) {
+    const banner =
+      resolveAshaVisitLine('visit.mother.verifiedBanner', lang)?.text ??
+      'Your ASHA has verified your visit and your care plan is now active.';
+    const rchNumber = b.mother.rchNumber ?? null;
+    const gravida = b.mother.gravida ?? (typeof b.mother.facts.gravida === 'number' ? b.mother.facts.gravida : null);
+    const rchType = b.mother.rchType ?? (rchNumber && gravida ? rchTypeFromGravida(gravida) : null);
+    const hospital = b.plan.hospital?.value ?? null;
+    const primaryContact = b.contacts[0] ?? null;
 
-function NextCard({ b, v, lang, actions, onScheme }: {
-  b: HomeBundle; v: HomeView; lang: LangCode; actions: HomeActions; onScheme: (s: Scheme) => void;
-}) {
-  const n = v.next;
-  const line = nextLine(n, b, lang);
-  const scheme = n.kind === 'scheme' ? v.money.find((m) => m.scheme.id === n.step.schemeId)?.scheme : undefined;
-  const hear = async () => {
+    const hear = () => {
+      stopSpeaking();
+      void speakText(banner, lang);
+    };
+
+    return (
+      <Card onPress={hear}>
+        <View style={p.between}>
+          <Text style={p.meta}>{lineText('home.section.asha', lang)}</Text>
+          <Chip label={`✓ ${statusLabel}`} tone="good" />
+        </View>
+        <View style={p.row}>
+          <Text style={p.icon}>👩‍⚕️</Text>
+          <Text style={[p.body, { flex: 1, fontWeight: '600', color: colors.greenText }]}>{banner}</Text>
+        </View>
+
+        {rchNumber || hospital || primaryContact || gravida ? (
+          <View style={{ gap: 6, paddingTop: 4, borderTopWidth: 1, borderTopColor: colors.sand }}>
+            {rchNumber ? (
+              <View style={p.between}>
+                <Text style={p.meta}>{visitFieldLabel('rchNumber', lang)}</Text>
+                <View style={p.row}>
+                  <Text style={[p.body, { fontWeight: '700' }]}>{rchNumber}</Text>
+                  {rchType ? <Chip label={rchTypeLabel(rchType, lang)} tone="good" /> : null}
+                </View>
+              </View>
+            ) : null}
+            {primaryContact ? (
+              <View style={p.between}>
+                <Text style={p.meta}>{visitFieldLabel('emergencyContactPhone', lang)}</Text>
+                <Text style={[p.body, { fontWeight: '600', flex: 1, textAlign: 'right' }]} numberOfLines={1}>
+                  {primaryContact.phone}
+                </Text>
+              </View>
+            ) : null}
+            {hospital ? (
+              <View style={p.between}>
+                <Text style={p.meta}>{visitFieldLabel('nearbyHospital', lang)}</Text>
+                <Text style={[p.body, { fontWeight: '600', flex: 1, textAlign: 'right' }]} numberOfLines={2}>{hospital}</Text>
+              </View>
+            ) : null}
+            {gravida ? (
+              <View style={p.between}>
+                <Text style={p.meta}>{visitFieldLabel('gravida', lang)}</Text>
+                <Text style={[p.body, { fontWeight: '600' }]}>{gravidaOrdinalLabel(gravida, lang)}</Text>
+              </View>
+            ) : null}
+          </View>
+        ) : null}
+
+        <View style={[p.row, { justifyContent: 'flex-end' }]}>
+          <SmallButton icon="🔊" label={lineText('ui.hear', lang)} onPress={hear} />
+        </View>
+      </Card>
+    );
+  }
+
+  const line = ashaNotifiedLine(b);
+  const hear = () => {
     stopSpeaking();
-    await say(line.id, lang, line.params);
-    if (scheme) await speakText(`${schemeText(scheme, 'say', lang)} ${schemeText(scheme, 'next', lang)}`, lang);
+    void say(line.id, lang, line.params);
   };
-  const icon = n.kind === 'checkup' ? (n.overdue ? '⏰' : '🩺') : n.kind === 'plan' ? '🧳' : n.kind === 'scheme' ? '💰' : '🌱';
   return (
-    <Card tone={n.kind === 'checkup' && n.overdue ? 'alert' : 'warm'}>
-      <Text style={p.meta}>{lineText('home.next.title', lang)}</Text>
+    <Card tone="warm" onPress={hear}>
+      <View style={p.between}>
+        <Text style={p.meta}>{lineText('home.section.asha', lang)}</Text>
+        <Chip label={statusLabel} tone="warn" />
+      </View>
       <View style={p.row}>
-        <Text style={p.icon}>{icon}</Text>
+        <Text style={p.icon}>👩‍⚕️</Text>
         <Text style={[p.body, { flex: 1, fontWeight: '600' }]}>{lineText(line.id, lang, line.params)}</Text>
       </View>
-      {scheme ? <Text style={p.body}>{schemeText(scheme, 'name', lang)}</Text> : null}
       <View style={[p.row, { justifyContent: 'flex-end' }]}>
-        <SmallButton icon="🔊" label={lineText('ui.hear', lang)} onPress={() => void hear()} />
-        {n.kind === 'checkup' ? <SmallButton kind="go" icon="✓" label={lineText('ui.done', lang)} onPress={() => void actions.checkupDone(n.checkup.id)} /> : null}
-        {n.kind === 'plan' ? <SmallButton kind="go" label={lineText(`plan.item.${n.item}`, lang)} onPress={() => actions.openPlan(n.item)} /> : null}
-        {scheme ? <SmallButton kind="go" icon="💰" label={lineText('money.take', lang)} onPress={() => onScheme(scheme)} /> : null}
+        <SmallButton icon="🔊" label={lineText('ui.hear', lang)} onPress={hear} />
       </View>
     </Card>
   );
@@ -139,37 +162,6 @@ function PlanCard({ v, lang, onOpen }: { v: HomeView; lang: LangCode; onOpen: (i
           </View>
           <Chip label={lineText(`plan.status.${it.status}`, lang)} tone={it.status === 'confirmed' ? 'good' : it.status === 'pending' ? 'warn' : 'bad'} />
         </Pressable>
-      ))}
-    </Card>
-  );
-}
-
-const STATE_TONE = { done: 'good', missed: 'bad', today: 'warn', next: 'info', later: 'plain' } as const;
-const STATE_LINE = { done: 'checkup.status.done', missed: 'checkup.status.missed', today: 'checkup.status.today', next: 'checkup.status.next' } as const;
-
-function Timeline({ items, lang, onDone }: { items: TimelineItem[]; lang: LangCode; onDone: (id: string) => Promise<void> }) {
-  return (
-    <Card>
-      {items.map((t, i) => (
-        <View key={t.key} style={{ flexDirection: 'row', gap: space.md }}>
-          <View style={{ alignItems: 'center', width: 16 }}>
-            <View style={{ width: 14, height: 14, borderRadius: 7, marginTop: 4,
-              backgroundColor: t.state === 'done' ? colors.green : t.state === 'missed' ? colors.red : t.state === 'later' ? colors.sandDeep : colors.saffron }} />
-            {i < items.length - 1 ? <View style={{ flex: 1, width: 2, backgroundColor: colors.sand }} /> : null}
-          </View>
-          <Pressable style={{ flex: 1, paddingBottom: space.md, gap: 4 }} onPress={() => void say(`checkup.${t.kind}`, lang)}>
-            <View style={p.between}>
-              <Text style={[p.body, { fontWeight: '600', flex: 1 }]}>{lineText(`checkup.${t.kind}`, lang)}</Text>
-              {t.state !== 'later' ? <Chip label={lineText(STATE_LINE[t.state], lang)} tone={STATE_TONE[t.state]} /> : null}
-            </View>
-            <Text style={p.meta}>{spokenDate(t.date, lang)}{t.facilityName ? ` · ${t.facilityName}` : ''}</Text>
-            {t.checkupId && (t.state === 'next' || t.state === 'today' || t.state === 'missed') ? (
-              <View style={{ alignSelf: 'flex-start' }}>
-                <SmallButton icon="✓" label={lineText('ui.done', lang)} onPress={() => void onDone(t.checkupId!)} />
-              </View>
-            ) : null}
-          </Pressable>
-        </View>
       ))}
     </Card>
   );

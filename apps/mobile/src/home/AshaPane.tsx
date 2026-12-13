@@ -1,15 +1,20 @@
 import { colors, space, type HomeBundle, type LangCode } from '@janani/shared';
 import { Image } from 'expo-image';
+import { router } from 'expo-router';
 import { Linking, Text, View } from 'react-native';
 
 import { lineText, Prompt } from '@/ui/kit';
-import { say } from '@/voice/player';
+import { say, stopSpeaking } from '@/voice/player';
 import { Card, p, Section, SmallButton } from './parts';
 
-/** My ASHA: who she is, one tap to call; her health centre; emergency numbers. Chat arrives in M9. */
+/** My ASHA: who she is, one tap to call or chat; her health centre; emergency numbers. */
 export function AshaPane({ b, lang }: { b: HomeBundle; lang: LangCode }) {
   const a = b.asha;
   const call = (n: string) => void Linking.openURL(`tel:${n}`);
+  const openChat = () => {
+    stopSpeaking();
+    router.push('/chat');
+  };
   return (
     <>
       <Section id="home.section.asha" lang={lang} />
@@ -20,10 +25,12 @@ export function AshaPane({ b, lang }: { b: HomeBundle; lang: LangCode }) {
               : <Text style={{ fontSize: 52 }}>👩‍⚕️</Text>}
             <View style={{ flex: 1, gap: 2 }}>
               <Text style={p.title}>{a.name}</Text>
-              <Text style={p.meta}>{[b.mother.village, b.mother.district].filter(Boolean).join(', ')}</Text>
             </View>
           </View>
-          <SmallButton kind="go" big icon="📞" label={`${lineText('asha.call', lang)} ${a.name}`} onPress={() => call(a.phone)} />
+          <View style={{ gap: space.sm }}>
+            <SmallButton kind="go" big icon="💬" label={`${lineText('home.btn.chat', lang)}`} onPress={openChat} />
+            <SmallButton kind="go" big icon="📞" label={`${lineText('asha.call', lang)} ${a.name}`} onPress={() => call(a.phone)} />
+          </View>
         </Card>
       ) : (
         <Prompt text={lineText('asha.none', lang)} mood="supportive" onReplay={() => void say('asha.none', lang)} />

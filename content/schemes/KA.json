@@ -1,0 +1,131 @@
+[
+  {
+    "id": "ka_prasooti_araike",
+    "level": "state",
+    "state": "KA",
+    "kind": "cash",
+    "priority": 14,
+    "amount": 3000,
+    "name": {
+      "en": "Prasooti Araike Yojana",
+      "kn": "ಪ್ರಸೂತಿ ಆರೈಕೆ ಯೋಜನೆ",
+      "ta": "பிரசூதி ஆரைக்கே திட்டம்",
+      "hi": "प्रसूति आरैके योजना",
+      "mr": "प्रसूती आरैके योजना"
+    },
+    "benefit": "Karnataka Prasooti Araike Yojana: up to ₹3,000 cash in two instalments (mid-pregnancy and after government hospital delivery) for pregnant women from BPL or SC/ST families, for up to two deliveries.",
+    "say": {
+      "en": "Karnataka gives up to three thousand rupees in two parts to BPL or SC/ST mothers: one mid-pregnancy and one after delivery at a government hospital.",
+      "kn": "BPL ಕಾರ್ಡ್ ಇರುವ ಅಥವಾ SC/ST ಕುಟುಂಬದ ಮಹಿಳೆಯರಿಗೆ ಕರ್ನಾಟಕ ಸರ್ಕಾರ ₹3,000 ವರೆಗೆ ಎರಡು ಕಂತುಗಳಲ್ಲಿ ಕೊಡುತ್ತದೆ: ಒಂದು ಗರ್ಭಾವಸ್ಥೆಯ ಮಧ್ಯದಲ್ಲಿ, ಇನ್ನೊಂದು ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆಯಲ್ಲಿ ಹೆರಿಗೆಯ ನಂತರ.",
+      "ta": "BPL அல்லது SC/ST குடும்பத் தாய்மார்களுக்கு கர்நாடக அரசு இரண்டு தவணைகளில் ₹3,000 வரை தருகிறது: ஒன்று கர்ப்ப காலத்தில், மற்றொன்று அரசு மருத்துவமனை பிரசவத்திற்குப் பிறகு.",
+      "hi": "कर्नाटक सरकार BPL या SC/ST परिवार की माताओं को दो किस्तों में ₹3,000 तक देती है: एक गर्भावस्था के बीच में और दूसरी सरकारी अस्पताल में डिलीवरी के बाद।",
+      "mr": "कर्नाटक सरकार BPL किंवा SC/ST कुटुंबातील मातांना दोन हप्त्यांत ₹3,000 पर्यंत मदत देते: एक गरोदरपणाच्या मध्यावर आणि दुसरा सरकारी रुग्णालयात बाळंतपणानंतर."
+    },
+    "next": {
+      "en": "Show your BPL card or caste certificate and bank details to your ASHA or health centre.",
+      "kn": "ನಿಮ್ಮ BPL ಕಾರ್ಡ್ ಅಥವಾ ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ ಮತ್ತು ಬ್ಯಾಂಕ್ ವಿವರಗಳನ್ನು ನಿಮ್ಮ ಆಶಾ ಕಾರ್ಯಕರ್ತೆಗೆ ತೋರಿಸಿ.",
+      "ta": "உங்கள் BPL அட்டை அல்லது சாதிச் சான்றிதழ் மற்றும் வங்கி விவரங்களை உங்கள் ஆஷாவிடம் காட்டுங்கள்.",
+      "hi": "अपना BPL कार्ड या जाति प्रमाणपत्र और बैंक की जानकारी अपनी आशा दीदी को दिखाइए।",
+      "mr": "तुमचं BPL कार्ड किंवा जातीचा दाखला आणि बँकेची माहिती तुमच्या आशाताईंना दाखवा."
+    },
+    "rules": {
+      "all": [
+        { "fact": "liveChildren", "op": "lte", "value": 1 },
+        {
+          "any": [
+            { "fact": "bpl", "op": "eq", "value": true },
+            { "fact": "scSt", "op": "eq", "value": true }
+          ]
+        }
+      ]
+    },
+    "documents": ["aadhaar", "bank_passbook", "mcp_card", "rch_number", "bpl_card", "caste_certificate"],
+    "office": "phc",
+    "steps": [
+      "Register your pregnancy with your ASHA and get your RCH ID and MCP card",
+      "Share your BPL card or caste certificate and Aadhaar-linked bank account",
+      "Attend antenatal check-ups and deliver at a government hospital to receive both instalments"
+    ],
+    "source": { "url": "https://hfwcom.karnataka.gov.in/", "checked": "2026-12-13" },
+    "review": "Confirm current Prasooti Araike instalment split and amount on Karnataka Health & Family Welfare portal before demo."
+  },
+  {
+    "id": "ka_mathrupoorna",
+    "level": "state",
+    "state": "KA",
+    "kind": "service",
+    "priority": 16,
+    "name": {
+      "en": "Mathrupoorna Yojana",
+      "kn": "ಮಾತೃಪೂರ್ಣ ಯೋಜನೆ",
+      "ta": "மாத்ருபூர்ணா திட்டம்",
+      "hi": "मातृपूर्णा योजना",
+      "mr": "मातृपूर्णा योजना"
+    },
+    "benefit": "Karnataka Mathrupoorna: one free hot cooked nutritious meal every day at the Anganwadi Centre during pregnancy and breastfeeding.",
+    "say": {
+      "en": "At your Anganwadi you get one free hot meal every day while you are pregnant and breastfeeding.",
+      "kn": "ಗರ್ಭಾವಸ್ಥೆಯಲ್ಲಿ ಮತ್ತು ಎದೆಹಾಲು ಉಣಿಸುವಾಗ ಅಂಗನವಾಡಿಯಲ್ಲಿ ಪ್ರತಿದಿನ ಒಂದು ಬಿಸಿ ಊಟ ಉಚಿತವಾಗಿ ಸಿಗುತ್ತದೆ.",
+      "ta": "கர்ப்ப காலத்திலும் தாய்ப்பால் ஊட்டும் காலத்திலும் அங்கன்வாடியில் தினமும் ஒரு சூடான சத்துணவு இலவசமாகக் கிடைக்கும்.",
+      "hi": "गर्भावस्था और स्तनपान के दौरान आंगनवाड़ी में हर दिन एक गरम पौष्टिक भोजन मुफ़्त मिलता है।",
+      "mr": "गरोदरपणात आणि स्तनपानाच्या काळात अंगणवाडीत रोज एक गरम पौष्टिक जेवण मोफत मिळते."
+    },
+    "next": {
+      "en": "Register at your nearest Anganwadi Centre with your MCP card.",
+      "kn": "ನಿಮ್ಮ MCP ಕಾರ್ಡ್‌ನೊಂದಿಗೆ ಹತ್ತಿರದ ಅಂಗನವಾಡಿ ಕೇಂದ್ರದಲ್ಲಿ ನೋಂದಾಯಿಸಿ.",
+      "ta": "உங்கள் MCP அட்டையுடன் அருகிலுள்ள அங்கன்வாடி மையத்தில் பதிவு செய்யுங்கள்.",
+      "hi": "अपने MCP कार्ड के साथ पास के आंगनवाड़ी केंद्र में नाम लिखवाइए।",
+      "mr": "तुमच्या MCP कार्डसह जवळच्या अंगणवाडी केंद्रात नाव नोंदवा."
+    },
+    "rules": { "always": true },
+    "documents": ["aadhaar", "mcp_card"],
+    "office": "anganwadi",
+    "steps": [
+      "Visit your nearest Anganwadi Centre with your MCP card",
+      "Receive a daily hot cooked meal during pregnancy and for 6 months after delivery"
+    ],
+    "source": { "url": "https://dwcd.karnataka.gov.in/", "checked": "2026-12-13" }
+  },
+  {
+    "id": "ka_madilu_kit",
+    "level": "state",
+    "state": "KA",
+    "kind": "kit",
+    "priority": 18,
+    "name": {
+      "en": "Madilu Kit",
+      "kn": "ಮಡಿಲು ಕಿಟ್",
+      "ta": "மடிலு பெட்டகம்",
+      "hi": "मडिलु किट",
+      "mr": "मडिलू किट"
+    },
+    "benefit": "Karnataka Madilu Kit: a free mother-and-baby essentials kit for BPL mothers who deliver at a government hospital.",
+    "say": {
+      "en": "If you have a BPL card and deliver at a government hospital, you get a Madilu Kit with essential items for you and your baby.",
+      "kn": "ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆಯಲ್ಲಿ ಹೆರಿಗೆಯ ನಂತರ BPL ತಾಯಂದಿರಿಗೆ ತಾಯಿ ಮತ್ತು ಮಗುವಿಗೆ ಬೇಕಾದ ವಸ್ತುಗಳ ಮಡಿಲು ಕಿಟ್ ಸಿಗುತ್ತದೆ.",
+      "ta": "அரசு மருத்துவமனையில் பிரசவம் செய்யும் BPL தாய்மார்களுக்கு தாய் மற்றும் குழந்தைக்குத் தேவையான பொருட்கள் கொண்ட மடிலு பெட்டகம் கிடைக்கும்.",
+      "hi": "सरकारी अस्पताल में डिलीवरी के बाद BPL माताओं को माँ और बच्चे के ज़रूरी सामान की मडिलु किट मिलती है।",
+      "mr": "सरकारी रुग्णालयात बाळंतपण झाल्यावर BPL मातांना आई आणि बाळासाठी लागणाऱ्या वस्तूंची मडिलू किट मिळते."
+    },
+    "next": {
+      "en": "Deliver at a government hospital and show your BPL card and MCP card.",
+      "kn": "ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆಯಲ್ಲಿ ಹೆರಿಗೆ ಮಾಡಿಸಿ, ನಿಮ್ಮ BPL ಕಾರ್ಡ್ ಮತ್ತು MCP ಕಾರ್ಡ್ ತೋರಿಸಿ.",
+      "ta": "அரசு மருத்துவமனையில் பிரசவம் செய்து, உங்கள் BPL அட்டை மற்றும் MCP அட்டையைக் காட்டுங்கள்.",
+      "hi": "सरकारी अस्पताल में डिलीवरी करवाइए और अपना BPL कार्ड व MCP कार्ड दिखाइए।",
+      "mr": "सरकारी रुग्णालयात बाळंतपण करा आणि तुमचे BPL कार्ड व MCP कार्ड दाखवा."
+    },
+    "rules": {
+      "all": [
+        { "fact": "bpl", "op": "eq", "value": true },
+        { "fact": "liveChildren", "op": "lte", "value": 1 }
+      ]
+    },
+    "documents": ["aadhaar", "mcp_card", "bpl_card"],
+    "office": "phc",
+    "steps": [
+      "Deliver at a government hospital",
+      "Show your BPL card and MCP card at discharge to collect the Madilu Kit"
+    ],
+    "source": { "url": "https://hfwcom.karnataka.gov.in/", "checked": "2026-12-13" }
+  }
+]

@@ -7,7 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { AshaPane } from '@/home/AshaPane';
 import { explainError, HomePane } from '@/home/HomePane';
 import { PapersPane } from '@/home/PapersPane';
-import { nextLine } from '@/home/parts';
+import { ashaNotifiedLine } from '@/home/parts';
 import { PlanSheet } from '@/home/PlanSheet';
 import { useHome } from '@/home/useHome';
 import { api } from '@/lib/api';
@@ -29,17 +29,15 @@ const TABS: { id: Tab; icon: string; line: string }[] = [
 export default function Home() {
   const lang = useLang();
   const { signOut } = useSession();
-  const { bundle, view, today, offline, loading, reload, accept, activeSos } = useHome();
+  const { bundle, view, offline, loading, reload, accept, activeSos } = useHome();
   const [tab, setTab] = useState<Tab>('home');
   const [planItem, setPlanItem] = useState<PlanItem | null>(null);
   const [danger, setDanger] = useState<DangerSignId | null>(null);
-  const [confirmCheckup, setConfirmCheckup] = useState<string | null>(null);
-  const [confirmBusy, setConfirmBusy] = useState(false);
   const briefed = useRef(false);
   const taps = useRef(0) as { current: number } & { last: number };
   taps.last ??= 0;
 
-  // Daily briefing: first open of the day, about 15 s. Never on a shared phone (it says her name).
+  // Speak greeting + month (omitted on shared phones) + ASHA-notified message every time Home opens.
   // The SOS SMS/CALL permission dialog is asked AFTER the briefing finishes, so the two never collide.
   useEffect(() => {
     if (!bundle || !view || briefed.current) return;
@@ -49,10 +47,8 @@ export default function Home() {
       prefs.setSosPermsAsked();
       void askSosPermissions();
     };
-    if (bundle.mother.sharedPhone || prefs.briefedOn() === today) { askPerms(); return; }
-    prefs.setBriefedOn(today);
-    void sayLines([...briefingLines(bundle, view), nextLine(view.next, bundle, lang)], lang).then(askPerms);
-  }, [bundle, view, today, lang]);
+    void sayLines([...briefingLines(bundle, view), ashaNotifiedLine(bundle)], lang).then(askPerms);
+  }, [bundle, view, lang]);
   useEffect(() => () => stopSpeaking(), []);
 
   if (!bundle || !view) {
@@ -74,22 +70,6 @@ export default function Home() {
       </SafeAreaView>
     );
   }
-
-  // Confirm with a custom modal (not a native Alert): a busy guard stops double submits.
-  const checkupDone = async (id: string) => {
-    void say('checkup.markDone', lang);
-    setConfirmCheckup(id);
-  };
-  const confirmCheckupDone = async () => {
-    if (confirmBusy || !confirmCheckup) return;
-    setConfirmBusy(true);
-    try {
-      accept(await api.checkupDone(confirmCheckup));
-      void say('home.checkupDone', lang);
-      setConfirmCheckup(null);
-    } catch (e) { explainError(e, lang); }
-    finally { setConfirmBusy(false); }
-  };
 
   const savePlan = async (item: PlanItem, status: 'pending' | 'confirmed', value: string) => {
     try {
@@ -138,7 +118,7 @@ export default function Home() {
           ))}
         </View>
         {tab === 'home' ? (
-          <HomePane b={bundle} v={view} lang={lang} offline={offline} actions={{ checkupDone, openPlan: setPlanItem, danger: openDanger }} />
+          <HomePane b={bundle} v={view} lang={lang} offline={offline} actions={{ openPlan: setPlanItem, danger: openDanger }} />
         ) : tab === 'asha' ? (
           <>
             <AshaPane b={bundle} lang={lang} />
@@ -166,17 +146,6 @@ export default function Home() {
       </SafeAreaView>
 
       <PlanSheet item={planItem} lang={lang} onClose={() => setPlanItem(null)} onSave={savePlan} />
-
-      <Modal visible={!!confirmCheckup} transparent animationType="fade" onRequestClose={() => { if (!confirmBusy) setConfirmCheckup(null); }}>
-        <View style={st.overlay}>
-          <View style={st.confirmBox}>
-            <Text style={{ fontSize: 44, textAlign: 'center' }}>🩺</Text>
-            <Text style={[st.confirmTitle, scriptFontStyle(lang, { heading: true })]}>{lineText('checkup.markDone', lang)}</Text>
-            <BigButton label={lineText('common.yes', lang)} busy={confirmBusy} onPress={() => void confirmCheckupDone()} />
-            <BigButton kind="quiet" label={lineText('common.no', lang)} disabled={confirmBusy} onPress={() => setConfirmCheckup(null)} />
-          </View>
-        </View>
-      </Modal>
 
       <Toaster />
 
@@ -228,6 +197,4 @@ const st = StyleSheet.create({
   dangerBox: { backgroundColor: colors.white, borderRadius: radius.xl, padding: space.xl, gap: space.lg },
   dangerTitle: { ...typography.h2, color: colors.redText, textAlign: 'center' },
   dangerText: { ...typography.body, fontSize: 17, color: colors.text, textAlign: 'center', lineHeight: 24 },
-  confirmBox: { backgroundColor: colors.white, borderRadius: radius.xl, padding: space.xl, gap: space.md },
-  confirmTitle: { ...typography.h2, color: colors.navy, textAlign: 'center' },
 });

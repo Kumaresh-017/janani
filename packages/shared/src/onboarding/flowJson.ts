@@ -31,6 +31,14 @@ export type OnboardingConfirmationSpec = {
   onNoSayLineIds?: string[];
 };
 
+export type OnboardingVoiceCheckSpec = {
+  enabled: boolean;
+  askLineId: string;
+  rejectLineId: string;
+  onYes: 'proceed';
+  onNo: 'go_back';
+};
+
 export type OnboardingStepSpec = {
   id: string;
   order: number;
@@ -52,6 +60,7 @@ export type OnboardingStepSpec = {
   };
   responses: OnboardingResponseSpec[];
   confirmations: OnboardingConfirmationSpec[];
+  voiceCheck?: OnboardingVoiceCheckSpec;
   edgeCases: { case: string; sayLineIds?: string[]; action: string }[];
   ui: {
     progress: { step: number; total: number };

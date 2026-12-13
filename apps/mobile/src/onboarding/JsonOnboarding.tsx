@@ -1,14 +1,14 @@
 import {
   approxMonthFromLmpMonth, checkSafety, colors, getOnboardingStep, isDontKnow, isNoOwnPhone, LANGS,
   matchLanguage, normalizePhone, ONBOARDING_FLOW, parseConsentReply, parseMonths, parseName, parseYesNo,
-  phoneInPairs, radius, resolveOnboardingLine, scriptFontStyle, space, spokenToDigits, todayIso, typography,
-  type LangCode, type OnboardingStepSpec,
+  radius, resolveOnboardingLine, scriptFontStyle, space, spokenToDigits, todayIso, typography,
+  type LangCode, type OnboardingStepSpec, type VoiceCheckResult,
 } from '@janani/shared';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { api, ApiError } from '@/lib/api';
+import { api } from '@/lib/api';
 import { CONSENT_VERSION } from '@/lib/consent';
 import { logger } from '@/lib/log';
 import { prefs } from '@/lib/prefs';
@@ -59,12 +59,12 @@ export function JsonOnboarding({ initialStep }: { initialStep: StepId }) {
   const [activeTile, setActiveTile] = useState(-1);
   const [fieldText, setFieldText] = useState('');
   const [speaking, setSpeaking] = useState(false);
-  const [thinking, setThinking] = useState(false);
-  const [reasks, setReasks] = useState(0);
   const reasksRef = useRef(0);
   const [paused, setPaused] = useState(false);
   const [confirming, setConfirming] = useState<PendingConfirm | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [voiceCheckLang, setVoiceCheckLang] = useState<LangCode | null>(null);
+  const [langTapEnabled, setLangTapEnabled] = useState(false);
+  const [langResetNonce, setLangResetNonce] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [ashaName, setAshaName] = useState('Selvi');
 
@@ -72,6 +72,7 @@ export function JsonOnboarding({ initialStep }: { initialStep: StepId }) {
   const confirmTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const infoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const step: OnboardingStepSpec = getOnboardingStep(stepId) ?? ONBOARDING_FLOW.steps[0]!;
+  const activeLang: LangCode = voiceCheckLang ?? lang;
 
   const clearTimers = useCallback(() => {
     if (confirmTimer.current) { clearTimeout(confirmTimer.current); confirmTimer.current = null; }
@@ -85,24 +86,62 @@ export function JsonOnboarding({ initialStep }: { initialStep: StepId }) {
     touched.current = false;
     setActiveTile(-1);
     setFieldText('');
-    setReasks(0);
     reasksRef.current = 0;
     setPaused(false);
     setConfirming(null);
+    setVoiceCheckLang(null);
+    setLangTapEnabled(false);
     setError(null);
     setWaiting(false);
     setStepId(next);
   }, [clearTimers]);
 
   // ── Real-time on-device speech recognition (streams live transcript into Field, works pre-login) ──
-  const speechLocale = stepId === 'language' ? 'en-IN' : LANGS[lang].deviceTts;
+  const speechLocale = voiceCheckLang
+    ? LANGS[voiceCheckLang].deviceTts
+    : (stepId === 'language' ? 'en-IN' : LANGS[lang].deviceTts);
+  const analyzeVoice = stepId === 'language' && !voiceCheckLang && Boolean(step.voiceCheck?.enabled);
   const rec = useLiveSpeech({
     locale: speechLocale,
+    analyzeVoice,
     onPartial: (partial) => {
       if (confirming) return;
       setFieldText(stepId === 'phone' ? formatPhoneInput(partial) : partial);
     },
-    onFinal: async (raw) => {
+    onFinal: async (raw, voiceCheck) => {
+      if (raw && checkSafety(raw, activeLang)) {
+        stopSpeaking();
+        router.push('/sos');
+        return;
+      }
+
+      if (voiceCheckLang) {
+        if (!raw) {
+          if (reasksRef.current < maxReasks) {
+            reasksRef.current += 1;
+            const askId = step.voiceCheck?.askLineId ?? 'onb.voiceCheck.ask';
+            setSpeaking(true);
+            await speakLine(askId, voiceCheckLang);
+            setSpeaking(false);
+            if (!touched.current) void recRef.current.start();
+          } else {
+            setPaused(true);
+          }
+          return;
+        }
+        setFieldText(raw);
+        const yn = parseYesNo(raw);
+        if (yn === 'yes') await handleVoiceCheckChoice('yes');
+        else if (yn === 'no') await handleVoiceCheckChoice('no');
+        else {
+          setSpeaking(true);
+          await speakLine('common.notHeard', voiceCheckLang);
+          setSpeaking(false);
+          if (!touched.current) void recRef.current.start();
+        }
+        return;
+      }
+
       if (confirming) {
         if (!raw) return; // 3s timer handles silence -> accept
         const yn = parseYesNo(raw);
@@ -125,9 +164,9 @@ export function JsonOnboarding({ initialStep }: { initialStep: StepId }) {
 
       const triggerReask = async () => {
         // Rule 6: no answer in 10s -> re-ask once and wait another 10s; then pause for tap/type fallback.
+        if (stepId === 'language') setLangTapEnabled(true);
         if (reasksRef.current < maxReasks) {
           reasksRef.current += 1;
-          setReasks(reasksRef.current);
           const reaskId = step.prompt.reaskLineId ?? step.prompt.lineIds.at(-1)!;
           setSpeaking(true);
           await speakLine(reaskId, lang);
@@ -143,13 +182,8 @@ export function JsonOnboarding({ initialStep }: { initialStep: StepId }) {
         return;
       }
 
-      if (checkSafety(raw, lang)) {
-        stopSpeaking();
-        router.push('/sos');
-        return;
-      }
       setFieldText(stepId === 'phone' ? formatPhoneInput(raw) : raw);
-      await handleVoiceText(raw);
+      await handleVoiceText(raw, voiceCheck);
     },
   });
   const recRef = useRef(rec);
@@ -180,6 +214,31 @@ export function JsonOnboarding({ initialStep }: { initialStep: StepId }) {
     goStep('intro_consent');
   }, [goStep, setLang]);
 
+  const handleVoiceCheckChoice = useCallback(async (choice: 'yes' | 'no') => {
+    const targetLang = voiceCheckLang;
+    if (!targetLang) return;
+    touched.current = true;
+    stopSpeaking();
+    recRef.current?.cancel();
+    setActiveTile(-1);
+    if (choice === 'yes') {
+      setVoiceCheckLang(null);
+      await commitLanguage(targetLang);
+      return;
+    }
+    const rejectId = step.voiceCheck?.rejectLineId ?? 'onb.voiceCheck.mothersOnly';
+    setSpeaking(true);
+    await speakLine(rejectId, targetLang);
+    setSpeaking(false);
+    touched.current = false;
+    setVoiceCheckLang(null);
+    setLangTapEnabled(false);
+    setFieldText('');
+    reasksRef.current = 0;
+    setPaused(false);
+    setLangResetNonce((n) => n + 1);
+  }, [commitLanguage, step.voiceCheck?.rejectLineId, voiceCheckLang]);
+
   const commitConsent = useCallback(async (choice: 'yes' | 'later' | 'why') => {
     stopSpeaking();
     setActiveTile(-1);
@@ -208,7 +267,6 @@ export function JsonOnboarding({ initialStep }: { initialStep: StepId }) {
     const digits = normalizePhone(rawDigits);
     if (!digits) { setError(lineText('onb.err.phone', lang)); return; }
     if (!supabase) { setError(lineText('common.tryAgain', lang)); return; }
-    setBusy(true);
     setError(null);
     try {
       const { access_token, refresh_token } = await api.directLogin(`+91${digits}`);
@@ -223,13 +281,10 @@ export function JsonOnboarding({ initialStep }: { initialStep: StepId }) {
       logger.warn('app', 'direct login failed', { error: String(e) });
       setError(lineText('common.tryAgain', lang));
       void speakLine('common.tryAgain', lang);
-    } finally {
-      setBusy(false);
     }
   }, [goStep, lang, refresh]);
 
   const commitMonths = useCallback(async (months: number | 'unknown') => {
-    setBusy(true);
     setError(null);
     try {
       const near = await api.ashasNear().catch(() => ({ ashas: [] }));
@@ -244,17 +299,27 @@ export function JsonOnboarding({ initialStep }: { initialStep: StepId }) {
     } catch (e) {
       logger.warn('app', 'save months failed', { error: String(e) });
       setError(lineText('common.tryAgain', lang));
-    } finally {
-      setBusy(false);
     }
   }, [goStep, lang, setMe]);
 
   // ── Handle voice transcript per step ──
-  const handleVoiceText = async (raw: string) => {
+  const handleVoiceText = async (raw: string, voiceCheck: VoiceCheckResult) => {
     if (stepId === 'language') {
       const code = matchLanguage(raw);
-      if (code) await commitLanguage(code);
-      else { await speakLine('common.notHeard', lang); void recRef.current.start(); }
+      if (code) {
+        if (step.voiceCheck?.enabled && voiceCheck.soundsMasculine) {
+          reasksRef.current = 0;
+          setPaused(false);
+          setFieldText('');
+          setVoiceCheckLang(code);
+        } else {
+          await commitLanguage(code);
+        }
+      } else {
+        setLangTapEnabled(true);
+        await speakLine('common.notHeard', lang);
+        void recRef.current.start();
+      }
       return;
     }
     if (stepId === 'intro_consent') {
@@ -375,7 +440,17 @@ export function JsonOnboarding({ initialStep }: { initialStep: StepId }) {
       }
 
       setSpeaking(true);
-      if (stepId === 'language') {
+      if (voiceCheckLang) {
+        const askId = step.voiceCheck?.askLineId ?? 'onb.voiceCheck.ask';
+        await speakLine(askId, voiceCheckLang);
+        const ynIds = ['common.yes', 'common.no'] as const;
+        for (let i = 0; i < ynIds.length; i++) {
+          if (!alive || touched.current) return;
+          setActiveTile(i);
+          await speakLine(ynIds[i]!, voiceCheckLang);
+        }
+        if (alive) setActiveTile(-1);
+      } else if (stepId === 'language') {
         for (let i = 0; i < step.input.tiles.length; i++) {
           if (!alive || touched.current) return;
           setActiveTile(i);
@@ -393,7 +468,9 @@ export function JsonOnboarding({ initialStep }: { initialStep: StepId }) {
       if (!alive) return;
       setSpeaking(false);
 
-      if (step.type === 'info') {
+      if (voiceCheckLang) {
+        if (!touched.current) void recRef.current.start();
+      } else if (step.type === 'info') {
         infoTimer.current = setTimeout(() => {
           if (!alive) return;
           if (stepId === 'login_success') goStep('asha_intro');
@@ -412,7 +489,7 @@ export function JsonOnboarding({ initialStep }: { initialStep: StepId }) {
       setActiveTile(-1);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stepId, waiting, lang]);
+  }, [stepId, waiting, lang, voiceCheckLang, langResetNonce]);
 
   // ── Waiting screen ("Not now / Later") ──
   if (waiting) {
@@ -426,23 +503,32 @@ export function JsonOnboarding({ initialStep }: { initialStep: StepId }) {
     );
   }
 
-  const activeLangTile = stepId === 'language' && activeTile >= 0 ? step.input.tiles[activeTile] : null;
-  const promptText = stepId === 'language'
-    ? (activeLangTile?.spokenLineId
-      ? textFor(activeLangTile.spokenLineId, activeLangTile.key as LangCode)
-      : textFor('onb.lang.en', 'en'))
-    : step.prompt.lineIds.map((id) => textFor(id, lang, stepId === 'asha_intro' ? { asha_name: ashaName } : undefined)).join('\n\n');
+  const langTapLocked = stepId === 'language' && !voiceCheckLang && !langTapEnabled && rec.phase !== 'denied';
+  const activeLangTile = stepId === 'language' && !voiceCheckLang && activeTile >= 0 ? step.input.tiles[activeTile] : null;
+  const promptText = voiceCheckLang
+    ? textFor(step.voiceCheck?.askLineId ?? 'onb.voiceCheck.ask', voiceCheckLang)
+    : stepId === 'language'
+      ? (activeLangTile?.spokenLineId
+        ? textFor(activeLangTile.spokenLineId, activeLangTile.key as LangCode)
+        : textFor('onb.lang.en', 'en'))
+      : step.prompt.lineIds.map((id) => textFor(id, lang, stepId === 'asha_intro' ? { asha_name: ashaName } : undefined)).join('\n\n');
 
   const progress = { done: step.ui.progress.step, total: step.ui.progress.total };
-  const canSubmitTyped = stepId === 'name' ? !!parseName(fieldText)
-    : stepId === 'phone' ? !!normalizePhone(fieldText)
-    : stepId === 'months' ? !!parseMonths(fieldText)
-    : false;
 
   const onSubmitTyped = async () => {
+    if (langTapLocked) return;
     touched.current = true;
     stopSpeaking();
-    if (stepId === 'name') {
+    if (voiceCheckLang) {
+      const yn = parseYesNo(fieldText);
+      if (yn === 'yes' || yn === 'no') await handleVoiceCheckChoice(yn);
+    } else if (stepId === 'language') {
+      const code = matchLanguage(fieldText);
+      if (code) await commitLanguage(code);
+    } else if (stepId === 'intro_consent') {
+      const reply = parseConsentReply(fieldText);
+      if (reply) await commitConsent(reply);
+    } else if (stepId === 'name') {
       const n = parseName(fieldText);
       if (n) await commitName(n);
     } else if (stepId === 'phone') {
@@ -467,18 +553,18 @@ export function JsonOnboarding({ initialStep }: { initialStep: StepId }) {
       footer={
         step.input.voice ? (
           <MicButton
-            phase={thinking ? 'thinking' : rec.phase}
+            phase={rec.phase}
             level={rec.level}
             onPress={() => { touched.current = true; stopSpeaking(); setPaused(false); void rec.start(); }}
-            label={rec.phase === 'listening' ? lineText('ui.listening', lang) : thinking ? lineText('ui.oneMoment', lang) : ''}
+            label={rec.phase === 'listening' ? lineText('ui.listening', activeLang) : ''}
           />
         ) : undefined
       }
     >
       <Prompt
         text={confirming ? confirming.readbackText : promptText}
-        mood={speaking ? 'speaking' : rec.phase === 'listening' ? 'listening' : thinking ? 'thinking' : (step.ui.avatarMood as 'welcoming' | 'happy' | 'supportive' | 'speaking')}
-        onReplay={() => void speakText(confirming ? confirming.readbackText : promptText, lang)}
+        mood={speaking ? 'speaking' : rec.phase === 'listening' ? 'listening' : (step.ui.avatarMood as 'welcoming' | 'happy' | 'supportive' | 'speaking')}
+        onReplay={() => void speakText(confirming ? confirming.readbackText : promptText, activeLang)}
       />
 
       {confirming ? (
@@ -505,18 +591,41 @@ export function JsonOnboarding({ initialStep }: { initialStep: StepId }) {
         ) : (
           <Field
             value={fieldText}
-            onChangeText={(t) => { touched.current = true; setFieldText(t); setError(null); }}
+            editable={!langTapLocked}
+            onChangeText={(t) => {
+              if (langTapLocked) return;
+              touched.current = true;
+              setFieldText(t);
+              setError(null);
+            }}
             keyboardType={step.input.textField.keyboard === 'numeric' ? 'number-pad' : 'default'}
             maxLength={step.input.textField.maxLength ?? 80}
             placeholder={step.input.textField.placeholder}
             autoCapitalize="words"
-            testID={`onb-${stepId}`}
+            testID={`onb-${voiceCheckLang ? 'voiceCheck' : stepId}`}
             onSubmitEditing={() => void onSubmitTyped()}
           />
         )
       ) : null}
 
-      {step.input.tiles.length > 0 && !confirming ? (
+      {voiceCheckLang && !confirming ? (
+        <Tiles columns={2}>
+          <Tile
+            testID="tile-voiceCheck-yes"
+            label={lineText('common.yes', voiceCheckLang)}
+            tone="yes"
+            active={activeTile === 0}
+            onPress={() => void handleVoiceCheckChoice('yes')}
+          />
+          <Tile
+            testID="tile-voiceCheck-no"
+            label={lineText('common.no', voiceCheckLang)}
+            tone="no"
+            active={activeTile === 1}
+            onPress={() => void handleVoiceCheckChoice('no')}
+          />
+        </Tiles>
+      ) : step.input.tiles.length > 0 && !confirming ? (
         <Tiles columns={stepId === 'months' || stepId === 'lmp_month' ? 3 : 2}>
           {step.input.tiles.map((t, i) => {
             const label = t.labelLineId ? textFor(t.labelLineId, lang) : (t.label ?? t.key);
@@ -528,7 +637,9 @@ export function JsonOnboarding({ initialStep }: { initialStep: StepId }) {
                 sub={t.sub}
                 icon={t.icon}
                 active={activeTile === i}
+                disabled={langTapLocked}
                 onPress={() => {
+                  if (langTapLocked) return;
                   touched.current = true;
                   stopSpeaking();
                   setActiveTile(-1);
@@ -548,7 +659,7 @@ export function JsonOnboarding({ initialStep }: { initialStep: StepId }) {
         </Tiles>
       ) : null}
 
-      {paused ? <Text style={[s.heard, scriptFontStyle(lang)]}>{lineText('common.waiting', lang)}</Text> : null}
+      {paused ? <Text style={[s.heard, scriptFontStyle(activeLang)]}>{lineText('common.waiting', activeLang)}</Text> : null}
       {error ? <Text style={[s.heard, { color: colors.redText }]}>{error}</Text> : null}
     </Screen>
   );

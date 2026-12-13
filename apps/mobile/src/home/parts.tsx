@@ -15,6 +15,12 @@ export function spokenDate(iso: string, lang: LangCode): string {
   }
 }
 
+/** The one line Janani says to reassure her that her ASHA has been notified. */
+export function ashaNotifiedLine(b: HomeBundle): Line {
+  const name = b.asha?.name?.trim();
+  return name ? { id: 'home.ashaNotified.named', params: { name } } : { id: 'home.ashaNotified' };
+}
+
 /** The one line Janani says for the next thing to do. */
 export function nextLine(n: NextThing, b: HomeBundle, lang: LangCode): Line {
   if (n.kind === 'checkup') {

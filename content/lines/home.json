@@ -417,5 +417,23 @@
     "ta": "அடிக்கடி கேக்குற கேள்விகள்",
     "hi": "आम सवाल",
     "mr": "नेहमीचे प्रश्न"
+  },
+  "home.ashaNotified": {
+    "note": "Home dashboard: shown and spoken when the dashboard opens, when no ASHA name is assigned.",
+    "demo": true,
+    "en": "Your ASHA has been notified and will check in with you soon.",
+    "kn": "ನಿಮ್ಮ ಆಶಾ ಅಕ್ಕನಿಗೆ ತಿಳಿಸಿದ್ದೇವೆ. ಅವರು ಬೇಗನೆ ನಿಮ್ಮನ್ನು ವಿಚಾರಿಸುತ್ತಾರೆ.",
+    "ta": "உங்க ஆஷா அக்காவுக்கு தகவல் அனுப்பியாச்சு. சீக்கிரமே உங்கள விசாரிப்பாங்க.",
+    "hi": "आपकी आशा दीदी को बता दिया गया है। वे जल्द ही आपका हालचाल लेंगी।",
+    "mr": "तुमच्या आशा ताईंना कळवलं आहे. त्या लवकरच तुमची चौकशी करतील."
+  },
+  "home.ashaNotified.named": {
+    "note": "Live: shown and spoken when the dashboard opens, with the assigned ASHA's name.",
+    "demo": true,
+    "en": "Your ASHA, {name}, has been notified and will check in with you soon.",
+    "kn": "ನಿಮ್ಮ ಆಶಾ ಅಕ್ಕ {name} ಅವರಿಗೆ ತಿಳಿಸಿದ್ದೇವೆ. ಅವರು ಬೇಗನೆ ನಿಮ್ಮನ್ನು ವಿಚಾರಿಸುತ್ತಾರೆ.",
+    "ta": "உங்க ஆஷா அக்கா {name}க்கு தகவல் அனுப்பியாச்சு. சீக்கிரமே உங்கள விசாரிப்பாங்க.",
+    "hi": "आपकी आशा दीदी {name} को बता दिया गया है। वे जल्द ही आपका हालचाल लेंगी।",
+    "mr": "तुमच्या आशा ताई {name} यांना कळवलं आहे. त्या लवकरच तुमची चौकशी करतील."
   }
 }

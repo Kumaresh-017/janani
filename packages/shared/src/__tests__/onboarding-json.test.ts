@@ -21,6 +21,22 @@ describe('onboarding-flow.json', () => {
       }
     }
   });
+
+  it('configures voiceCheck on the language step with all 5 language scripts', () => {
+    const langStep = ONBOARDING_FLOW.steps.find((s) => s.id === 'language');
+    expect(langStep?.voiceCheck).toEqual({
+      enabled: true,
+      askLineId: 'onb.voiceCheck.ask',
+      rejectLineId: 'onb.voiceCheck.mothersOnly',
+      onYes: 'proceed',
+      onNo: 'go_back',
+    });
+    for (const id of ['onb.voiceCheck.ask', 'onb.voiceCheck.mothersOnly'] as const) {
+      for (const lang of ['en', 'ta', 'kn', 'mr', 'hi'] as const) {
+        expect(resolveOnboardingLine(id, lang)?.text, `${id} ${lang}`).toBeTruthy();
+      }
+    }
+  });
 });
 
 describe('5-language onboarding parsers', () => {

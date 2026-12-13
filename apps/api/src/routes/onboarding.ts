@@ -328,7 +328,8 @@ export async function onboardingRoutes(app: FastifyInstance) {
         };
         if (!m) {
           const profile = await s.profile(user.id);
-          m = await s.create({ ...fields, user_id: user.id, phone: profile?.phone ?? null, lang: lang ?? profile?.lang ?? 'en', status: 'active',
+          const defaultAsha = (await s.ashasNear({ state: null, lat: null, lng: null }))[0]?.id ?? null;
+          m = await s.create({ ...fields, user_id: user.id, phone: profile?.phone ?? null, lang: lang ?? profile?.lang ?? 'en', asha_id: defaultAsha, status: 'active',
             onboarding: { door: 'B', under18: !!consent.under18 } });
           await events.record({ kind: 'onboarding.started', channel: 'app', actorId: user.id, motherId: m.id, detail: { door: 'B' } });
         } else {

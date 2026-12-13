@@ -46,7 +46,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     return () => data.subscription.unsubscribe();
   }, []);
 
-  const setLang = useCallback((l: LangCode) => { prefs.setLang(l); setLangState(l); }, []);
+  const setLang = useCallback((l: LangCode) => {
+    prefs.setLang(l);
+    setLangState(l);
+    if (session) void api.setLang(l).catch(() => {});
+  }, [session]);
 
   const refresh = useCallback(async () => {
     if (loading.current) return loading.current;
@@ -66,8 +70,16 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           prefs.setPendingName(null);
         } else if (m.mother?.name) prefs.setPendingName(null);
         // Her language from the server wins on a new phone; the one she just picked wins otherwise.
-        if (!lang && isLangCode(m.lang)) setLang(m.lang);
-        else if (lang && m.role === 'mother' && m.mother && m.lang !== lang) m = await api.onboarding({ lang });
+        if (!lang && isLangCode(m.lang)) {
+          prefs.setLang(m.lang);
+          setLangState(m.lang);
+        } else if (lang && m.lang !== lang) {
+          if (m.role === 'mother' && m.mother) m = await api.onboarding({ lang });
+          else if (m.role === 'asha') {
+            await api.setLang(lang).catch(() => {});
+            m = { ...m, lang };
+          }
+        }
         setMe(m);
         setMeError(null);
         prefs.setCachedMe(m);

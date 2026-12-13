@@ -1,4 +1,7 @@
-import { scrubUrl, type HomeBundle, type OnbStep, type PaperKind, type PlanItem, type SosCategory, type SosView } from '@janani/shared';
+import {
+  scrubUrl,
+  type AshaVisitExtracted, type AshaVisitFieldKey, type HomeBundle, type LangCode, type OnbStep, type PaperKind, type PlanItem, type RchType, type SosCategory, type SosView,
+} from '@janani/shared';
 import { File } from 'expo-file-system';
 
 import { env } from '@/lib/env';
@@ -85,6 +88,7 @@ export const api = {
     request<{ access_token: string; refresh_token: string }>('/auth/direct-login', { ...json('POST', { phone }), timeoutMs: 15000 }),
 
   me: () => request<Me>('/me', { method: 'GET' }),
+  setLang: (lang: string) => request<{ ok: boolean; lang: string }>('/me/lang', json('PUT', { lang })),
 
   /** Save one thing: consent, her language, or one answer. Returns where she is now. */
   onboarding: (body: { lang?: string; consent?: { version: string; under18?: boolean; guardianRelation?: string }; answer?: OnbAnswer }) =>
@@ -105,7 +109,7 @@ export const api = {
     request<Me>(`/onboarding/file?kind=${kind}`, { method: 'POST', headers: { 'content-type': mime }, body: new File(uri), timeoutMs: 30000 }),
 
   /** Everything Home shows (the phone keeps the last one for offline use). */
-  home: () => request<HomeBundle>('/home', { method: 'GET', timeoutMs: 10000 }),
+  home: (lang?: string) => request<HomeBundle>(`/home${lang ? `?lang=${encodeURIComponent(lang)}` : ''}`, { method: 'GET', timeoutMs: 10000 }),
 
   checkupDone: (id: string) => request<HomeBundle>(`/checkups/${id}/done`, { method: 'POST' }),
 
@@ -141,14 +145,49 @@ export const api = {
 
   // ── Push, ASHA side, chat, Ask, check-in ─────────────────────────────────
   registerDevice: (token: string, platform: string) => request<{ ok: boolean }>('/devices', json('POST', { token, platform })),
-  ashaToday: () => request<AshaToday>('/asha/today', { method: 'GET', timeoutMs: 10000 }),
-  ashaMother: (id: string) => request<AshaMother>(`/asha/mothers/${id}`, { method: 'GET', timeoutMs: 10000 }),
+  ashaToday: (lang?: string) => request<AshaToday>(`/asha/today${lang ? `?lang=${encodeURIComponent(lang)}` : ''}`, { method: 'GET', timeoutMs: 10000 }),
+  ashaMother: (id: string, lang?: string) => request<AshaMother>(`/asha/mothers/${id}${lang ? `?lang=${encodeURIComponent(lang)}` : ''}`, { method: 'GET', timeoutMs: 10000 }),
   addMother: (b: { name: string; phone: string; village?: string; months?: number; lang?: string; lat?: number | null; lng?: number | null }) => request<{ id: string; sms: string }>('/asha/mothers', json('POST', b)),
+  ashaVisitExtract: (
+    motherId: string,
+    b: {
+      transcript: string;
+      lang?: LangCode;
+      mode?: 'initial' | 'followup' | 'correction';
+      existing?: Partial<AshaVisitExtracted>;
+    },
+  ) =>
+    request<{
+      extracted: AshaVisitExtracted;
+      missingFields: AshaVisitFieldKey[];
+      capturedFields: AshaVisitFieldKey[];
+      filledFields: AshaVisitFieldKey[];
+    }>(`/asha/mothers/${motherId}/visit-extract`, { ...json('POST', b), timeoutMs: 25000 }),
   closer: (motherId: string, b: Record<string, unknown> & { kind: string }) => request<{ ok: boolean }>(`/asha/mothers/${motherId}/close`, json('POST', b)),
   sosAck: (id: string) => request<SosView>(`/sos/${id}/ack`, { method: 'POST' }),
-  chat: (motherId?: string) => request<ChatThread>(`/chat${motherId ? `?motherId=${motherId}` : ''}`, { method: 'GET', timeoutMs: 8000 }),
-  chatSend: (b: { motherId?: string; text: string; lang: string; urgent?: boolean }) => request<{ id: string; danger: string | null }>('/chat/send', { ...json('POST', b), timeoutMs: 12000 }),
-  ask: (text: string, lang: string) => request<AskAnswer>('/ask', { ...json('POST', { text, lang }), timeoutMs: 25000 }),
+  chat: (motherId?: string, lang?: string) => {
+    const q = new URLSearchParams();
+    if (motherId) q.set('motherId', motherId);
+    if (lang) q.set('lang', lang);
+    const qs = q.toString();
+    return request<ChatThread>(`/chat${qs ? `?${qs}` : ''}`, { method: 'GET', timeoutMs: 8000 });
+  },
+  chatSend: (b: { motherId?: string; text: string; lang: string; urgent?: boolean }) =>
+    request<{ id: string; created_at: string; message: ChatMsg; danger: string | null }>('/chat/send', { ...json('POST', b), timeoutMs: 12000 }),
+  ask: (
+    text: string,
+    lang: string,
+    opts?: { history?: { role: 'mother' | 'janani'; text: string }[]; handoffAlreadySent?: boolean },
+  ) =>
+    request<AskAnswer>('/ask', {
+      ...json('POST', {
+        text,
+        lang,
+        ...(opts?.history?.length ? { history: opts.history } : {}),
+        ...(opts?.handoffAlreadySent ? { handoffAlreadySent: true } : {}),
+      }),
+      timeoutMs: 30000,
+    }),
   checkin: (b: { mood: 'good' | 'okay' | 'low'; answers?: Record<string, string>; phoneTime?: string }) => request<{ ok: boolean }>('/checkins', json('POST', b)),
 
   /** Live speech for a line with her name in it, or any text without a bundled clip. */
@@ -166,24 +205,81 @@ export const api = {
   },
 };
 
-export type AlertRow = { id: string; mother_id: string; type: string; severity: string; payload: Record<string, unknown>; created_at: string; ack_at: string | null; name: string | null };
+export type AlertRow = {
+  id: string;
+  mother_id: string;
+  type: string;
+  severity: string;
+  payload: Record<string, unknown>;
+  created_at: string;
+  ack_at: string | null;
+  name: string | null;
+  village?: string | null;
+  phone?: string | null;
+};
+export type AshaMotherSummary = {
+  id: string;
+  name: string | null;
+  age: number | null;
+  village: string | null;
+  status: string;
+  phone?: string | null;
+  edd: string | null;
+  month: number | null;
+  weeks: number | null;
+  rchStatus: string;
+  rchNumber: string | null;
+  rchType?: RchType | null;
+  gravida: number | null;
+  firstPregnancy: boolean;
+  nearbyHospital?: string | null;
+  primaryContact?: { name: string; phone: string } | null;
+  hasActiveSos: boolean;
+  activeSosId: string | null;
+  activeSosAt: string | null;
+  dangerSigns: string[];
+  conditions: string[];
+  planCount: number;
+  lastCheckupAt: string | null;
+  nextCheckupAt: string | null;
+  hasOverdueCheckup: boolean;
+  lastTalkAt: string | null;
+};
 export type AshaToday = {
-  asha: { id: string; name: string; lang: string };
+  asha: { id: string; name: string; lang: string; district?: string | null; villageIds?: string[] };
   emergencies: AlertRow[];
   visits: { motherId: string; name: string | null; village: string | null; reasons: string[] }[];
   paperwork: { rchMissing: { motherId: string; name: string | null }[]; schemesPending: { motherId: string; name: string | null; scheme: string }[] };
   otherAlerts: AlertRow[];
+  allAlerts?: AlertRow[];
   unreadChats: { motherId: string; name: string | null; unread?: number; lastText?: string | null }[];
-  mothers: { id: string; name: string | null; village: string | null; status: string; month: number | null; phone?: string | null }[];
+  mothers: AshaMotherSummary[];
 };
 export type AshaMother = {
-  bundle: HomeBundle; phone: string | null; rchNumber: string | null;
+  bundle: HomeBundle;
+  phone: string | null;
+  age?: number | null;
+  gravida?: number | null;
+  rchNumber: string | null;
+  facts?: Record<string, unknown>;
+  emergencyContacts?: { name: string; relation: string | null; phone: string; priority: number }[];
+  checkins?: { id: string; week: number | null; mood: string | null; answers: Record<string, unknown>; created_at: string }[];
   alerts: (Omit<AlertRow, 'mother_id' | 'name'> & { resolved_at: string | null })[];
   visits: { id: string; visited_at: string; note_text: string | null; summary: { text: string } | null }[];
   asks: { at: string; detail: { q: string; category: string } }[];
   timeline: { at: string; kind: string; channel: string; status: string | null }[];
 };
 export type ChatMsg = { id: string; sender_role: 'mother' | 'asha' | 'system'; orig_lang: string; orig_text: string; translations: Record<string, string>; urgent: boolean; read_at: string | null; created_at: string };
-export type ChatThread = { motherName: string | null; motherLang: string; ashaName: string | null; lang: string; messages: ChatMsg[] };
-export type AskAnswer = { danger: string | null; safety?: string; faq: string | null; escalate: boolean; category: string; message?: string };
+export type ChatThread = { motherId: string; motherName: string | null; motherLang: string; ashaName: string | null; lang: string; messages: ChatMsg[] };
+export type AskAnswer = {
+  danger: string | null;
+  safety?: string;
+  faq: string | null;
+  escalate: boolean;
+  category: string;
+  message?: string;
+  reply?: string;
+  handoffSent?: boolean;
+  closing?: boolean;
+};
 export type AshaSosExtra = { motherId?: string; mother?: { name: string; phone: string | null; village: string | null } | null; at?: { lat: number; lng: number; accuracy: number | null; at: string } | null };

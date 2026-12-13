@@ -108,20 +108,16 @@ export function supabaseMotherStore(db: SupabaseClient): MotherStore {
       const a = must(await db.from('ashas').select('id, name, photo_url, village_ids, phc_id').eq('id', id).eq('active', true).maybeSingle(), 'asha');
       return a ? { id: a.id, name: a.name, photoUrl: a.photo_url, village: a.village_ids?.[0] ?? null, phcId: a.phc_id, distanceKm: null } : null;
     },
-    async ashasNear({ state, lat, lng }) {
-      let q = db.from('ashas').select('id, name, photo_url, village_ids, phc_id, state').eq('active', true);
-      if (state) q = q.eq('state', state);
-      const rows = must(await q.limit(50), 'ashas near', true);
-      const byId = new Map((await facs()).map((f) => [f.id, f]));
-      return rows
-        .map((a) => {
-          const f = a.phc_id ? byId.get(a.phc_id) : undefined;
-          const d = lat != null && lng != null && f?.lat != null && f.lng != null ? km({ lat, lng }, { lat: f.lat, lng: f.lng }) : null;
-          return { id: a.id, name: a.name, photoUrl: a.photo_url, village: a.village_ids?.[0] ?? null, phcId: a.phc_id, distanceKm: d };
-        })
-        .filter((a) => a.distanceKm == null || a.distanceKm < 60)
-        .sort((x, y) => (x.distanceKm ?? 1e9) - (y.distanceKm ?? 1e9))
-        .slice(0, 6);
+    async ashasNear() {
+      const rows = must(await db.from('ashas').select('id, name, photo_url, phc_id').eq('active', true).limit(10), 'ashas near', true);
+      return rows.map((a) => ({
+        id: a.id,
+        name: a.name,
+        photoUrl: a.photo_url,
+        village: null,
+        phcId: a.phc_id,
+        distanceKm: null,
+      }));
     },
     async placeNear(lat, lng) {
       let best: Place | null = null;

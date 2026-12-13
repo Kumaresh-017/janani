@@ -30,6 +30,20 @@
     "onb.lang.kn": {
       "kn": "ನಮಸ್ಕಾರ, ನಾನು ಜನನಿ. ಕನ್ನಡಕ್ಕಾಗಿ 'ಕನ್ನಡ' ಎಂದು ಹೇಳಿ."
     },
+    "onb.voiceCheck.ask": {
+      "en": "Are you speaking on behalf of the mother because she has some difficulty? Please say yes or no.",
+      "ta": "அம்மாவுக்கு ஏதாவது சிரமம் இருக்கறதால, அவங்க சார்பா நீங்க பேசுறீங்களா? 'ஆமா' இல்ல 'இல்ல'ன்னு சொல்லுங்க.",
+      "kn": "ತಾಯಿಗೆ ಏನಾದರೂ ತೊಂದರೆ ಇರುವುದರಿಂದ, ಅವರ ಪರವಾಗಿ ನೀವು ಮಾತಾಡ್ತಿದ್ದೀರಾ? 'ಹೌದು' ಅಥವಾ 'ಇಲ್ಲ' ಅಂತ ಹೇಳಿ.",
+      "mr": "आईला काही अडचण असल्यामुळे तुम्ही तिच्या वतीने बोलत आहात का? 'हो' किंवा 'नाही' म्हणा.",
+      "hi": "क्या माँ को कोई दिक़्क़त होने के कारण आप उनकी तरफ़ से बोल रहे हैं? 'हाँ' या 'नहीं' बोलिए।"
+    },
+    "onb.voiceCheck.mothersOnly": {
+      "en": "Sorry, this app is only to help mothers. Let's go back.",
+      "ta": "மன்னிச்சுக்கோங்க, இந்த ஆப் அம்மாக்களுக்கு உதவுறதுக்காக மட்டும் தான். திரும்பிப் போகலாம்.",
+      "kn": "ಕ್ಷಮಿಸಿ, ಈ ಆ್ಯಪ್ ತಾಯಂದಿರಿಗೆ ಸಹಾಯ ಮಾಡಲು ಮಾತ್ರ. ಹಿಂದಕ್ಕೆ ಹೋಗೋಣ.",
+      "mr": "माफ करा, हे ॲप फक्त आईंना मदत करण्यासाठीच आहे. चला परत जाऊया.",
+      "hi": "माफ़ कीजिए, यह ऐप सिर्फ़ माँओं की मदद के लिए है। चलिए वापस चलते हैं।"
+    },
     "onb.intro.welcome": {
       "en": "I'm your helper, and I'll be with you throughout your pregnancy. I'll tell you how your body is doing, when to see the doctor, and about government benefits — I'll remind you of all of this. You can talk to me any time.",
       "ta": "நான் உங்க பிரசவ காலம் முழுக்க உங்க கூடவே இருக்கப்போற உதவியாளர். உங்க உடம்பு எப்படி இருக்கு, எப்போ டாக்டரைப் பார்க்கணும், அரசாங்கச் சலுகைகள் பற்றியும் கூறுவேன். — இதெல்லாம் நான் உங்களுக்கு நினைவுபடுத்துவேன். நீங்க எப்போ வேணாலும் என்கிட்ட பேசலாம்.",
@@ -68,11 +82,11 @@
       "hi": "आपका नाम क्या है?"
     },
     "onb.name.readback": {
-      "en": "{name}, what a lovely name! Did I say it right?",
-      "ta": "{name}, ரொம்ப நல்ல பேரு! சரியா சொன்னேனா?",
-      "kn": "{name}, ತುಂಬಾ ಚೆನ್ನಾಗಿರೋ ಹೆಸರು! ಸರಿಯಾಗಿ ಹೇಳಿದ್ನಾ?",
-      "mr": "{name}, किती छान नाव आहे! मी बरोबर म्हटलं ना?",
-      "hi": "{name}, बहुत प्यारा नाम है! मैंने सही बोला ना?"
+      "en": "{name}, what a lovely name! Did I say it right? Say yes to proceed.",
+      "ta": "{name}, ரொம்ப நல்ல பேரு! சரியா சொன்னேனா? தொடர 'ஆமா'ன்னு சொல்லுங்க.",
+      "kn": "{name}, ತುಂಬಾ ಚೆನ್ನಾಗಿರೋ ಹೆಸರು! ಸರಿಯಾಗಿ ಹೇಳಿದ್ನಾ? ಮುಂದುವರಿಯಲು 'ಹೌದು' ಅಂತ ಹೇಳಿ.",
+      "mr": "{name}, किती छान नाव आहे! मी बरोबर म्हटलं ना? पुढे जाण्यासाठी 'हो' म्हणा.",
+      "hi": "{name}, बहुत प्यारा नाम है! मैंने सही बोला ना? आगे बढ़ने के लिए 'हाँ' बोलिए।"
     },
     "onb.name.reask": {
       "en": "Sorry, could you say it once more, slowly?",
@@ -96,11 +110,11 @@
       "hi": "आखिरी बार माहवारी कब आई थी, याद है? बस महीना बता दीजिए, काफ़ी है।"
     },
     "onb.months.readback": {
-      "en": "Okay, you're in month {month} now. Is that right?",
-      "ta": "சரி, நீங்க இப்போ {month} மாசம். சரிதானே?",
-      "kn": "ಸರಿ, ನೀವು ಈಗ {month}ನೇ ತಿಂಗಳು. ಸರಿ ತಾನೇ?",
-      "mr": "बरं, तुम्हाला आता {month}वा महिना चालू आहे. बरोबर ना?",
-      "hi": "ठीक है, आपका अभी {month} महीना चल रहा है। सही है ना?"
+      "en": "Okay, you're in month {month} now. Is that right? Say yes to proceed.",
+      "ta": "சரி, நீங்க இப்போ {month} மாசம். சரிதானே? தொடர 'ஆமா'ன்னு சொல்லுங்க.",
+      "kn": "ಸರಿ, ನೀವು ಈಗ {month}ನೇ ತಿಂಗಳು. ಸರಿ ತಾನೇ? ಮುಂದುವರಿಯಲು 'ಹೌದು' ಅಂತ ಹೇಳಿ.",
+      "mr": "बरं, तुम्हाला आता {month}वा महिना चालू आहे. बरोबर ना? पुढे जाण्यासाठी 'हो' म्हणा.",
+      "hi": "ठीक है, आपका अभी {month} महीना चल रहा है। सही है ना? आगे बढ़ने के लिए 'हाँ' बोलिए।"
     },
     "onb.phone.ask": {
       "en": "I need a mobile number to send you reminders and to call you if needed. Please tell me your number — slowly, two digits at a time is best.",
@@ -110,11 +124,11 @@
       "hi": "आपको रिमाइंडर भेजने और ज़रूरत पड़ने पर फ़ोन करने के लिए एक मोबाइल नंबर चाहिए। अपना नंबर बताइए — धीरे-धीरे, दो-दो अंक करके बताएँ तो अच्छा रहेगा।"
     },
     "onb.phone.readback": {
-      "en": "Your phone number is {phone}. Is that right?",
-      "ta": "உங்க போன் நம்பர் {phone}. சரிதானா?",
-      "kn": "ನಿಮ್ಮ ಫೋನ್ ನಂಬರ್ {phone}. ಸರಿನಾ?",
-      "mr": "तुमचा फोन नंबर {phone} आहे. बरोबर ना?",
-      "hi": "आपका फ़ोन नंबर {phone} है। सही है ना?",
+      "en": "Your phone number is {phone}. Is that right? Say yes to proceed.",
+      "ta": "உங்க போன் நம்பர் {phone}. சரிதானா? தொடர 'ஆமா'ன்னு சொல்லுங்க.",
+      "kn": "ನಿಮ್ಮ ಫೋನ್ ನಂಬರ್ {phone}. ಸರಿನಾ? ಮುಂದುವರಿಯಲು 'ಹೌದು' ಅಂತ ಹೇಳಿ.",
+      "mr": "तुमचा फोन नंबर {phone} आहे. बरोबर ना? पुढे जाण्यासाठी 'हो' म्हणा.",
+      "hi": "आपका फ़ोन नंबर {phone} है। सही है ना? आगे बढ़ने के लिए 'हाँ' बोलिए।",
       "note": "App formats {phone} cleanly in pairs/groups for readback"
     },
     "onb.phone.short": {
@@ -178,7 +192,15 @@
         { "id": "auto_danger", "match": { "intent": "danger" }, "action": "goto_sos_overlay" }
       ],
       "confirmations": [],
+      "voiceCheck": {
+        "enabled": true,
+        "askLineId": "onb.voiceCheck.ask",
+        "rejectLineId": "onb.voiceCheck.mothersOnly",
+        "onYes": "proceed",
+        "onNo": "go_back"
+      },
       "edgeCases": [
+        { "case": "first_try_voice_only", "action": "disable_tile_tap_until_second_try" },
         { "case": "user_taps_tile_while_speaking", "action": "stop_speech_and_choose" },
         { "case": "mic_permission_denied", "sayLineIds": ["common.tapPicture"], "action": "fallback_tap_or_type" }
       ],
@@ -198,11 +220,7 @@
       },
       "input": {
         "voice": true,
-        "tiles": [
-          { "key": "yes", "labelLineId": "common.yes", "icon": "✅" },
-          { "key": "later", "labelLineId": "ui.later", "icon": "⏸️" },
-          { "key": "why", "label": "Why is this needed?", "icon": "❓" }
-        ],
+        "tiles": [],
         "textField": { "enabled": true, "keyboard": "default" },
         "parser": "yes_no"
       },
@@ -230,7 +248,15 @@
         { "id": "auto_danger", "match": { "intent": "danger" }, "action": "goto_sos_overlay" }
       ],
       "confirmations": [],
+      "voiceCheck": {
+        "enabled": true,
+        "askLineId": "onb.voiceCheck.ask",
+        "rejectLineId": "onb.voiceCheck.mothersOnly",
+        "onYes": "proceed",
+        "onNo": "go_back"
+      },
       "edgeCases": [
+        { "case": "first_try_voice_only", "action": "disable_tile_tap_until_second_try" },
         { "case": "user_taps_tile_while_speaking", "action": "stop_speech_and_choose" },
         { "case": "mic_permission_denied", "sayLineIds": ["common.tapPicture"], "action": "fallback_tap_or_type" }
       ],

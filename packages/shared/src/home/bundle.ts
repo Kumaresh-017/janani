@@ -25,7 +25,11 @@ export type HomeBundle = {
     eddSource: EddSource | null;
     eddVerified: boolean;
     sharedPhone: boolean;
+    status?: 'invited' | 'active' | 'verified';
     rchStatus: 'none' | 'applied' | 'registered';
+    rchNumber?: string | null;
+    rchType?: 'new' | 'existing' | null;
+    gravida?: number | null;
     deliveredAt: string | null;
     /** Scheme facts known so far (mothers.facts plus age, gravida, live children). */
     facts: KnownFacts;

@@ -1,0 +1,529 @@
+{
+  "version": "1.0",
+  "flow": "asha_first_visit",
+  "defaults": {
+    "noSpeechMs": 10000,
+    "silenceMs": 2000,
+    "maxReasks": 1,
+    "afterReasksExhausted": "fallback_tap_or_type",
+    "autoListenAfterPrompt": true,
+    "micButtonTappableFallback": true,
+    "liveTranscriptInField": true,
+    "confirm": {
+      "listenMs": 5000,
+      "onSilence": "wait_for_tap_or_voice",
+      "onYes": "save_and_verify",
+      "onNo": "edit_or_reask_field"
+    }
+  },
+  "fields": {
+    "rchNumber": {
+      "required": true,
+      "type": "digits",
+      "normalize": "ascii_digits_only",
+      "translateForMother": false,
+      "saveTo": {
+        "table": "mothers",
+        "column": "rch_number",
+        "alsoSet": {
+          "rch_status": "registered"
+        }
+      },
+      "labels": {
+        "en": "RCH ID",
+        "ta": "RCH ID",
+        "hi": "RCH ID",
+        "mr": "RCH ID",
+        "kn": "RCH ID"
+      }
+    },
+    "rchType": {
+      "required": true,
+      "derivedFrom": "gravida",
+      "rule": "gravida === 1 ? 'new' : 'existing'",
+      "translateForMother": false,
+      "saveTo": {
+        "table": "mothers",
+        "column": "facts.rchType"
+      },
+      "labels": {
+        "en": {
+          "new": "new RCH ID",
+          "existing": "existing ID from her earlier pregnancy"
+        },
+        "ta": {
+          "new": "புது RCH ID",
+          "existing": "போன கர்ப்பத்தோட பழைய ID"
+        },
+        "hi": {
+          "new": "नया RCH ID",
+          "existing": "पिछली प्रेग्नेंसी वाला पुराना ID"
+        },
+        "mr": {
+          "new": "नवीन RCH ID",
+          "existing": "आधीच्या गरोदरपणातला जुना ID"
+        },
+        "kn": {
+          "new": "ಹೊಸ RCH ID",
+          "existing": "ಹಿಂದಿನ ಬಸಿರಿನ ಹಳೆಯ ID"
+        }
+      }
+    },
+    "emergencyContactName": {
+      "required": false,
+      "type": "string",
+      "translateForMother": true,
+      "saveTo": {
+        "table": "emergency_contacts",
+        "column": "name",
+        "priority": 1
+      },
+      "labels": {
+        "en": "Immediate contact",
+        "ta": "அவசர தொடர்பு",
+        "hi": "इमरजेंसी संपर्क",
+        "mr": "तातडीचा संपर्क",
+        "kn": "ತುರ್ತು ಸಂಪರ್ಕ"
+      }
+    },
+    "emergencyContactPhone": {
+      "required": true,
+      "type": "phone_10_digits",
+      "normalize": "e164_in_or_10_digits",
+      "translateForMother": false,
+      "saveTo": {
+        "table": "emergency_contacts",
+        "column": "phone",
+        "priority": 1
+      },
+      "labels": {
+        "en": "Contact phone number",
+        "ta": "தொடர்பு போன் நம்பர்",
+        "hi": "संपर्क फ़ोन नंबर",
+        "mr": "संपर्क फोन नंबर",
+        "kn": "ಸಂಪರ್ಕ ಫೋನ್ ನಂಬರ್"
+      }
+    },
+    "nearbyHospital": {
+      "required": true,
+      "type": "string",
+      "translateForMother": true,
+      "saveTo": {
+        "table": "birth_plan",
+        "item": "hospital",
+        "status": "confirmed"
+      },
+      "labels": {
+        "en": "Nearby hospital",
+        "ta": "பக்கத்து ஆஸ்பத்திரி",
+        "hi": "पास का अस्पताल",
+        "mr": "जवळचं हॉस्पिटल",
+        "kn": "ಹತ್ತಿರದ ಆಸ್ಪತ್ರೆ"
+      }
+    },
+    "gravida": {
+      "required": true,
+      "type": "integer",
+      "min": 1,
+      "translateForMother": false,
+      "saveTo": {
+        "table": "mothers",
+        "column": "gravida"
+      },
+      "labels": {
+        "en": "Pregnancy",
+        "ta": "கர்ப்பம்",
+        "hi": "प्रेग्नेंसी",
+        "mr": "गरोदरपण",
+        "kn": "ಬಸಿರು"
+      },
+      "ordinals": {
+        "1": {
+          "en": "first",
+          "ta": "முதல்",
+          "hi": "पहली",
+          "mr": "पहिलं",
+          "kn": "ಮೊದಲನೇದು"
+        },
+        "2": {
+          "en": "second",
+          "ta": "ரெண்டாவது",
+          "hi": "दूसरी",
+          "mr": "दुसरं",
+          "kn": "ಎರಡನೇದು"
+        },
+        "3": {
+          "en": "third",
+          "ta": "மூணாவது",
+          "hi": "तीसरी",
+          "mr": "तिसरं",
+          "kn": "ಮೂರನೇದು"
+        },
+        "4": {
+          "en": "fourth",
+          "ta": "நாலாவது",
+          "hi": "चौथी",
+          "mr": "चौथं",
+          "kn": "ನಾಲ್ಕನೇದು"
+        },
+        "later": {
+          "en": "later pregnancy",
+          "ta": "அடுத்த கர்ப்பம்",
+          "hi": "बाद की प्रेग्नेंसी",
+          "mr": "नंतरचं गरोदरपण",
+          "kn": "ನಂತರದ ಬಸಿರು"
+        }
+      }
+    }
+  },
+  "lines": {
+    "visit.status.pending": {
+      "en": "Pending ASHA visit",
+      "ta": "ஆஷா வருகை நிலுவையில் உள்ளது",
+      "hi": "आशा विज़िट बाकी है",
+      "mr": "आशा भेट बाकी आहे",
+      "kn": "ಆಶಾ ಭೇಟಿ ಬಾಕಿ ಇದೆ"
+    },
+    "visit.status.verified": {
+      "en": "Verified",
+      "ta": "வெரிஃபை ஆனது",
+      "hi": "वेरिफ़ाइड",
+      "mr": "व्हेरिफाय झालं",
+      "kn": "ವೆರಿಫೈ ಆಗಿದೆ"
+    },
+    "visit.prompt.intro": {
+      "en": "{mother_name} is waiting for your visit. After meeting her, tell me her RCH ID, emergency contact number, nearby hospital, and pregnancy number. Tap the mic button when you finish speaking.",
+      "ta": "{mother_name} நீங்க வருவீங்கன்னு காத்திருக்காங்க. அவங்கள பார்த்துட்டு, அவங்களோட RCH ID, அவசர தொடர்பு போன் நம்பர், பக்கத்து ஆஸ்பத்திரி, எத்தனாவது கர்ப்பம்னு சொல்லுங்க. பேசி முடிச்சதும் மைக் பட்டனை அழுத்துங்க.",
+      "hi": "{mother_name} आपके आने का इंतज़ार कर रही हैं। उनसे मिलने के बाद बताइए: उनका RCH ID, इमरजेंसी फ़ोन नंबर, पास का अस्पताल, और ये कौन-सी प्रेग्नेंसी है। बोलना पूरा होने पर माइक बटन दबाइए।",
+      "mr": "{mother_name} तुमची वाट बघतेय. तिला भेटून झाल्यावर सांगा: तिचा RCH ID, तातडीचा फोन नंबर, जवळचं हॉस्पिटल, आणि कितवं गरोदरपण आहे. बोलून झाल्यावर माईक बटण दाबा.",
+      "kn": "{mother_name} ನೀವು ಬರೋದಕ್ಕೆ ಕಾಯ್ತಾ ಇದ್ದಾರೆ. ಅವರನ್ನು ನೋಡಿದ ಮೇಲೆ ಅವರ RCH ID, ತುರ್ತು ಫೋನ್ ನಂಬರ್, ಹತ್ತಿರದ ಆಸ್ಪತ್ರೆ, ಮತ್ತು ಎಷ್ಟನೇ ಬಸಿರು ಅಂತ ಹೇಳಿ. ಮಾತಾಡಿ ಮುಗಿಸಿದ ಮೇಲೆ ಮೈಕ್ ಬಟನ್ ಒತ್ತಿ."
+    },
+    "visit.prompt.reask": {
+      "en": "I didn't hear you. Please tell me her RCH ID, emergency contact number, nearby hospital, and pregnancy number.",
+      "ta": "எனக்கு கேக்கல. அவங்களோட RCH ID, அவசர தொடர்பு போன் நம்பர், பக்கத்து ஆஸ்பத்திரி, எத்தனாவது கர்ப்பம்னு சொல்லுங்க.",
+      "hi": "मुझे सुनाई नहीं दिया। कृपया उनका RCH ID, इमरजेंसी फ़ोन नंबर, पास का अस्पताल, और प्रेग्नेंसी नंबर बताइए।",
+      "mr": "मला ऐकू आलं नाही. कृपया तिचा RCH ID, तातडीचा फोन नंबर, जवळचं हॉस्पिटल, आणि गरोदरपण क्रमांक सांगा.",
+      "kn": "ನನಗೆ ಕೇಳಿಸಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಅವರ RCH ID, ತುರ್ತು ಫೋನ್ ನಂಬರ್, ಹತ್ತಿರದ ಆಸ್ಪತ್ರೆ, ಮತ್ತು ಬಸಿರು ಸಂಖ್ಯೆ ಹೇಳಿ."
+    },
+    "visit.readback.confirm": {
+      "en": "Here's what I got: RCH ID {rch_id}, {rch_type_label}. Emergency contact number: {contact_phone}. Nearby hospital: {hospital}. Pregnancy: {pregnancy_order}. Please check and tap Save.",
+      "ta": "நான் புரிஞ்சுகிட்டது இது: RCH ID {rch_id}, {rch_type_label}. அவசர தொடர்பு நம்பர்: {contact_phone}. பக்கத்து ஆஸ்பத்திரி: {hospital}. கர்ப்பம்: {pregnancy_order}. சரிபார்த்து சேமிக்கவும்.",
+      "hi": "मैंने ये समझा: RCH ID {rch_id}, {rch_type_label}। इमरजेंसी नंबर: {contact_phone}। पास का अस्पताल: {hospital}। प्रेग्नेंसी: {pregnancy_order}। कृपया जाँचें और सहेजें।",
+      "mr": "मला असं कळलं: RCH ID {rch_id}, {rch_type_label}. तातडीचा नंबर: {contact_phone}. जवळचं हॉस्पिटल: {hospital}. गरोदरपण: {pregnancy_order}. कृपया तपासा आणि जतन करा.",
+      "kn": "ನನಗೆ ಸಿಕ್ಕಿದ್ದು ಇಷ್ಟು: RCH ID {rch_id}, {rch_type_label}. ತುರ್ತು ನಂಬರ್: {contact_phone}. ಹತ್ತಿರದ ಆಸ್ಪತ್ರೆ: {hospital}. ಬಸಿರು: {pregnancy_order}. ದಯವಿಟ್ಟು ಪರಿಶೀಲಿಸಿ ಉಳಿಸಿ."
+    },
+    "visit.verified.done": {
+      "en": "Thank you. {mother_name} is now verified and her care plan is active.",
+      "ta": "நன்றி. {mother_name} இப்போ வெரிஃபை ஆயிட்டாங்க, அவங்க கவனிப்பு திட்டம் ஆரம்பிச்சாச்சு.",
+      "hi": "धन्यवाद। {mother_name} अब वेरिफ़ाई हो गई हैं और उनकी देखभाल का प्लान चालू हो गया है।",
+      "mr": "धन्यवाद. {mother_name} आता व्हेरिफाय झाली आहे आणि तिच्या काळजीचा प्लॅन सुरू झालाय.",
+      "kn": "ಧನ್ಯವಾದ. {mother_name} ಈಗ ವೆರಿಫೈ ಆಗಿದ್ದಾರೆ, ಅವರ ಆರೈಕೆ ಪ್ಲಾನ್ ಶುರು ಆಗಿದೆ."
+    },
+    "visit.missing.reask": {
+      "en": "I got {captured_fields}, but I didn't catch {missing_fields}. Please say it again.",
+      "ta": "{captured_fields} எல்லாம் கிடைச்சுது, ஆனா {missing_fields} சரியா கேக்கல. இன்னொரு தடவை சொல்லுங்க.",
+      "hi": "{captured_fields} मिल गया, पर {missing_fields} मैं ठीक से सुन नहीं पाई। एक बार फिर से बताइए।",
+      "mr": "{captured_fields} मिळालं, पण {missing_fields} मला नीट ऐकू आलं नाही. परत एकदा सांगा.",
+      "kn": "{captured_fields} ಸಿಕ್ತು, ಆದ್ರೆ {missing_fields} ಸರಿಯಾಗಿ ಕೇಳಿಸ್ಲಿಲ್ಲ. ಇನ್ನೊಂದ್ಸಲ ಹೇಳಿ."
+    },
+    "visit.missing.filled": {
+      "en": "Got it, {filled_summary}.",
+      "ta": "சரி, {filled_summary}.",
+      "hi": "ठीक है, {filled_summary}।",
+      "mr": "बरं, {filled_summary}.",
+      "kn": "ಸರಿ, {filled_summary}."
+    },
+    "visit.correct.ask": {
+      "en": "No problem. Say the detail you want to change, or tap any field to edit it.",
+      "ta": "பரவாயில்ல. மாற்ற வேண்டிய விவரத்தைச் சொல்லுங்க, இல்ல எந்தப் பகுதியையும் தொட்டு திருத்துங்க.",
+      "hi": "कोई बात नहीं। जो जानकारी बदलनी है वो बोलिए, या किसी भी हिस्से पर टैप करके सुधारिए।",
+      "mr": "काही हरकत नाही. जी माहिती बदलायची आहे ती सांगा, किंवा कोणत्याही भागावर टॅप करून दुरुस्त करा.",
+      "kn": "ಪರವಾಗಿಲ್ಲ. ಬದಲಾಯಿಸಬೇಕಾದ ವಿವರ ಹೇಳಿ, ಅಥವಾ ಯಾವುದಾದರೂ ಕ್ಷೇತ್ರವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ ತಿದ್ದುಪಡಿ ಮಾಡಿ."
+    },
+    "visit.mother.verifiedBanner": {
+      "en": "Your ASHA has verified your visit and your care plan is now active.",
+      "ta": "உங்க ஆஷா அக்கா உங்களை வெரிஃபை பண்ணிட்டாங்க, உங்க கவனிப்பு திட்டம் இப்போ ஆரம்பிச்சாச்சு.",
+      "hi": "आपकी आशा दीदी ने आपकी विज़िट वेरिफ़ाई कर दी है और आपकी देखभाल का प्लान चालू हो गया है।",
+      "mr": "तुमच्या आशा ताईंनी तुमची भेट व्हेरिफाय केली आहे आणि तुमच्या काळजीचा प्लॅन सुरू झालाय.",
+      "kn": "ನಿಮ್ಮ ಆಶಾ ಅಕ್ಕ ನಿಮ್ಮ ಭೇಟಿಯನ್ನು ವೆರಿಫೈ ಮಾಡಿದ್ದಾರೆ ಮತ್ತು ನಿಮ್ಮ ಆರೈಕೆ ಪ್ಲಾನ್ ಶುರು ಆಗಿದೆ."
+    }
+  },
+  "steps": [
+    {
+      "id": "capture_visit_details",
+      "order": 1,
+      "type": "multi_field_voice_extract",
+      "required": true,
+      "confirmModify": true,
+      "prompt": {
+        "lineIds": ["visit.prompt.intro"],
+        "params": {
+          "mother_name": "$mother.name"
+        },
+        "reaskLineId": "visit.prompt.reask",
+        "explainFirstLineId": null
+      },
+      "input": {
+        "voice": true,
+        "autoListen": true,
+        "tiles": [],
+        "textField": {
+          "enabled": true,
+          "keyboard": "default",
+          "multiline": true,
+          "liveTranscript": true
+        },
+        "parser": "asha_visit_extract_api"
+      },
+      "responses": [
+        {
+          "id": "all_fields_extracted",
+          "match": {
+            "missingCount": 0
+          },
+          "action": "populate_review_cards",
+          "next": "readback_confirm"
+        },
+        {
+          "id": "some_fields_missing",
+          "match": {
+            "missingCount": ">0"
+          },
+          "action": "merge_partial_fields",
+          "next": "missing_detail_followup"
+        },
+        {
+          "id": "nothing_heard",
+          "match": {
+            "result": "empty"
+          },
+          "sayLineIds": ["visit.prompt.reask"],
+          "action": "reask"
+        }
+      ],
+      "edgeCases": [
+        {
+          "case": "user_taps_mic_while_speaking",
+          "action": "stop_speech_and_start_listening"
+        },
+        {
+          "case": "user_types_note_manually",
+          "action": "stop_speech_and_extract_on_submit"
+        },
+        {
+          "case": "mic_permission_denied",
+          "action": "fallback_tap_or_type"
+        }
+      ],
+      "ui": {
+        "avatarMood": "listening",
+        "showEditableFields": true
+      }
+    },
+    {
+      "id": "missing_detail_followup",
+      "order": 2,
+      "type": "multi_field_voice_extract",
+      "required": true,
+      "confirmModify": true,
+      "prompt": {
+        "lineIds": ["visit.missing.reask"],
+        "params": {
+          "captured_fields": "$capturedFieldNames",
+          "missing_fields": "$missingFieldNames"
+        },
+        "reaskLineId": "visit.missing.reask",
+        "explainFirstLineId": null
+      },
+      "input": {
+        "voice": true,
+        "autoListen": true,
+        "tiles": [],
+        "textField": {
+          "enabled": true,
+          "keyboard": "default",
+          "liveTranscript": true
+        },
+        "parser": "asha_visit_extract_api_merge"
+      },
+      "responses": [
+        {
+          "id": "missing_filled",
+          "match": {
+            "missingCount": 0
+          },
+          "sayLineIds": ["visit.missing.filled"],
+          "action": "populate_review_cards",
+          "next": "readback_confirm"
+        },
+        {
+          "id": "still_missing",
+          "match": {
+            "missingCount": ">0"
+          },
+          "action": "reask_or_inline_edit",
+          "next": "missing_detail_followup"
+        }
+      ],
+      "edgeCases": [
+        {
+          "case": "user_edits_missing_field_inline",
+          "action": "stop_speech_and_recheck_missing"
+        },
+        {
+          "case": "max_reasks_reached",
+          "action": "focus_inline_edit_fields"
+        }
+      ],
+      "ui": {
+        "avatarMood": "encouraging",
+        "highlightMissingFields": true
+      }
+    },
+    {
+      "id": "readback_confirm",
+      "order": 3,
+      "type": "yes_no_or_inline_edit",
+      "required": true,
+      "confirmModify": true,
+      "prompt": {
+        "lineIds": ["visit.readback.confirm"],
+        "params": {
+          "rch_id": "$extracted.rchNumber",
+          "rch_type_label": "$derived.rchTypeLabel",
+          "contact_name": "$extracted.emergencyContactName",
+          "contact_phone": "$extracted.emergencyContactPhone",
+          "hospital": "$extracted.nearbyHospital",
+          "pregnancy_order": "$derived.pregnancyOrderLabel"
+        },
+        "reaskLineId": null,
+        "explainFirstLineId": null
+      },
+      "input": {
+        "voice": true,
+        "autoListen": true,
+        "tiles": [
+          {
+            "key": "yes",
+            "labelLineId": "asha.dash.yes"
+          },
+          {
+            "key": "no",
+            "labelLineId": "asha.dash.no"
+          }
+        ],
+        "inlineEditableFields": [
+          "rchNumber",
+          "emergencyContactPhone",
+          "nearbyHospital",
+          "gravida"
+        ],
+        "parser": "yes_no_or_field_correction"
+      },
+      "responses": [
+        {
+          "id": "confirmed_yes",
+          "match": {
+            "intent": "yes",
+            "examples": [
+              "Yes",
+              "Correct",
+              "Yes, correct",
+              "ஆமா",
+              "சரிதான்",
+              "हाँ",
+              "सही है",
+              "हो",
+              "बरोबर आहे",
+              "ಹೌದು",
+              "ಸರಿ ಇದೆ"
+            ]
+          },
+          "action": "save_and_verify",
+          "next": "verified_done"
+        },
+        {
+          "id": "rejected_no",
+          "match": {
+            "intent": "no",
+            "examples": [
+              "No",
+              "Wrong",
+              "Change",
+              "இல்ல",
+              "தப்பு",
+              "नहीं",
+              "गलत",
+              "नाही",
+              "चुकीचं",
+              "ಇಲ್ಲ",
+              "ತಪ್ಪು"
+            ]
+          },
+          "sayLineIds": ["visit.correct.ask"],
+          "action": "enable_field_correction_voice_or_inline",
+          "next": "readback_confirm"
+        },
+        {
+          "id": "direct_field_correction_spoken",
+          "match": {
+            "intent": "field_patch"
+          },
+          "action": "merge_field_patch",
+          "next": "readback_confirm"
+        }
+      ],
+      "edgeCases": [
+        {
+          "case": "user_taps_field_to_edit",
+          "action": "stop_speech_and_open_inline_editor"
+        },
+        {
+          "case": "user_taps_confirm_button",
+          "action": "stop_speech_and_save_and_verify"
+        }
+      ],
+      "ui": {
+        "avatarMood": "calm",
+        "showEditableFields": true,
+        "showConfirmButtons": true
+      }
+    },
+    {
+      "id": "verified_done",
+      "order": 4,
+      "type": "info",
+      "required": true,
+      "confirmModify": false,
+      "prompt": {
+        "lineIds": ["visit.verified.done"],
+        "params": {
+          "mother_name": "$mother.name"
+        },
+        "reaskLineId": null,
+        "explainFirstLineId": null
+      },
+      "input": {
+        "voice": false,
+        "tiles": [],
+        "textField": {
+          "enabled": false
+        }
+      },
+      "responses": [
+        {
+          "id": "auto_close",
+          "match": {
+            "trigger": "after_speech_plus_2s"
+          },
+          "action": "refresh_asha_and_close_modal"
+        }
+      ],
+      "edgeCases": [],
+      "ui": {
+        "avatarMood": "celebrating"
+      }
+    }
+  ],
+  "openQuestions": []
+}

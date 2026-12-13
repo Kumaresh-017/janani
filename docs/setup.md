@@ -35,7 +35,7 @@ Every value goes in the **one** root `.env` (copied from `.env.example`, which e
 
 | Service | What to do | Keys → file |
 |---|---|---|
-| **Supabase** | New project, region **Mumbai (ap-south-1)**. Settings → API keys. Settings → Database → connection string (session pooler). Account → Access tokens. | `SUPABASE_PROJECT_REF`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (secret key), `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_DB_URL`, `SUPABASE_ACCESS_TOKEN` |
+| **Supabase** | New project, region **Mumbai (ap-south-1)**. Settings → API keys. Settings → Database → connection string (session pooler). Account → Access tokens. | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (secret key), `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_DB_URL`, `SUPABASE_ACCESS_TOKEN` |
 | **Supabase phone login** | Authentication → Sign In / Providers → Phone: enable it, with Twilio as the SMS provider (the trial credentials are fine). Add **test phone numbers** with OTP `123456` for every demo phone. | `DEMO_OTP` in `.env` |
 | **Sarvam AI** | dashboard.sarvam.ai → API key. **Top up credit**: the free ₹100 won't cover about 1,700 clips. `npm run audio:gen -- --dry-run` prints the estimate. | `SARVAM_API_KEY` |
 | **Claude** | platform.claude.com → API keys | `ANTHROPIC_API_KEY` |
@@ -46,13 +46,12 @@ Every value goes in the **one** root `.env` (copied from `.env.example`, which e
 ### Demo phone numbers
 Use E.164 format, for example `+919876543210`. One number is one account and one role, so these must all differ (the seed refuses duplicates).
 - `DEMO_MOTHER_PHONE`: Lakshmi's login on the Android phone. It can be made up (now `+919999900001`); it only needs to be a Supabase test number.
-- `DEMO_ASHA_PHONE_TN`: Selvi, signed in on the iPhone simulator. A real teammate phone: SOS SMS and calls go here.
-- `DEMO_ASHA_PHONE_UP`: Sunita, background data only.
+- `DEMO_ASHA_PHONE`: Selvi, signed in on the iPhone simulator. A real teammate phone: SOS SMS and calls go here.
 - `DEMO_CONTACT_PHONE`: the teammate who receives the family SMS and call.
 - `DEMO_EMERGENCY_NUMBER` (the app reads it through `EXPO_PUBLIC_DEMO_EMERGENCY_NUMBER`): the teammate phone that gets called **instead of 108**. Keep `DEMO_MODE=true` for rehearsals and the finale.
 - `TWILIO_FROM_NUMBER`: the number Twilio gave you (+1), never a personal phone.
 
-Real phones that receive SMS or calls (ASHA TN, contact, emergency) must be Twilio-verified **and** listed in `TWILIO_VERIFIED_NUMBERS`.
+Real phones that receive SMS or calls (ASHA, contact, emergency) must be Twilio-verified **and** listed in `TWILIO_VERIFIED_NUMBERS`.
 
 Phone login (done on 2026-12-10 through the APIs): Supabase → Authentication → Sign In / Providers → Phone is on, sending through the Twilio Messaging Service "Janani" (`TWILIO_MESSAGING_SERVICE_SID`). The mother's and Selvi's numbers are test numbers with OTP `DEMO_OTP` (123456), valid until 31 Jan 2027; extend the date there if rehearsals run later. A third test number, `+919999900009` (same OTP), is for trying self sign-up (Door B); `npm run e2e:onboarding` uses it and deletes what it creates.
 
@@ -87,7 +86,7 @@ stop and carry on later.
 |---|---|
 | Rehearse Lakshmi's two-tap registration again | `npm run db:seed` (puts her back at Door A) |
 | Start the app from the language screen | Long-press the DEMO badge → Debug → Session → "Start over" |
-| Log in as Lakshmi / Selvi / a new mother | `DEMO_MOTHER_PHONE` / `DEMO_ASHA_PHONE_TN` / `9999900009`, code `123456` |
+| Log in as Lakshmi / Selvi / a new mother | `DEMO_MOTHER_PHONE` / `DEMO_ASHA_PHONE` / `9999900009`, code `123456` |
 | Check both doors against the real database | start the API (`npm run api:dev`), then `npm run e2e:onboarding -- --api http://localhost:8080` |
 
 Notes:

@@ -23,7 +23,6 @@ export type Said = { source: VoiceSource; text: string; lang: LangCode; machine:
 let player: AudioPlayer | null = null;
 let generation = 0;
 let modeSet = false;
-let deviceVoices: Promise<Set<string>> | null = null;
 let stopCurrent: (() => void) | null = null;
 
 const cacheDir = () => {
