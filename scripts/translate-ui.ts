@@ -1,6 +1,6 @@
 /**
  * Machine-translates every spoken line into the languages without hand-written text
- * (all of LANGS except the 5 reviewed ones), with Sarvam Translate from the English line.
+ * (all of LANGS except the 5 reviewed ones), using Google Translate (with Claude fallback).
  *
  *   npm run content:translate -- --dry-run         characters and cost, no calls
  *   npm run content:translate                      translate new or changed lines
@@ -20,9 +20,12 @@ import { join } from 'node:path';
 import {
   LANGS, LINES, REVIEWED_LANGS, lineVars, textHash, type LangCode,
 } from '@janani/shared';
-import { TRANSLATE_MAX_CHARS } from '../apps/api/src/services/sarvam';
+import { TRANSLATE_MAX_CHARS } from '../apps/api/src/services/elevenlabs';
+import { createTranslator } from '../apps/api/src/services/translate';
+import { makeClaude } from '../apps/api/src/services/claude';
+import { env } from './lib/db';
 import {
-  P, flags, idMatcher, pacer, parseLangs, readJson, rupees, sarvamFromEnv, whileBusy, writeJson,
+  P, flags, idMatcher, pacer, parseLangs, readJson, whileBusy, writeJson,
 } from './lib/content';
 
 type Generated = { lines: Record<string, string>; src: Record<string, string>; model?: string; at?: string };
@@ -34,10 +37,12 @@ const dry = !!args.flag('dry-run');
 const langs = parseLangs(args.flag('lang'), OTHER);
 for (const l of langs) if (!OTHER.includes(l)) throw new Error(`${l} has hand-written lines: edit content/lines instead`);
 const only = idMatcher(args.flag('only'));
-const sarvam = sarvamFromEnv({ requireKey: !dry });
-const model = sarvam.models.translate;
+const googleApiKey = env('GOOGLE_TRANSLATE_API_KEY') || undefined;
+const claude = makeClaude(env('ANTHROPIC_API_KEY'), env('ANTHROPIC_MODEL') || 'claude-opus-5-5');
+const translator = createTranslator({ googleApiKey, claude });
+const model = googleApiKey ? 'google-translate-v2' : 'google-translate-gtx';
 const status = readJson<Status>(P.reviewStatus, {});
-const pace = pacer(50); // Sarvam allows 60 translate calls a minute
+const pace = pacer(50);
 
 const path = (l: LangCode) => join(P.generated, `${l}.json`);
 const ids = Object.keys(LINES).filter((id) => only(id) && LINES[id]!.en);
@@ -55,7 +60,7 @@ const plans: Plan[] = langs.map((lang) => {
 const total = plans.reduce((n, p) => n + p.chars, 0);
 console.log(`model: ${model} · from English · ${langs.length} languages`);
 for (const p of plans) console.log(`  ${p.lang.padEnd(4)} ${LANGS[p.lang].english.padEnd(10)} ${String(p.todo.length).padStart(4)} lines to translate (${p.chars} chars)`);
-console.log(`total: ${total} characters ≈ ${rupees(total, model)}`);
+console.log(`total: ${total} characters`);
 if (dry) process.exit(0);
 
 const sameVars = (en: string, out: string) => lineVars(en).sort().join(',') === lineVars(out).sort().join(',');
@@ -75,7 +80,7 @@ function batches(todo: string[]): string[][] {
   return out;
 }
 
-const tr = (text: string, to: LangCode) => whileBusy(async () => { await pace(); return sarvam.translate(text, 'en', to); });
+const tr = (text: string, to: LangCode) => whileBusy(async () => { await pace(); return translator(text, 'en', to); });
 
 let failed = 0;
 for (const p of plans) {

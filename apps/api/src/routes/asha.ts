@@ -64,7 +64,7 @@ function buildSchemeFallbackReply(schemes: SchemeChatEligibility[], lang: LangCo
  */
 export async function ashaRoutes(app: FastifyInstance) {
   const r = app.withTypeProvider<ZodTypeProvider>();
-  const { authenticate, events, sarvam, sms, push } = app.deps;
+  const { authenticate, events, voice, sms, push } = app.deps;
   const db = (): SupabaseClient => { if (!app.deps.db) throw notConfigured('the database'); return app.deps.db; };
   const limit = (max: number) => ({ rateLimit: { max, timeWindow: '1 minute' } });
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- rows are typed at each use
@@ -119,7 +119,7 @@ export async function ashaRoutes(app: FastifyInstance) {
     const src = detectScriptLang(clean, hint);
     if (src === targetLang && (targetLang === 'en' || hasTargetScript(clean, targetLang))) return clean;
     if (src === targetLang) return clean;
-    return sarvam.translate(clean, src, targetLang).catch(() => clean);
+    return voice.translate(clean, src, targetLang).catch(() => clean);
   }
 
   // ── ASHA Today ────────────────────────────────────────────────────────────
@@ -431,7 +431,7 @@ export async function ashaRoutes(app: FastifyInstance) {
     const englishTranscript =
       srcLang === 'en'
         ? transcript
-        : await sarvam.translate(transcript, srcLang, 'en').catch((e) => {
+        : await voice.translate(transcript, srcLang, 'en').catch((e) => {
             req.log.warn({ err: String(e).slice(0, 200), from: srcLang }, 'visit-extract translate to en failed, using original');
             return transcript;
           });
@@ -539,7 +539,7 @@ export async function ashaRoutes(app: FastifyInstance) {
       const saved = await persistVerifiedVisit(
         db(),
         {
-          sarvam,
+          voice,
           claude: app.deps.claude,
           warn: (msg, meta) => req.log.warn(meta ?? {}, msg),
         },
@@ -630,7 +630,7 @@ export async function ashaRoutes(app: FastifyInstance) {
       await Promise.all(missing.map(async (x) => {
         const src = isLangCode(x.orig_lang) ? x.orig_lang : detectScriptLang(x.orig_text, 'en');
         try {
-          const translated = await sarvam.translate(x.orig_text, src, viewerLang);
+          const translated = await voice.translate(x.orig_text, src, viewerLang);
           if (translated) {
             const nextTranslations = { ...(x.translations ?? {}), [viewerLang]: translated };
             x.translations = nextTranslations;
@@ -678,7 +678,7 @@ export async function ashaRoutes(app: FastifyInstance) {
     let translated: string | null = null;
     if (to !== from) {
       try {
-        translated = await sarvam.translate(req.body.text, from, to);
+        translated = await voice.translate(req.body.text, from, to);
       } catch (err) {
         req.log.warn({ err: String(err).slice(0, 200), from, to }, 'chat translate failed, will retry on backfill');
         translated = null;
@@ -769,18 +769,17 @@ export async function ashaRoutes(app: FastifyInstance) {
         return { danger: null, safety: safety.kind, faq: null, escalate: true, category: 'symptom' };
       }
 
-      const en = lang === 'en' ? req.body.text : await sarvam.translate(req.body.text, lang, 'en').catch(() => req.body.text);
+      const en = lang === 'en' ? req.body.text : await voice.translate(req.body.text, lang, 'en').catch(() => req.body.text);
       const next = ok(await db().from('checkups').select('kind, due_date').eq('mother_id', m.id).is('done_at', null).order('due_date').limit(1)) as { kind: string; due_date: string }[];
       const month = m.edd ? gestation(m.edd, todayIso()).month : null;
-      const ctx = { faqs: FAQS, month, nextCheckup: next[0] ? `${next[0].kind} on ${next[0].due_date}` : null };
+      const ctx = { faqs: FAQS, month, nextCheckup: next[0] ? `${next[0].kind} on ${next[0].due_date}` : null, history };
 
-      // Route first; if already in a multi-turn scheme chat and not a medicine/symptom escalation, stay in scheme mode.
+      // Route first (with recent conversation context so short follow-ups stay on topic).
       const routed = app.deps.claude
         ? await app.deps.claude.ask(en, ctx).catch((e) => { req.log.warn({ err: String(e).slice(0, 200) }, 'claude failed, keyword fallback'); return keywordAsk(en); })
         : keywordAsk(en);
 
-      const isOngoingScheme = history.length > 0 && routed.category !== 'symptom' && routed.category !== 'medicine' && routed.category !== 'faq';
-      const isScheme = routed.category === 'scheme' || isOngoingScheme;
+      const isScheme = routed.category === 'scheme';
 
       if (isScheme) {
         const hospitalRow = ok(
@@ -843,7 +842,7 @@ export async function ashaRoutes(app: FastifyInstance) {
           await Promise.all(
             targetLangs.map(async (target) => {
               try {
-                const tr = await sarvam.translate(summaryEn, 'en', target);
+                const tr = await voice.translate(summaryEn, 'en', target);
                 if (tr) translations[target] = tr;
               } catch (err) {
                 req.log.warn({ err: String(err).slice(0, 200), to: target }, 'scheme handoff translate failed');
@@ -896,6 +895,35 @@ export async function ashaRoutes(app: FastifyInstance) {
       if (routed.category === 'tell_asha' && routed.message) {
         await db().from('chat_messages').insert({ mother_id: m.id, sender_id: u.id, sender_role: 'mother', orig_lang: 'en', orig_text: routed.message, translations: {} });
       }
+
+      // When not asking about policies/schemes (and not a matched FAQ / symptom / medicine / tell_asha),
+      // let Claude give a warm, safe generic reply in the mother's language.
+      if ((routed.category === 'unknown' || routed.category === 'schedule') && !routed.escalate && !routed.faq && app.deps.claude) {
+        const genRes = await app.deps.claude
+          .answerGeneral({
+            lang,
+            question: req.body.text,
+            history,
+            profile: { name: m.name, month, nextCheckup: ctx.nextCheckup, ashaName: m.ashas?.name ?? null },
+          })
+          .catch((e) => {
+            req.log.warn({ err: String(e).slice(0, 200) }, 'claude answerGeneral failed, falling back to generic line');
+            return null;
+          });
+        if (genRes?.reply) {
+          if (genRes.escalate) await alert(m.id, m.asha_id, 'question', 'warn', { category: 'symptom', text: en.slice(0, 300) });
+          await events.record({ kind: 'ask.asked', channel: 'app', actorId: u.id, motherId: m.id, detail: { q: en.slice(0, 300), category: routed.category, faq: null } });
+          return {
+            danger: null,
+            faq: null,
+            escalate: !!genRes.escalate,
+            category: routed.category,
+            reply: genRes.reply,
+            closing: !!genRes.closing,
+          };
+        }
+      }
+
       // Kept so her ASHA sees what she asked (mother detail), never the audio.
       await events.record({ kind: 'ask.asked', channel: 'app', actorId: u.id, motherId: m.id, detail: { q: en.slice(0, 300), category: routed.category, faq: routed.faq } });
       return { danger: null, ...routed };

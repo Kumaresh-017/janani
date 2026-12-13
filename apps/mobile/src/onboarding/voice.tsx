@@ -57,7 +57,7 @@ const MONTHS = Array.from({ length: 9 }, (_, i) => i + 1);
 
 /**
  * Screen 3 of the self sign-up (docs §1): ONE voice turn. She says her name and how many months;
- * Sarvam STT → /onboarding/voice-extract → a single confirm card. "Looks right" saves name then
+ * ElevenLabs STT → /onboarding/voice-extract → a single confirm card. "Looks right" saves name then
  * months (the server then marks her onboarded and Home opens). Re-record, or tap-tiles / type as a
  * fallback for whatever the voice turn missed. Nothing here traps her in typing.
  */
@@ -82,7 +82,7 @@ export function VoiceSignup(p: StepProps) {
     if (!r) { setStage('ask'); void say('onb.voice.reask', lang); return; }
     setStage('thinking');
     try {
-      const stt = await api.stt(r.uri, LANGS[lang].voice === 'sarvam' ? lang : 'auto', 'name and months pregnant');
+      const stt = await api.stt(r.uri, LANGS[lang].voice === 'cloud' ? lang : 'auto', 'name and months pregnant');
       const transcript = stt.text.trim();
       // Server extraction; fall back to local multi-field extractor so full sentences never become the name.
       const fromServer = transcript ? await api.voiceExtract(transcript).catch(() => ({ name: null, months: null })) : { name: null, months: null };
@@ -157,7 +157,7 @@ export function VoiceSignup(p: StepProps) {
     if (!r) return;
     setConfirmThinking(true);
     try {
-      const stt = await api.stt(r.uri, LANGS[lang].voice === 'sarvam' ? lang : 'auto', 'confirm details or asha name');
+      const stt = await api.stt(r.uri, LANGS[lang].voice === 'cloud' ? lang : 'auto', 'confirm details or asha name');
       const t = stt.text.trim();
       if (!t) return;
       const matchedAsha = gps.ashas.find((a) => t.toLowerCase().includes(a.name.toLowerCase()));

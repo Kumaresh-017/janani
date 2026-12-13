@@ -14,12 +14,8 @@ import { api, type AshaMother, type AshaMotherSummary } from '@/lib/api';
 import { call } from '@/lib/telephony';
 import { FlaticonIcon, type FlaticonName } from '@/ui/FlaticonIcon';
 
-const PLAN_ITEMS: { key: 'transport' | 'companion' | 'money' | 'hospital' | 'bloodDonor'; icon: FlaticonName; labelKey: 'asha.dash.transport' | 'asha.dash.companion' | 'asha.dash.money' | 'asha.dash.hospital' | 'asha.dash.donor' }[] = [
-  { key: 'transport', icon: 'ambulance', labelKey: 'asha.dash.transport' },
-  { key: 'companion', icon: 'user', labelKey: 'asha.dash.companion' },
-  { key: 'money', icon: 'wallet', labelKey: 'asha.dash.money' },
+const PLAN_ITEMS: { key: 'hospital'; icon: FlaticonName; labelKey: 'asha.dash.hospital' }[] = [
   { key: 'hospital', icon: 'hospital', labelKey: 'asha.dash.hospital' },
-  { key: 'bloodDonor', icon: 'heart', labelKey: 'asha.dash.donor' },
 ];
 
 export function MotherDetailSheet({
@@ -92,12 +88,6 @@ export function MotherDetailSheet({
   const conditions = Array.isArray(facts.conditions) ? (facts.conditions as string[]) : mother.conditions;
 
   const planMap = detail?.bundle?.plan ?? null;
-  const planDoneCount = planMap
-    ? PLAN_ITEMS.filter((p) => {
-        const entry = planMap[p.key];
-        return entry && (entry.status !== 'missing' || !!entry.value);
-      }).length
-    : mother.planCount;
 
   const voiceNotes = (detail?.visits ?? [])
     .filter((v) => v.summary?.text || v.note_text)
@@ -377,7 +367,7 @@ export function MotherDetailSheet({
             {/* Birth plan box */}
             <View style={st.box}>
               <Text style={[st.boxTitle, font]}>
-                {t('asha.dash.birthPlan', undefined, lang)} · {planDoneCount}/5
+                {t('asha.dash.birthPlan', undefined, lang)}
               </Text>
               {PLAN_ITEMS.map((item) => {
                 const entry = planMap?.[item.key];

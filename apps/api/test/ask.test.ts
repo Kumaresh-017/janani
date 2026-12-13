@@ -125,6 +125,7 @@ describe('POST /ask government scheme enquiries with Claude + ASHA chat handoff'
           closing: false,
         };
       }),
+      answerGeneral: vi.fn().mockResolvedValue({ reply: '' }),
       summarize: vi.fn().mockResolvedValue(''),
       extractOnboarding: vi.fn().mockResolvedValue({ name: null, months: null, phone: null }),
       extractAshaVisit: vi.fn().mockResolvedValue({}),
@@ -137,7 +138,7 @@ describe('POST /ask government scheme enquiries with Claude + ASHA chat handoff'
       db: fake.db,
       claude: fakeClaude,
       push: { send: pushSend },
-      sarvam: {
+      voice: {
         stt: vi.fn(),
         tts: vi.fn(),
         translate: vi.fn().mockImplementation(async (text: string, _from: string, to: string) => `[${to}] ${text}`),
@@ -190,5 +191,57 @@ describe('POST /ask government scheme enquiries with Claude + ASHA chat handoff'
     expect((fake.insertedMessages[0]!.translations as Record<string, string>).ta).toContain('Lakshmi');
     expect(fake.insertedAlerts).toHaveLength(0);
     expect(pushSend).toHaveBeenCalledTimes(1);
+  });
+
+  it('gives a warm generic reply via Claude when the mother is not asking about policies/schemes', async () => {
+    const fake = makeFakeDb();
+    const answerScheme = vi.fn();
+    const answerGeneral = vi.fn().mockResolvedValue({
+      reply: 'வணக்கம் லக்ஷ்மி! நான் நலமாக இருக்கிறேன். நீங்கள் எப்படி இருக்கிறீர்கள்?',
+      closing: false,
+      escalate: false,
+    });
+
+    const fakeClaude: Claude = {
+      ask: vi.fn().mockResolvedValue({ faq: null, escalate: false, category: 'unknown' }),
+      answerScheme,
+      answerGeneral,
+      summarize: vi.fn().mockResolvedValue(''),
+      extractOnboarding: vi.fn().mockResolvedValue({ name: null, months: null, phone: null }),
+      extractAshaVisit: vi.fn().mockResolvedValue({}),
+      translate: vi.fn().mockImplementation(async (t: string) => t),
+    };
+
+    const { config } = loadConfig({ NODE_ENV: 'test', LOG_LEVEL: 'silent' });
+    app = await buildApp(config, [], {
+      authenticate: async (req) => { req.user = motherUser; },
+      db: fake.db,
+      claude: fakeClaude,
+      voice: {
+        stt: vi.fn(),
+        tts: vi.fn(),
+        translate: vi.fn().mockImplementation(async (text: string) => text),
+        models: { stt: 's', tts: 't', speaker: 'v', translate: 'tr' },
+        speakerFor: () => 'v',
+      },
+    });
+
+    const res = await app.inject({
+      method: 'POST',
+      url: '/ask',
+      payload: { text: 'வணக்கம் ஜனனி, எப்படி இருக்கீங்க?', lang: 'ta' },
+    });
+
+    expect(res.statusCode).toBe(200);
+    expect(res.json()).toMatchObject({
+      danger: null,
+      category: 'unknown',
+      reply: 'வணக்கம் லக்ஷ்மி! நான் நலமாக இருக்கிறேன். நீங்கள் எப்படி இருக்கிறீர்கள்?',
+      closing: false,
+    });
+    expect(answerGeneral).toHaveBeenCalledTimes(1);
+    expect(answerScheme).not.toHaveBeenCalled();
+    expect(fake.insertedMessages).toHaveLength(0);
+    expect(fake.insertedAlerts).toHaveLength(0);
   });
 });

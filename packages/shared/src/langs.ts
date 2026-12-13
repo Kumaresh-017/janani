@@ -1,7 +1,7 @@
 /**
  * Supported languages in Janani: Kannada, Tamil, Hindi, Marathi, and English.
- * - `sarvam`: Sarvam language code (STT/TTS/translate).
- * - `voice`: 'sarvam' (cloud TTS/STT voice + device TTS fallback).
+ * - `locale`: BCP-47 locale code (e.g. `kn-IN`, `ta-IN`).
+ * - `voice`: 'cloud' (ElevenLabs cloud TTS/STT voice + device TTS fallback).
  * - All 5 supported languages have reviewed health content, UI strings, and safety rules.
  */
 export const LANG_CODES = ['kn', 'ta', 'hi', 'mr', 'en'] as const;
@@ -17,10 +17,11 @@ export type LangMeta = {
   code: LangCode;
   native: string;
   english: string;
-  sarvam: string;
+  /** BCP-47 locale tag (e.g. `ta-IN`) for speech recognition and TTS. */
+  locale: string;
   /** BCP-47 tag for the phone's TTS (expo-speech) */
   deviceTts: string;
-  voice: 'sarvam' | 'device';
+  voice: 'cloud' | 'device';
   script: Script;
   rtl: boolean;
   /** Health content language */
@@ -28,16 +29,16 @@ export type LangMeta = {
 };
 
 const L = (
-  code: LangCode, native: string, english: string, sarvam: string, voice: LangMeta['voice'],
+  code: LangCode, native: string, english: string, locale: string, voice: LangMeta['voice'],
   script: Script, contentFallback: ReviewedLang, rtl = false,
-): LangMeta => ({ code, native, english, sarvam, deviceTts: sarvam, voice, script, rtl, contentFallback });
+): LangMeta => ({ code, native, english, locale, deviceTts: locale, voice, script, rtl, contentFallback });
 
 export const LANGS: Record<LangCode, LangMeta> = {
-  kn: L('kn', 'ಕನ್ನಡ', 'Kannada', 'kn-IN', 'sarvam', 'Knda', 'kn'),
-  ta: L('ta', 'தமிழ்', 'Tamil', 'ta-IN', 'sarvam', 'Taml', 'ta'),
-  hi: L('hi', 'हिन्दी', 'Hindi', 'hi-IN', 'sarvam', 'Deva', 'hi'),
-  mr: L('mr', 'मराठी', 'Marathi', 'mr-IN', 'sarvam', 'Deva', 'mr'),
-  en: L('en', 'English', 'English', 'en-IN', 'sarvam', 'Latn', 'en'),
+  kn: L('kn', 'ಕನ್ನಡ', 'Kannada', 'kn-IN', 'cloud', 'Knda', 'kn'),
+  ta: L('ta', 'தமிழ்', 'Tamil', 'ta-IN', 'cloud', 'Taml', 'ta'),
+  hi: L('hi', 'हिन्दी', 'Hindi', 'hi-IN', 'cloud', 'Deva', 'hi'),
+  mr: L('mr', 'मराठी', 'Marathi', 'mr-IN', 'cloud', 'Deva', 'mr'),
+  en: L('en', 'English', 'English', 'en-IN', 'cloud', 'Latn', 'en'),
 };
 
 export function isLangCode(x: unknown): x is LangCode {

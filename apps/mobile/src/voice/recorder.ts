@@ -8,7 +8,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { logger } from '@/lib/log';
 import { playbackModeChanged, stopSpeaking } from './player';
 
-/** m4a (AAC), mono, 16 kHz: small uploads, and what Sarvam STT expects for speech. */
+/** m4a (AAC), mono, 16 kHz: small uploads, suitable for cloud STT. */
 export const VOICE_RECORDING: RecordingOptions = {
   extension: '.m4a',
   sampleRate: 16_000,

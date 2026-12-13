@@ -20,9 +20,9 @@ async function make(extra: Record<string, string> = {}, deps: Partial<Deps> = {}
       if (req.headers.authorization !== AUTH.authorization) throw unauthorized();
       req.user = mother;
     },
-    sarvam: {
-      models: { stt: 'saaras:v3', tts: 'bulbul:v4-flash', speaker: 'roopa_hi_companion', translate: 'sarvam-translate:v1' },
-      speakerFor: (lang) => (lang === 'en' ? 'roopa_en_conversational' : 'roopa_hi_companion'),
+    voice: {
+      models: { stt: 'scribe_v2', tts: 'eleven_flash_v2_5', speaker: 'voice_default', translate: 'google' },
+      speakerFor: (lang) => (lang === 'en' ? 'voice_en' : 'voice_default'),
       stt: async (_a, mime, lang) => { calls.push(`stt:${mime}:${lang}`); return { text: 'எனக்கு இரத்தப்போக்கு', lang: lang === 'auto' ? 'ta' : lang }; },
       tts: async () => new Uint8Array([1]),
       translate: async (t, f, to) => { calls.push(`tr:${f}>${to}`); return `[${to}] ${t}`; },
@@ -69,20 +69,19 @@ describe('POST /stt', () => {
 });
 
 describe('POST /tts', () => {
-  it('returns a signed URL for a Bulbul language', async () => {
+  it('returns a signed URL for a cloud-voice language', async () => {
     const calls = await make();
     const res = await app.inject({ method: 'POST', url: '/tts', headers: AUTH, payload: { text: 'வணக்கம்', lang: 'ta' } });
     expect(res.statusCode).toBe(200);
     expect(res.json()).toEqual({ url: 'https://storage.test/x.mp3', cached: false, expiresInSec: 86400 });
-    expect(calls).toContain('tts:ta:roopa_hi_companion');
+    expect(calls).toContain('tts:ta:voice_default');
     await app.inject({ method: 'POST', url: '/tts', headers: AUTH, payload: { text: 'Hello', lang: 'en' } });
-    expect(calls).toContain('tts:en:roopa_en_conversational');
+    expect(calls).toContain('tts:en:voice_en');
   });
-  it('tells the app to use the phone voice where Sarvam has none', async () => {
+  it('rejects unsupported languages', async () => {
     await make();
     const res = await app.inject({ method: 'POST', url: '/tts', headers: AUTH, payload: { text: 'নমস্কাৰ', lang: 'as' } });
-    expect(res.statusCode).toBe(422);
-    expect(res.json()).toMatchObject({ error: 'no_voice', fallback: 'device' });
+    expect(res.statusCode).toBe(400);
   });
   it('validates text length', async () => {
     await make();

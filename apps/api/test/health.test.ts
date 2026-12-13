@@ -42,7 +42,7 @@ describe('GET /healthz', () => {
     expect(res.statusCode).toBe(200);
     expect(res.headers['x-request-id']).toBe('test-req-0001');
     expect(res.json()).toMatchObject({ ok: true, service: 'janani-api', languages: 23, configured: false });
-    expect(JSON.stringify(res.json())).not.toContain('SARVAM_API_KEY');
+    expect(JSON.stringify(res.json())).not.toContain('ELEVENLABS_API_KEY');
     await app.close();
   });
 

@@ -103,7 +103,7 @@ function parseEnv(file) {
 
 const OPTIONAL = new Set([
   'JANANI_UPLOAD_STORE_FILE', 'JANANI_UPLOAD_STORE_PASSWORD', 'JANANI_UPLOAD_KEY_PASSWORD',
-  'SARVAM_TTS_SPEAKER_BY_LANG',
+  'ELEVENLABS_VOICE_BY_LANG', 'GOOGLE_TRANSLATE_API_KEY',
 ]);
 
 const envFile = join(root, '.env');

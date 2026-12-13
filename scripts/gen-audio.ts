@@ -7,7 +7,7 @@
  *   npm run audio:gen -- --lang ta --only 'sos.*,aid.*'
  *   npm run audio:gen -- --force                ignore the mp3 cache (pays again)
  *
- * - Voice: SARVAM_TTS_MODEL / SARVAM_TTS_SPEAKER (+ SARVAM_TTS_SPEAKER_BY_LANG), normal pace.
+ * - Voice: ELEVENLABS_TTS_MODEL / ELEVENLABS_VOICE_ID (+ ELEVENLABS_VOICE_BY_LANG), normal pace.
  * - Only changed lines cost money: raw mp3s are cached in content/.audio-cache by
  *   sha256(voice, language, text), so a re-run after a review re-records only edited lines.
  * - Clips are AAC m4a, mono 22 kHz 32 kbps, with silence trimmed at both ends, in
@@ -138,7 +138,7 @@ let streak = 0;
 let aborted = false;
 
 const save = () => writeJson(P.audioManifestJson, manifest);
-const pace = pacer(90); // Sarvam allows 150 TTS calls a minute; stay well under it
+const pace = pacer(90); // Stay well under ElevenLabs TTS rate limits
 
 await pool(todo, 3, async (j) => {
   if (aborted) return;
@@ -155,8 +155,8 @@ await pool(todo, 3, async (j) => {
   } catch (e) {
     const err = e as { code?: string; message?: string; statusCode?: number };
     failures.push({ id: j.id, folder: j.folder, error: `${err.statusCode ?? ''} ${err.code ?? ''} ${err.message ?? e}`.trim() });
-    if (err.code === 'upstream_no_credit' && !aborted) { aborted = true; console.error('Sarvam account is out of credit: top up at dashboard.sarvam.ai, then run npm run audio:gen again (it resumes).'); }
-    else if (++streak >= 5) { aborted = true; console.error('5 failures in a row: stopping (out of Sarvam credit, or the network is down?)'); }
+    if (err.code === 'upstream_no_credit' && !aborted) { aborted = true; console.error('ElevenLabs account is out of credit: top up at elevenlabs.io, then run npm run audio:gen again (it resumes).'); }
+    else if (++streak >= 5) { aborted = true; console.error('5 failures in a row: stopping (out of ElevenLabs credit, or the network is down?)'); }
   }
   if (++done % 50 === 0) { save(); console.log(`  ${done}/${todo.length}`); }
 });
@@ -204,7 +204,7 @@ function writeManifestTs(m: AudioManifest): void {
   }
   lines.push('};');
   lines.push('');
-  lines.push('/** Language tiles: each says its own name (a Hindi voice for languages Sarvam cannot speak). */');
+  lines.push('/** Language tiles: each says its own name. */');
   lines.push('export const TILE_CLIPS: Record<string, Clip> = {');
   for (const code of Object.keys(m.tiles).sort()) {
     const file = join(P.mobileAudio, 'tiles', `${clipName(code)}.m4a`);

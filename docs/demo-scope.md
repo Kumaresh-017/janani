@@ -47,10 +47,10 @@ The demo is for the hackathon finale. The team runs it on its own devices: a sid
 ## Risks
 | Risk | Mitigation |
 |---|---|
-| Assamese and Maithili (Assam, Bihar) have no Sarvam voice, and phones often have no voice for them either | Demo those states in Hindi or English; show text-only mode honestly |
+| Languages without a cloud voice may also lack a phone voice | Demo in the 5 supported languages (kn, ta, hi, mr, en); show text-only fallback honestly |
 | Twilio trial only reaches verified numbers | Verify the teammates' and a judge-volunteer's numbers before the demo; SIM SMS as backup |
 | Venue Wi-Fi fails | The airplane-mode SOS and offline FAQs become part of the demo |
-| Sarvam credit runs out | Pre-generate all static audio; top up before the demo |
+| ElevenLabs credit runs out | Pre-generate all static audio; top up before the demo |
 | Pressing SOS during rehearsal dials real 108 | Use a `DEMO_EMERGENCY_NUMBER` env override when rehearsing |
 
 ## Day plan (about 3 people)
@@ -58,7 +58,7 @@ The demo is for the hackathon finale. The team runs it on its own devices: a sid
 | Day | Track A: Mobile | Track B: API and data | Track C: Content and voice |
 |---|---|---|---|
 | D1 | Expo dev build running on the Android phone; navigation shell; design tokens | Supabase schema, RLS and seed; Fastify on App Runner; `/stt` and `/tts` | Port i18n; fix the danger matcher and add tests; start the 40-week table |
-| D2 | Language picker, consent, OTP, Day-1 questions (both ways in) | `/mothers/invite`, role from the allow-list, `/schemes/eligible` rules engine | Translate UI into 22 languages; record question prompts with Sarvam |
+| D2 | Language picker, consent, OTP, Day-1 questions (both ways in) | `/mothers/invite`, role from the allow-list, `/schemes/eligible` rules engine | Translate UI strings; record question prompts with ElevenLabs |
 | D3 | Home: baby card, next thing to do, plan, check-ups, money | Check-ups and reminder jobs (`pg_cron`) | Week content in 5 languages; scheme JSON for central + TN + MH |
 | D4 | SOS screens; Android native SMS and call module | `/sos`, Twilio SMS and voice, escalation, `/loc/:token` | First-aid scripts and audio; danger picture grid |
 | D5 | ASHA Today view, mother detail, add mother, photo upload | `/asha/today`, closing actions, Storage policies | Seed mothers across 6 states; lighter scheme JSON for GJ/UP/BR/AS |

@@ -96,7 +96,7 @@ export function makeTwilioCalls(c: TwilioKeys, fetcher: typeof fetch = fetch): C
 const xml = (s: string) => s.replace(/[<>&"']/g, (ch) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' })[ch]!);
 
 /**
- * What the called phone hears, twice: a pre-made Sarvam clip (Storage call-audio bucket) when
+ * What the called phone hears, twice: a pre-made ElevenLabs clip (Storage call-audio bucket) when
  * there is one, else Twilio's own Indian-language voice reading the same text.
  */
 export function callTwiml(o: { clipUrl?: string | null; text: string; lang: string }): string {

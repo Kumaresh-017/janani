@@ -10,9 +10,9 @@
 |---|---|
 | App | One Expo app: TypeScript, Expo Router, **dev build** (not Expo Go). The role comes from the phone number: ASHA numbers are on a seeded allow-list, every other number is a mother. |
 | Demo devices | Sideloaded Android APK (real SOS: direct call, silent SMS) and the iPhone simulator |
-| Speech-to-text | Sarvam Saaras v3 (22 scheduled languages + English). Record m4a with expo-audio and send it to the REST API (clips under 30 s). Fallbacks, in order: device recognizer, picture tiles, typing. |
-| Text-to-speech | Sarvam Bulbul **v4-flash**, voice `roopa_hi_companion` (chosen by listening tests on 2026-12-10), for its 10 scheduled languages + English. Phone TTS (`expo-speech`) for the other 12. Text only when the phone has no voice for the language. |
-| Translation | Sarvam Translate (22 languages): chat, plus UI strings at build time |
+| Speech-to-text | ElevenLabs Scribe v2 (`scribe_v2`). Record m4a with expo-audio and send it to the REST API (clips under 30 s). Fallbacks, in order: device recognizer, picture tiles, typing. |
+| Text-to-speech | ElevenLabs Flash v2.5 (`eleven_flash_v2_5`) with per-language Indian voices (`ELEVENLABS_VOICE_BY_LANG`). Phone TTS (`expo-speech`) as offline fallback. Text only when the phone has no voice for the language. |
+| Translation | Google Translate (with Claude fallback): real-time chat and visit verification fields |
 | LLM | Claude Opus 5.5 (`claude-opus-5-5`) |
 | Languages | **UI, registration and SOS in all 22** (marked machine-translated). **Reviewed health content in 5**: Tamil, Hindi, Marathi, Gujarati, English. Other languages fall back to Hindi or English health content, with a note saying so. |
 | States (schemes + seed) | Central schemes, plus Assam, Bihar, Tamil Nadu, Maharashtra, Gujarat, Uttar Pradesh |
@@ -30,9 +30,8 @@
 
 | Group | Languages | Voice out | Voice in | Health content |
 |---|---|---|---|---|
-| Reviewed (demo) | ta, hi, mr, gu, en | Sarvam + bundled clips | Sarvam | Reviewed |
-| Sarvam voice | bn, te, kn, ml, od, pa | Sarvam | Sarvam | Hindi/English fallback |
-| Device voice | as, brx, doi, ks, kok, mai, mni, ne, sa, sat, sd, ur | `expo-speech` if the phone has a voice, else text only | Sarvam | Hindi/English fallback |
+| Reviewed (demo) | kn, ta, hi, mr, en | ElevenLabs + bundled clips | ElevenLabs | Reviewed |
+| Device fallback | Offline / unsupported | `expo-speech` if the phone has a voice, else text only | Device / tiles | Reviewed |
 
 - The app checks which voices the phone has with `Speech.getAvailableVoicesAsync()`.
 - When there is no voice, it shows "Voice not available on this phone, reading text."
@@ -56,7 +55,7 @@ flowchart TB
     SB[(Supabase ap-south-1<br/>Postgres + RLS · Auth · Realtime · Storage · pg_cron)]
   end
 
-  SARVAM[Sarvam<br/>STT · TTS · Translate]
+  VOICE[ElevenLabs<br/>STT · TTS]
   CLAUDE[Claude Opus 5.5]
   TWILIO[Twilio<br/>SMS · Voice]
   PUSH[Expo Push]
@@ -68,7 +67,7 @@ flowchart TB
   Device <-- Realtime --> SB
   SOSM -- offline --> SIM
   API <--> SB
-  API --> SARVAM & CLAUDE & TWILIO & PUSH
+  API --> VOICE & CLAUDE & TWILIO & PUSH
   TWILIO -- webhooks --> API
 ```
 
@@ -83,7 +82,7 @@ flowchart TB
   - `pg_cron`, for timers
   
   Phone OTP needs an SMS provider, so the demo uses Supabase test phone numbers.
-- **The Fastify API** holds every secret and does all orchestration: Sarvam, Claude, Twilio, Expo Push, the SOS state machine, the live-location page and Twilio webhooks.
+- **The Fastify API** holds every secret and does all orchestration: ElevenLabs, Google Translate, Claude, Twilio, Expo Push, the SOS state machine, the live-location page and Twilio webhooks.
   - It is TypeScript like the app, so both share `packages/shared` (zod schemas, safety rules, scheme rules, i18n keys).
   - It validates schemas out of the box and stays small.
   - NestJS is too heavy for one week. Express has no typed validation.
@@ -94,9 +93,9 @@ flowchart TB
 
 | Method | Path | Purpose |
 |---|---|---|
-| POST | `/stt` | m4a, language → text (Sarvam Saaras v3) |
-| POST | `/tts` | text, language → audio URL (Sarvam Bulbul v4-flash, cached in Storage by hash) |
-| POST | `/translate` | text, source, target → text (Sarvam Translate) |
+| POST | `/stt` | m4a, language → text (ElevenLabs Scribe v2) |
+| POST | `/tts` | text, language → audio URL (ElevenLabs Flash v2.5, cached in Storage by hash) |
+| POST | `/translate` | text, source, target → text (Google Translate, Claude fallback) |
 | POST | `/ask` | Ask Janani: question + mother context → grounded answer + flags (Claude) |
 | POST | `/mothers/invite` | ASHA door A: create invited mother, send SMS invite |
 | GET | `/schemes/eligible` | rules engine over scheme JSON → eligible / applied / received |
@@ -107,7 +106,7 @@ flowchart TB
 | POST | `/chat/send` | voice/text → STT → translate → save → Realtime |
 | GET | `/asha/today` | grouped action list for the ASHA |
 | POST | `/visits/summary` | ASHA voice note → Claude summary |
-| POST | `/twilio/status`, `/twilio/voice` | delivery callbacks; TwiML that `<Play>`s pre-made Sarvam audio |
+| POST | `/twilio/status`, `/twilio/voice` | delivery callbacks; TwiML that `<Play>`s pre-made ElevenLabs audio |
 | POST | `/jobs/*` | called by pg_cron: reminders, SOS escalation, week advance |
 
 ## 5. Voice pipelines
@@ -115,14 +114,14 @@ flowchart TB
 ```mermaid
 flowchart LR
   subgraph Out["Janani speaks"]
-    A1[Bundled clip] -->|missing| A2[Cached Sarvam audio]
-    A2 -->|missing| A3[Live Sarvam TTS]
+    A1[Bundled clip] -->|missing| A2[Cached ElevenLabs audio]
+    A2 -->|missing| A3[Live ElevenLabs TTS]
     A3 -->|offline / unsupported| A4[Device TTS]
     A4 -->|no voice| A5[Text only]
   end
   subgraph In["Mother answers"]
     B0[Tap tile] --> P
-    B1[Mic → m4a] --> B2[Sarvam STT]
+    B1[Mic → m4a] --> B2[ElevenLabs STT]
     B2 -->|offline| B3[Device recognizer]
     B3 -->|unavailable| B4[Tiles / Type chip]
     B2 --> P[On-device parsers<br/>yes/no · numbers · months · don't know]
@@ -132,9 +131,9 @@ flowchart LR
   end
 ```
 
-- **Option highlighting:** each option name is a separate clip, played in turn, with its tile highlighted while it plays. Sarvam returns no word timings, so true word-by-word karaoke isn't possible.
+- **Option highlighting:** each option name is a separate clip, played in turn, with its tile highlighted while it plays.
 - **Barge-in:** tapping a tile or the mic stops Janani immediately. Voice barge-in is not used: echo and household noise make it unreliable.
-- **No STT confidence:** Sarvam returns none, so names and numbers are always read back. Choices made by tapping get only a light spoken confirmation.
+- **Read-back:** names and numbers are always read back for confirmation. Choices made by tapping get only a light spoken confirmation.
 - **Danger check:** runs on the device first, on every utterance and every chat message, before anything else happens. `/stt` runs it again on the server, in the language actually heard.
 
 ### Spoken, not written (rule for every line and every danger phrase)
@@ -150,14 +149,14 @@ Listening tests on 2026-12-10 showed the **register** matters more than the voic
 sequenceDiagram
   participant S as Sender (ASHA, Hindi)
   participant API as Fastify
-  participant SV as Sarvam
+  participant EL as ElevenLabs / Translate
   participant SB as Supabase
   participant R as Receiver (Mother, Tamil)
   S->>API: voice note (m4a)
-  API->>SV: STT (hi-IN)
-  SV-->>API: Hindi text
+  API->>EL: STT (hi)
+  EL-->>API: Hindi text
   API-->>S: transcript preview → confirm send
-  API->>SV: Translate hi→ta
+  API->>EL: Translate hi→ta
   API->>SB: insert chat_messages {orig, translations, audio}
   SB-->>R: Realtime new message (Tamil text + ASHA photo)
   R->>API: tap → /tts (ta)
@@ -182,7 +181,6 @@ sequenceDiagram
 - **Gemini free tier**: quotas were cut in 2026, and free-tier prompts may be used for training, which rules it out for health data.
 - **Groq free tier**: fast, but the tokens-per-minute limit is tight.
 - **OpenRouter free models**: rate-limited, and prompts may be logged.
-- **Sarvam-105B**: strong in Indian languages and OpenAI-compatible, but comes with only ₹100 of free credit.
 - **Bhashini** (government): free sign-up, covers 22 languages for speech recognition, speech synthesis and translation; best for low volume.
 - Claude has no free API tier. A demo costs well under $5 ($4 input / $20 output per million tokens).
 
@@ -235,8 +233,8 @@ erDiagram
 | Ambulance | `tel:108` (direct call on Android) | Same; needs no data |
 | First aid | Bundled audio per category | Same |
 | Content | Synced from the database | Bundled 40-week content, FAQs, schemes, scripts |
-| Voice out | Sarvam | Bundled clips, then device TTS, then text |
-| Voice in | Sarvam | Device recognizer where available, then tiles |
+| Voice out | ElevenLabs | Bundled clips, then device TTS, then text |
+| Voice in | ElevenLabs | Device recognizer where available, then tiles |
 | Writes | Direct | Outbox (SOS and chat queues), synced on reconnect |
 | Receiver has no data | n/a | Twilio SMS and voice reach any phone, feature phones included |
 
@@ -247,7 +245,7 @@ The rule: **if the sender is offline, use the SIM; if the receiver is offline, u
 - **Android** direct call (`CALL_PHONE`) and silent SMS (`SEND_SMS`) need custom native modules and a dev build. The Play Store restricts both permissions, so the APK is sideloaded for the demo.
 - **Twilio trial:** reaches only up to 5 verified numbers, may be limited to the sign-up country, and adds a trial notice to calls. Domestic India SMS needs DLT registration; the international route works without it but may be filtered.
 - **There is no public 108 API.** The app can only dial 108.
-- **Sarvam:** REST speech-to-text takes clips under 30 s, in m4a, wav and other formats. New accounts get ₹100 of credit, so pre-generate static audio at build time.
+- **ElevenLabs:** REST speech-to-text takes clips under 30 s, in m4a, wav and other formats. Static audio is pre-generated at build time to minimize live TTS calls and support offline playback.
 
 ## 10. Safety, privacy, compliance
 - **Danger signs: rules come first.** The rules are ported from `janani_old/apps/web/src/safety/` with a bug fixed in `normalise()` (see [review-findings.md](review-findings.md#critical-bug-danger-matcher)). Languages without keyword rules use the danger-sign **picture grid**.
@@ -258,7 +256,7 @@ The rule: **if the sender is offline, use the SIM; if the receiver is offline, u
   - a guardian-consent path for minors
   - a "delete my data" voice command
   - audio deleted after transcription
-  - a one-line data-flow notice: Claude and Sarvam process data outside India; India data residency applies only to the Supabase database
+  - a one-line data-flow notice: Claude and ElevenLabs process data outside India; India data residency applies only to the Supabase database
 - **Live-location token** expires when the SOS is resolved or after 2 hours.
 - **Shared-phone mode:** generic notifications, no auto-play that says her name aloud, picture lock on chat.
 
@@ -270,7 +268,7 @@ janani/
   apps/api           Fastify service (Dockerfile)
   packages/shared    zod schemas · safety rules · scheme rules engine · i18n keys
   content/           week table · FAQs · schemes (central + 6 states) · safety/first-aid scripts · question prompts
-  scripts/           translate UI strings into 22 languages · pre-generate Sarvam audio (5 reviewed languages)
+  scripts/           translate UI strings · pre-generate ElevenLabs audio (5 reviewed languages)
   supabase/          migrations · RLS policies · seed (ASHAs, mothers, facilities, state_numbers)
   assets/            design system, avatar, logos (existing)
   docs/              these documents
@@ -285,7 +283,6 @@ janani/
 | `birthplan/answers.ts`, `flow.ts`, `validate.ts` | Parsers, skip-what's-known check-ins, phone/RCH validators | n/a |
 | `lib/mothers.ts` | Priority sort for the ASHA list | Seed states differ; reseed |
 | `public/assets/avatar/*.png`, logos | 15 avatar expressions | n/a |
-| Git `8c350cb` Sarvam `stt`/`tts` functions | Request shapes | Deno → Node; pin the model; was as/hi/en only |
 | `assets/README.md` | Design tokens, keyframes | Web → React Native styles |
 
-The old audio is robotic gTTS keyed to the old scripts. **Regenerate all of it with Sarvam.**
+The old audio was robotic gTTS keyed to the old scripts and has been regenerated with ElevenLabs.

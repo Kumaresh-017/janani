@@ -98,7 +98,7 @@ flowchart TB
     SB[(Supabase<br/>Postgres + RLS · Phone Auth · Realtime · Storage · pg_cron)]
   end
 
-  VOICE["ElevenLabs (Scribe v2 STT · Flash v2.5 TTS)<br/>+ Sarvam AI fallback"]
+  VOICE["ElevenLabs (Scribe v2 STT · Flash v2.5 TTS)"]
   CLAUDE["Anthropic Claude (Opus 5.5)<br/>Grounded Q&A & Visit Summaries"]
   TWILIO["Twilio (SMS & Voice Calls)"]
   PUSH["Expo Push Notifications"]
@@ -113,7 +113,7 @@ flowchart TB
 ```
 
 - **Deterministic Safety**: Danger detection, SOS escalation, and scheme eligibility run deterministically in `packages/shared` (never delegated to an LLM).
-- **Audio Pipeline**: Bundled static audio clips → Supabase Storage TTS cache → Live ElevenLabs / Sarvam TTS → On-device `expo-speech` fallback → Text fallback.
+- **Audio Pipeline**: Bundled static audio clips → Supabase Storage TTS cache → Live ElevenLabs TTS → On-device `expo-speech` fallback → Text fallback.
 
 ---
 
@@ -124,7 +124,7 @@ janani/
 ├── apps/
 │   ├── api/                    # Fastify 5 REST API (voice, onboarding, home, asha, sos, loc, twilio, jobs)
 │   │   ├── src/routes/         # Zod-validated HTTP route handlers
-│   │   ├── src/services/       # ElevenLabs, Sarvam, Claude, Twilio, Supabase, SOS, Push, Translate
+│   │   ├── src/services/       # ElevenLabs, Claude, Twilio, Supabase, SOS, Push, Translate
 │   │   └── test/               # Vitest unit & integration tests
 │   └── mobile/                 # Expo 58 / React Native 0.88 app (Mother + ASHA)
 │       ├── assets/audio/       # Pre-generated spoken clips (en, hi, kn, mr, ta, tiles)
@@ -159,7 +159,7 @@ janani/
 - **Mobile**: React Native (`0.88`), Expo (`~58`), Expo Router, TypeScript, `expo-sqlite`, `expo-audio`, `expo-speech`, `expo-location`, `expo-notifications`, custom Kotlin/Swift native modules.
 - **API**: Node.js (`>=22.13`), Fastify 5, Zod (`fastify-type-provider-zod`), Pino, Vitest.
 - **Database & Infra**: Supabase (PostgreSQL with Row-Level Security, Phone OTP Auth, Realtime, Storage, `pg_cron`).
-- **AI & Voice**: ElevenLabs (`scribe_v2` STT, `eleven_flash_v2_5` TTS), Sarvam AI (`saaras:v3`, `bulbul:v4-flash`, `sarvam-translate:v1` fallback), Anthropic Claude (`claude-opus-5-5`).
+- **AI & Voice**: ElevenLabs (`scribe_v2` STT, `eleven_flash_v2_5` TTS), Google Translate, Anthropic Claude (`claude-opus-5-5`).
 - **Comms**: Twilio (SMS & Programmable Voice), Expo Push Service.
 
 ---
@@ -172,7 +172,7 @@ janani/
 - **Supabase** project (and Supabase CLI for migrations)
 - **Android Studio / Xcode** (for native dev builds — Janani uses custom native modules and does not run in Expo Go)
 - **Cloudflared** (`cloudflared`) if exposing your local API to a physical phone
-- API keys for **ElevenLabs** (and/or **Sarvam AI**), **Anthropic**, **Twilio**, and **Expo**
+- API keys for **ElevenLabs**, **Anthropic**, **Twilio**, and **Expo**
 
 ### 1. Install Dependencies & Environment Setup
 

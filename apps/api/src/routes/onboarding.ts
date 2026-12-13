@@ -271,7 +271,7 @@ export async function onboardingRoutes(app: FastifyInstance) {
     },
   );
 
-  // Voice sign-up & ASHA add-mother: the phone sends a Sarvam STT transcript; Claude pulls name,
+  // Voice sign-up & ASHA add-mother: the phone sends an STT transcript; Claude pulls name,
   // months, and optional phone (strict JSON, nulls when not clearly spoken). Never guesses.
   r.post(
     '/onboarding/voice-extract',

@@ -34,14 +34,14 @@ describe('endpointing', () => {
 
 describe('voicePlan', () => {
   it('prefers the bundled clip and always ends with text', () => {
-    expect(voicePlan({ hasClip: true, cached: false, online: true, sarvamVoice: true, deviceVoice: true }))
+    expect(voicePlan({ hasClip: true, cached: false, online: true, cloudVoice: true, deviceVoice: true }))
       .toEqual(['bundled', 'live', 'device', 'text']);
   });
   it('offline without a clip: cache, then the phone voice', () => {
-    expect(voicePlan({ hasClip: false, cached: true, online: false, sarvamVoice: true, deviceVoice: true }))
+    expect(voicePlan({ hasClip: false, cached: true, online: false, cloudVoice: true, deviceVoice: true }))
       .toEqual(['cache', 'device', 'text']);
   });
-  it('a language Sarvam cannot speak never goes live', () => {
-    expect(voicePlan({ hasClip: false, cached: false, online: true, sarvamVoice: false, deviceVoice: false })).toEqual(['text']);
+  it('a language without a cloud voice never goes live', () => {
+    expect(voicePlan({ hasClip: false, cached: false, online: true, cloudVoice: false, deviceVoice: false })).toEqual(['text']);
   });
 });

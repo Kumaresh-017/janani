@@ -71,10 +71,36 @@ export type OnboardingExtract = {
   phone: string | null;
 };
 
+export type GeneralChatInput = {
+  lang: LangCode;
+  question: string;
+  history: SchemeChatTurn[];
+  profile: {
+    name: string | null;
+    month: number | null;
+    nextCheckup: string | null;
+    ashaName: string | null;
+  };
+};
+
+export type GeneralChatResult = {
+  /** Janani's warm, generic spoken reply in the mother's selected language. */
+  reply: string;
+  /** True when the mother said goodbye/thanks and the conversation is ending. */
+  closing?: boolean;
+  /** True only if she unexpectedly raised a symptom, illness, or medicine concern. */
+  escalate?: boolean;
+};
+
 export interface Claude {
-  ask(question: string, ctx: { faqs: { id: string; q: string }[]; month: number | null; nextCheckup: string | null }): Promise<AskResult>;
+  ask(
+    question: string,
+    ctx: { faqs: { id: string; q: string }[]; month: number | null; nextCheckup: string | null; history?: SchemeChatTurn[] },
+  ): Promise<AskResult>;
   /** Answer a mother's multi-turn enquiry about government maternity schemes using the saved script and her profile. */
   answerScheme(input: SchemeChatInput): Promise<SchemeChatResult>;
+  /** Give a warm, safe generic reply in her language when she is not asking about government policies/schemes. */
+  answerGeneral(input: GeneralChatInput): Promise<GeneralChatResult>;
   summarize(notes: string[]): Promise<string>;
   /** Pull the name and how many months pregnant from an onboarding voice transcript. Never guesses. */
   extractOnboarding(transcript: string): Promise<OnboardingExtract>;
@@ -131,7 +157,8 @@ STRICT RULES:
    - Tell her clearly that you cannot apply directly, that you have let her ASHA (by name if known) know she needs help with maternity schemes and document verification, and that she can also ask at her nearest Anganwadi centre.
    - Set handoffToAsha=true and provide a short plain-English ashaSummary listing her name (if known) and the exact documents to verify (e.g. "Lakshmi: Asked about maternity schemes. Help check documents: Aadhaar, linked bank account, MCP card.").
 6. Closing: If the mother says she has no more questions / thanks / goodbye, give a warm closing (like the script) and set closing=true.
-7. Medical safety: NEVER give medical advice or prescribe medicine. If she suddenly mentions a symptom, pain, illness, or medicine question, set escalate=true and tell her to contact her ASHA or doctor right away.`;
+7. Non-policy questions: If the mother's latest question is NOT about government policies or schemes, give a short, warm, helpful generic reply in her language without forcing scheme details into the answer (still never give medical advice or prescribe medicine).
+8. Medical safety: NEVER give medical advice or prescribe medicine. If she suddenly mentions a symptom, pain, illness, or medicine question, set escalate=true and tell her to contact her ASHA or doctor right away.`;
 
 const SCHEME_TOOL = {
   name: 'respond_scheme',
@@ -146,6 +173,30 @@ const SCHEME_TOOL = {
       escalate: { type: 'boolean', description: 'True only if she raised a symptom, illness, or medicine concern' },
     },
     required: ['reply', 'handoffToAsha'],
+  },
+};
+
+const GENERAL_SYSTEM = `You are Janani, a warm, supportive voice companion for pregnant women in rural India.
+The mother is asking a general question that is NOT about government policies or maternity schemes. Give a short, warm, helpful generic reply in her selected language.
+
+STRICT RULES:
+1. Respond ONLY in the mother's selected language, using warm, simple, everyday spoken wording suitable to be read aloud (2 to 4 short sentences).
+2. Do NOT bring up government schemes or policy amounts unless she asks about them.
+3. Use her provided context (name, months pregnant, next check-up, ASHA name) gently if relevant, and NEVER invent missing details.
+4. NEVER give medical advice, diagnose symptoms, or recommend any medicine or dosage. If she mentions any pain, bleeding, fever, swelling, illness, or medicine, set escalate=true and warmly advise her to contact her ASHA or doctor right away.
+5. If she says goodbye or thank you to wrap up, reply warmly and set closing=true.`;
+
+const GENERAL_TOOL = {
+  name: 'respond_general',
+  description: 'Return Janani\'s warm generic spoken reply in the mother\'s selected language.',
+  input_schema: {
+    type: 'object' as const,
+    properties: {
+      reply: { type: 'string', description: 'Janani\'s warm generic reply in the mother\'s selected language' },
+      closing: { type: 'boolean', description: 'True when the mother is saying goodbye/thanks and ending the chat' },
+      escalate: { type: 'boolean', description: 'True only if she raised a symptom, illness, or medicine concern' },
+    },
+    required: ['reply'],
   },
 };
 
@@ -198,6 +249,9 @@ export function makeClaude(apiKey: string, model: string): Claude | null {
   const client = new Anthropic({ apiKey, timeout: 20_000, maxRetries: 1 });
   return {
     async ask(question, ctx) {
+      const recentHistory = ctx.history?.length
+        ? `\nRecent conversation:\n${ctx.history.slice(-4).map((t) => `${t.role === 'mother' ? 'Mother' : 'Janani'}: ${t.text}`).join('\n')}\n`
+        : '';
       const res = await client.messages.create({
         model,
         max_tokens: 400,
@@ -206,7 +260,7 @@ export function makeClaude(apiKey: string, model: string): Claude | null {
         tool_choice: { type: 'tool', name: 'route' },
         messages: [{
           role: 'user',
-          content: `FAQs:\n${ctx.faqs.map((f) => `${f.id}: ${f.q}`).join('\n')}\n\nHer month: ${ctx.month ?? 'unknown'}. Next check-up: ${ctx.nextCheckup ?? 'none'}.\n\nHer question (translated to English):\n<question>${question}</question>`,
+          content: `FAQs:\n${ctx.faqs.map((f) => `${f.id}: ${f.q}`).join('\n')}\n\nHer month: ${ctx.month ?? 'unknown'}. Next check-up: ${ctx.nextCheckup ?? 'none'}.${recentHistory}\nHer question (translated to English):\n<question>${question}</question>`,
         }],
       });
       const block = res.content.find((b) => b.type === 'tool_use');
@@ -271,6 +325,46 @@ export function makeClaude(apiKey: string, model: string): Claude | null {
         reply,
         handoffToAsha: !!raw.handoffToAsha,
         ashaSummary: typeof raw.ashaSummary === 'string' && raw.ashaSummary.trim() ? raw.ashaSummary.trim().slice(0, 400) : undefined,
+        closing: !!raw.closing,
+        escalate: !!raw.escalate,
+      };
+    },
+    async answerGeneral(input) {
+      const langMeta = LANGS[input.lang];
+      const contextBlock = [
+        `Target response language: ${langMeta.english} (${langMeta.native}, code: ${input.lang})`,
+        `Mother context:`,
+        `- Name: ${input.profile.name ?? 'unknown'}`,
+        `- Months pregnant: ${input.profile.month ?? 'unknown'}`,
+        `- Next check-up: ${input.profile.nextCheckup ?? 'not scheduled yet'}`,
+        `- Assigned ASHA: ${input.profile.ashaName ?? 'unknown'}`,
+      ].join('\n');
+
+      const messages: Anthropic.MessageParam[] = [
+        ...input.history.slice(-12).map((t) => ({
+          role: (t.role === 'mother' ? 'user' : 'assistant') as 'user' | 'assistant',
+          content: t.text,
+        })),
+        { role: 'user', content: input.question },
+      ];
+
+      const res = await client.messages.create({
+        model,
+        max_tokens: 350,
+        system: [
+          { type: 'text', text: GENERAL_SYSTEM },
+          { type: 'text', text: contextBlock },
+        ],
+        tools: [GENERAL_TOOL],
+        tool_choice: { type: 'tool', name: 'respond_general' },
+        messages,
+      });
+
+      const block = res.content.find((b) => b.type === 'tool_use');
+      const raw = (block && block.type === 'tool_use' ? block.input : {}) as Partial<GeneralChatResult>;
+      const reply = typeof raw.reply === 'string' && raw.reply.trim() ? raw.reply.trim() : '';
+      return {
+        reply,
         closing: !!raw.closing,
         escalate: !!raw.escalate,
       };

@@ -12,7 +12,7 @@ declare const process: { env: Record<string, string | undefined> };
 /**
  * Every static line has a bundled clip in all 5 languages, made from the CURRENT text.
  * Opt-in (`npm run audio:check`): recording is deferred until the content is final (M11),
- * and the app works without clips (live Sarvam speech, then the phone's voice).
+ * and the app works without clips (live ElevenLabs speech, then the phone's voice).
  */
 describe.skipIf(!process.env.AUDIO_CHECK)('audio manifest', () => {
   for (const lang of REVIEWED_LANGS) {

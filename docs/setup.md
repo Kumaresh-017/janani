@@ -37,7 +37,7 @@ Every value goes in the **one** root `.env` (copied from `.env.example`, which e
 |---|---|---|
 | **Supabase** | New project, region **Mumbai (ap-south-1)**. Settings → API keys. Settings → Database → connection string (session pooler). Account → Access tokens. | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (secret key), `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_DB_URL`, `SUPABASE_ACCESS_TOKEN` |
 | **Supabase phone login** | Authentication → Sign In / Providers → Phone: enable it, with Twilio as the SMS provider (the trial credentials are fine). Add **test phone numbers** with OTP `123456` for every demo phone. | `DEMO_OTP` in `.env` |
-| **Sarvam AI** | dashboard.sarvam.ai → API key. **Top up credit**: the free ₹100 won't cover about 1,700 clips. `npm run audio:gen -- --dry-run` prints the estimate. | `SARVAM_API_KEY` |
+| **ElevenLabs** | elevenlabs.io → Profile → API Keys. `npm run audio:gen -- --dry-run` prints the clip estimate. | `ELEVENLABS_API_KEY` |
 | **Claude** | platform.claude.com → API keys | `ANTHROPIC_API_KEY` |
 | **Twilio (trial)** | Get a trial phone number. **Verify** every phone that must receive SMS or calls (teammates, the judge volunteer) under Phone Numbers → Verified Caller IDs. Turn on **India** in Messaging and Voice geo permissions. | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM_NUMBER`, `TWILIO_VERIFIED_NUMBERS` (comma-separated) |
 | **Firebase** (Android push) | New project → add Android app `com.janani.app` → download `google-services.json` to `credentials/` at the repo root. Project settings → Service accounts → generate key, then upload it to Expo (next row). | file path in `GOOGLE_SERVICES_JSON` |
@@ -72,9 +72,9 @@ Every line Janani says lives in `content/lines/*.json` (347 lines; en, ta, hi, m
 1. **Review.** `npm run content:review` writes `content/review/<lang>.csv` (demo lines first). Reviewers fill `ok` (y), `fix` (corrected text, keep every `{placeholder}`), `health_ok` (y, for medical lines) and `comment`, then `npm run content:review -- import ta --by "Name"`. Sign-offs are stored in `content/review/status.json` against the text, so a later edit shows as "changed since review". `npm run content:review -- status` shows what is left.
 2. **Record** (deferred to the end, M11: ta/hi/mr are recorded, gu is partial, en and the language tiles are not; `npm run audio:check` lists what is missing). `npm run audio:gen -- --dry-run` shows what changed and the cost; `npm run audio:gen` re-records only those lines (raw mp3s are cached in `content/.audio-cache`, gitignored, so keep that folder). Output: `apps/mobile/assets/audio/<lang>/*.m4a`, `content/audio-manifest.json` and `apps/mobile/src/voice/audioManifest.generated.ts`. `npm run audio:check` fails while any clip is missing or out of date.
 3. **Phone-call clips.** `npm run audio:upload-call` puts the `call` lines (8 kHz mp3) in the public `call-audio` bucket for Twilio.
-4. **Other 18 languages.** `npm run content:translate -- --dry-run`, then `npm run content:translate` (Sarvam Translate, ≈ ₹525 for everything; `--only 'sos.*,danger.*'` for less). Output `content/generated/<lang>.json`, shown as machine-translated and spoken with the phone's voice (or Sarvam live where it has a voice).
+4. **Machine-translated lines.** `npm run content:translate -- --dry-run`, then `npm run content:translate` (Google Translate with Claude fallback; `--only 'sos.*,danger.*'` for a subset). Output `content/generated/<lang>.json`, shown as machine-translated and spoken with the phone's voice (or ElevenLabs live where configured).
 
-Voice: Bulbul `bulbul:v4-flash`, speaker `roopa_hi_companion`, normal pace (`SARVAM_TTS_*` in `.env`). Changing the voice re-records everything.
+Voice: ElevenLabs `eleven_flash_v2_5` (`ELEVENLABS_TTS_MODEL`, `ELEVENLABS_VOICE_ID`, `ELEVENLABS_VOICE_BY_LANG` in `.env`). Changing the voice re-records affected clips.
 
 ## Registration (M5)
 First run on the phone: language tiles → spoken consent → phone number and code → the server decides:
@@ -93,4 +93,4 @@ Notes:
 - The contact SMS goes through Twilio. On the trial account only numbers in `TWILIO_VERIFIED_NUMBERS` get it;
   others are saved and logged as `twilio.skipped_unverified`.
 - The iPhone simulator has no camera, so the MCP card step opens the photo library there.
-- Speaking an answer needs Sarvam credit (speech-to-text). Without it, each question falls back to the picture tiles after one try.
+- Speaking an answer needs ElevenLabs credit (speech-to-text). Without it, each question falls back to the picture tiles after one try.

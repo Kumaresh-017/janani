@@ -70,7 +70,9 @@ export default function AshaMotherScreen() {
         </Section>
 
         <Section title="Birth plan">
-          {Object.entries(b.plan).map(([k, p]) => <Row key={k} title={planLabel(k)} sub={`${p.status}${p.value ? ` · ${p.value}` : ''}`} />)}
+          {Object.entries(b.plan)
+            .filter(([k]) => !['transport', 'companion', 'money', 'bloodDonor'].includes(k))
+            .map(([k, p]) => <Row key={k} title={planLabel(k)} sub={`${p.status}${p.value ? ` · ${p.value}` : ''}`} />)}
         </Section>
 
         <Section title="Schemes">

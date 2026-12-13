@@ -70,7 +70,7 @@ export function AshaVisitVerifyModal({
 
   // Manual stop: mic stays open continuously until the ASHA taps the mic button to stop.
   const speech = useLiveSpeech({
-    locale: LANGS[lang].sarvam,
+    locale: LANGS[lang].locale,
     manualStop: true,
     onPartial: (partial) => {
       setTranscript(partial);

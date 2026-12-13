@@ -135,7 +135,7 @@ async function setup() {
       if (req.headers.authorization === 'Bearer asha') { req.user = ashaUser; return; }
       throw unauthorized();
     },
-    sarvam: {
+    voice: {
       models: { stt: 's', tts: 't', speaker: 'v', translate: 'tr' },
       speakerFor: () => 'v',
       stt: async () => ({ text: '', lang: 'hi' }),

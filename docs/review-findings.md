@@ -19,11 +19,11 @@ This file records what they found and how the final design ([architecture.md](ar
 
 ## Positives
 - Danger signs are matched by rules, never by the LLM alone. SOS advice comes from pre-approved scripts.
-- Answers are read back before saving. This matters because Sarvam STT returns no confidence score.
+- Answers are read back before saving. This matters because STT returns no word-level confidence score.
 - Scheme eligibility comes from a deterministic rules engine over hand-checked JSON; Claude only explains it.
 - Voice in and voice out each have a clear fallback chain.
 - The design is honest about platform limits: iOS can't auto-dial or send SMS silently, the Twilio trial and DLT have limits, and 108 has no API.
-- Static audio is generated at build time, which protects the ₹100 Sarvam credit.
+- Static audio is generated at build time, which reduces live TTS credit usage and enables offline playback.
 - The ASHA list is ordered urgent first and shows schemes she is eligible for but hasn't applied to.
 - One codebase serves both roles, with types shared between the app and the server.
 
@@ -64,10 +64,7 @@ So "the hospital is far" can raise a seizure alarm.
 Also: `safety/ambulance.ts` returns `'102'` for SOS. Replace it with the `state_numbers` table: 108 for SOS, 102 for planned transport.
 
 ### Corrections to the first draft
-- Sarvam's 11 TTS languages **include English**. That means 10 scheduled languages are covered and **12** need device TTS (not 11).
-- The "Assamese returns 422" error came from the old Edge Function's own guard, not from Sarvam.
-- The old 5-language audio is gTTS (robotic) and keyed to the old scripts, so it must be regenerated. Only 14 human-recorded Tamil clips exist.
-- The old Sarvam code (git `8c350cb`) is Deno Edge Functions, defaults to `saaras:v4`, and supports only as/hi/en.
+- The old 5-language audio was gTTS (robotic) and keyed to the old scripts, so it was regenerated with ElevenLabs. Only 14 human-recorded Tamil clips existed.
 
 ## UX reviewer: top improvements adopted
 
@@ -85,12 +82,9 @@ Also: `safety/ambulance.ts` returns `'102'` for SOS. Replace it with the `state_
 | 10 | **Schemes shown as "money you can get, the next step, what to bring and where"**, with JSSK first | S |
 
 ## Platform and vendor research (Dec 2026)
-- **Sarvam:**
-  - Saaras v3 speech-to-text covers 22 languages + English.
-  - Bulbul v3 voice covers 11 (10 scheduled languages + English).
-  - REST speech-to-text accepts m4a, wav, mp3 and other formats, for clips under 30 s.
-  - New accounts get ₹100 of credit (down from ₹1,000).
-  - Sarvam-30B is deprecated; Sarvam-105B is OpenAI-compatible and paid.
+- **ElevenLabs:**
+  - Scribe v2 speech-to-text covers Indian languages + English and accepts m4a, wav, mp3 and other formats.
+  - Flash v2.5 text-to-speech provides low-latency voices across the 5 supported languages (`kn`, `ta`, `hi`, `mr`, `en`).
 - **Twilio:**
   - Trial accounts reach only verified numbers (up to 5), may be limited to the sign-up country, and add a trial notice to calls.
   - Domestic SMS in India needs DLT registration; the international route doesn't but may be filtered.

@@ -38,7 +38,7 @@ export async function homeRoutes(app: FastifyInstance) {
     const src = detectScriptLang(clean, 'en');
     if (src === targetLang && (targetLang === 'en' || hasTargetScript(clean, targetLang))) return clean;
     if (src === targetLang) return clean;
-    return app.deps.sarvam.translate(clean, src, targetLang).catch(() => clean);
+    return app.deps.voice.translate(clean, src, targetLang).catch(() => clean);
   }
 
   async function bundle(motherId: string, overrideLang?: string) {

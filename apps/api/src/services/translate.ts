@@ -1,12 +1,10 @@
 import type { LangCode } from '@janani/shared';
 import type { Claude } from './claude.js';
-import type { SarvamClient } from './sarvam.js';
 
 export type TranslatorFn = (text: string, from: LangCode | 'auto', to: LangCode) => Promise<string>;
 
 export type TranslatorOptions = {
   googleApiKey?: string;
-  sarvam?: Pick<SarvamClient, 'translate'> | null;
   claude?: Pick<Claude, 'translate'> | null;
   fetch?: typeof fetch;
   maxCacheSize?: number;
@@ -63,7 +61,7 @@ export function needsRetranslation(
 
 /**
  * Google Translate REST client with optional Cloud v2 API key or keyless HTTPS endpoint,
- * plus in-memory caching and Sarvam/Claude fallbacks.
+ * plus in-memory caching and Claude fallback.
  */
 export function createTranslator(opts: TranslatorOptions = {}): TranslatorFn {
   const fetchFn = opts.fetch ?? fetch;
@@ -148,20 +146,7 @@ export function createTranslator(opts: TranslatorOptions = {}): TranslatorFn {
       lastErr = err;
     }
 
-    // 2. Fallback: Sarvam (if configured and source lang is known)
-    if (opts.sarvam && from !== 'auto') {
-      try {
-        const out = (await opts.sarvam.translate(clean, from, to)).trim();
-        if (out) {
-          cacheSet(key, out);
-          return out;
-        }
-      } catch (err) {
-        lastErr = err;
-      }
-    }
-
-    // 3. Fallback: Claude (if configured and source lang is known)
+    // 2. Fallback: Claude (if configured and source lang is known)
     if (opts.claude && from !== 'auto') {
       try {
         const out = (await opts.claude.translate(clean, from, to)).trim();

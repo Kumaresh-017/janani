@@ -1241,7 +1241,7 @@ export const CLIPS: Record<string, Record<string, Clip>> = {
   },
 };
 
-/** Language tiles: each says its own name (a Hindi voice for languages Sarvam cannot speak). */
+/** Language tiles: each says its own name. */
 export const TILE_CLIPS: Record<string, Clip> = {
   "en": { file: require("../../assets/audio/tiles/en.m4a"), hash: "1b9ae0bb" },
   "hi": { file: require("../../assets/audio/tiles/hi.m4a"), hash: "eadfd458" },

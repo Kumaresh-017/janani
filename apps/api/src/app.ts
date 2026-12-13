@@ -32,15 +32,14 @@ import { supabaseMotherStore, type MotherStore } from './services/mothers.js';
 import { makeExpoPush, type Push } from './services/push.js';
 import { makeSos, supabaseSosStore, type SosEngine, type SosStore } from './services/sos.js';
 import { makeTwilioCalls, makeTwilioSms, type Calls, type Sms } from './services/twilio.js';
-import { ElevenLabsClient } from './services/elevenlabs.js';
-import { parseSpeakerMap, SarvamClient } from './services/sarvam.js';
+import { ElevenLabsClient, parseSpeakerMap } from './services/elevenlabs.js';
 import { createTranslator } from './services/translate.js';
 import { makeTtsCache, supabaseBlobStore, type TtsKeyInput } from './services/ttsCache.js';
 
 /** Everything routes use. Built from config; tests pass fakes. */
 export type Deps = {
   authenticate: Authenticator;
-  sarvam: Pick<SarvamClient, 'stt' | 'tts' | 'translate' | 'models' | 'speakerFor'>;
+  voice: Pick<ElevenLabsClient, 'stt' | 'tts' | 'translate' | 'models' | 'speakerFor'>;
   tts: (k: TtsKeyInput) => Promise<{ url: string; cached: boolean; path: string }>;
   events: EventLog;
   /** Mothers, contacts, check-ups and uploads (null without Supabase keys). */
@@ -91,36 +90,26 @@ export async function buildApp(config: Config, missing: string[] = [], overrides
 
   const db = adminClient(config);
   const claude = overrides.claude !== undefined ? overrides.claude : makeClaude(config.ANTHROPIC_API_KEY, config.ANTHROPIC_MODEL);
-  const useSarvamFallback = !config.ELEVENLABS_API_KEY && !!config.SARVAM_API_KEY;
   const googleTranslator = createTranslator({
     googleApiKey: config.GOOGLE_TRANSLATE_API_KEY || undefined,
     claude,
   });
-  const sarvam = overrides.sarvam ?? (useSarvamFallback
-    ? new SarvamClient({
-        apiKey: config.SARVAM_API_KEY,
-        sttModel: config.SARVAM_STT_MODEL,
-        ttsModel: config.SARVAM_TTS_MODEL,
-        speaker: config.SARVAM_TTS_SPEAKER,
-        speakerByLang: parseSpeakerMap(config.SARVAM_TTS_SPEAKER_BY_LANG),
-        translateModel: config.SARVAM_TRANSLATE_MODEL,
-      })
-    : new ElevenLabsClient({
-        apiKey: config.ELEVENLABS_API_KEY,
-        sttModel: config.ELEVENLABS_STT_MODEL,
-        ttsModel: config.ELEVENLABS_TTS_MODEL,
-        voiceId: config.ELEVENLABS_VOICE_ID,
-        voiceByLang: parseSpeakerMap(config.ELEVENLABS_VOICE_BY_LANG),
-        translateFn: (t, f, to) => googleTranslator(t, f, to),
-      }));
+  const voice = overrides.voice ?? new ElevenLabsClient({
+    apiKey: config.ELEVENLABS_API_KEY,
+    sttModel: config.ELEVENLABS_STT_MODEL,
+    ttsModel: config.ELEVENLABS_TTS_MODEL,
+    voiceId: config.ELEVENLABS_VOICE_ID,
+    voiceByLang: parseSpeakerMap(config.ELEVENLABS_VOICE_BY_LANG),
+    translateFn: (t, f, to) => googleTranslator(t, f, to),
+  });
   const deps: Deps = {
     authenticate: overrides.authenticate ?? makeAuthenticator(
       config.SUPABASE_URL ? makeTokenVerifier(config.SUPABASE_URL) : null,
       db ? makeDirectory(db) : null,
     ),
-    sarvam,
+    voice,
     tts: overrides.tts ?? (db
-      ? makeTtsCache(supabaseBlobStore(db, 'tts'), (k) => sarvam.tts(k.text, k.lang, { pace: k.pace }))
+      ? makeTtsCache(supabaseBlobStore(db, 'tts'), (k) => voice.tts(k.text, k.lang, { pace: k.pace }))
       : async () => { throw new HttpError(503, 'not_configured', 'Supabase storage is not configured'); }),
     events: overrides.events ?? makeEventLog(db, app.log, secretValues(config)),
     mothers: overrides.mothers !== undefined ? overrides.mothers : db ? supabaseMotherStore(db) : null,
@@ -170,7 +159,7 @@ export async function buildApp(config: Config, missing: string[] = [], overrides
 
   app.setNotFoundHandler((req, reply) => reply.code(404).send({ error: 'not_found', reqId: req.id }));
 
-  // Per-login limits protect the Sarvam and Claude credit. The key is a hash of the
+  // Per-login limits protect the ElevenLabs and Claude credit. The key is a hash of the
   // bearer token (one per login session), else the client IP.
   await app.register(rateLimit, {
     global: false,

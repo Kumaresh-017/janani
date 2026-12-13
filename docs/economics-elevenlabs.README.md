@@ -1,9 +1,8 @@
 # Janani — Economics (ElevenLabs voice stack)
 
-> Slides 1–3 reproduced in their original format, with the voice stack switched from
-> **Sarvam** to **ElevenLabs** (Scribe v3 STT + Flash v2.5 TTS). USD converted at **₹88/USD**.
-> Only the two voice cost lines change; price, margin and market size are unchanged
-> (Flash keeps cost at ~₹190). See the note at the end for nationwide operating cost.
+> Slides 1–3 with the **ElevenLabs** voice stack (Scribe v2/v3 STT + Flash v2.5 TTS).
+> USD converted at **₹88/USD**. Flash keeps modelled cost at ~₹189 per pregnancy.
+> See the note at the end for nationwide operating cost.
 
 ---
 
@@ -58,17 +57,16 @@ _(Revenue / market size — unchanged by the voice vendor, since price stays ₹
 
 ---
 
-## Note — Nationwide operating cost (ElevenLabs Flash vs Sarvam)
+## Note — Nationwide operating cost (ElevenLabs Flash vs Multilingual v2)
 
-| Scale | Sarvam (₹186/preg) | ElevenLabs Flash (₹189/preg) | ElevenLabs Multilingual v2 (₹287/preg) |
-|---|---|---|---|
-| Nationwide — 2.55 cr births (TAM) | ₹474 cr/yr | ₹482 cr/yr | ₹732 cr/yr |
-| Serviceable — 1.1 cr rural births | ₹205 cr/yr | ₹208 cr/yr | ₹316 cr/yr |
-| Year-3 target — 2 lakh pregnancies | ₹3.72 cr/yr | ₹3.78 cr/yr | ₹5.74 cr/yr |
+| Scale | ElevenLabs Flash (₹189/preg) | ElevenLabs Multilingual v2 (₹287/preg) |
+|---|---|---|
+| Nationwide — 2.55 cr births (TAM) | ₹482 cr/yr | ₹732 cr/yr |
+| Serviceable — 1.1 cr rural births | ₹208 cr/yr | ₹316 cr/yr |
+| Year-3 target — 2 lakh pregnancies | ₹3.78 cr/yr | ₹5.74 cr/yr |
 
-Switching to **ElevenLabs Flash is ~break-even** with Sarvam (+₹3/pregnancy; +~₹8 cr at full
-nationwide scale): Scribe STT is cheaper, Flash TTS is marginally dearer. **Multilingual v2** is
-the expensive path and breaks the ~60% margin claim.
+**ElevenLabs Flash v2.5** keeps the modelled cost at ₹189/pregnancy (~62% gross margin).
+**Multilingual v2** is the expensive path and breaks the ~60% margin claim.
 
 _Rates: ElevenLabs API TTS $0.08/1k (Multilingual v2) & $0.04/1k (Flash v2.5); Scribe v3 STT
 $0.20/hr batch, $0.22/hr realtime. Converted at ₹88/USD (Dec 2026). Self-serve list prices —

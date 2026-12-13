@@ -95,11 +95,11 @@ describe('resolveLine', () => {
 });
 
 describe('tileVoice', () => {
-  it('speaks Sarvam languages in their own voice and the rest with a Hindi voice', () => {
+  it('speaks cloud-voice languages in their own voice and the rest with a Hindi voice', () => {
     expect(tileVoice('ta')).toEqual({ text: LANGS.ta.native, voiceLang: 'ta' });
     for (const code of Object.keys(LANGS) as LangCode[]) {
       const v = tileVoice(code);
-      if (LANGS[code].voice !== 'sarvam') {
+      if (LANGS[code].voice !== 'cloud') {
         expect(v.voiceLang, code).toBe('hi');
         expect(v.text, code).not.toBe(LANGS[code].english);
       }

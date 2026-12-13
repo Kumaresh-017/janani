@@ -5,8 +5,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { LANGS, LINE_FILES, type LangCode, type LineEntry, type LineGroup } from '@janani/shared';
-import { ElevenLabsClient } from '../../apps/api/src/services/elevenlabs';
-import { parseSpeakerMap, SarvamClient } from '../../apps/api/src/services/sarvam';
+import { ElevenLabsClient, parseSpeakerMap } from '../../apps/api/src/services/elevenlabs';
 import { env } from './db';
 
 export const ROOT = join(import.meta.dirname, '..', '..');
@@ -95,44 +94,27 @@ export function csvObjects(text: string): Record<string, string>[] {
   return rows.map((r) => Object.fromEntries(head.map((h, i) => [h.trim(), (r[i] ?? '').trim()])));
 }
 
-// ── Sarvam ──
+// ── ElevenLabs TTS ──
 
-/** Prefer ElevenLabs when configured (ELEVENLABS_API_KEY), falling back to Sarvam. */
-export function ttsFromEnv(opts: { requireKey?: boolean } = {}): ElevenLabsClient | SarvamClient {
-  const elKey = env('ELEVENLABS_API_KEY');
-  if (elKey || !env('SARVAM_API_KEY')) {
-    return new ElevenLabsClient({
-      apiKey: elKey || env('ELEVENLABS_API_KEY', { required: opts.requireKey ?? true }),
-      sttModel: env('ELEVENLABS_STT_MODEL') || 'scribe_v2',
-      ttsModel: env('ELEVENLABS_TTS_MODEL') || 'eleven_flash_v2_5',
-      voiceId: env('ELEVENLABS_VOICE_ID') || 'EXAVITQu4vr4xnSDxMaL',
-      voiceByLang: parseSpeakerMap(env('ELEVENLABS_VOICE_BY_LANG').split(',').map((s) => s.trim()).filter(Boolean)),
-      retryDelayMs: 2000,
-    });
-  }
-  return sarvamFromEnv(opts);
-}
-
-/** A dry run needs the models and voices but no key (calls would fail with not_configured). */
-export function sarvamFromEnv(opts: { requireKey?: boolean } = {}): SarvamClient {
-  return new SarvamClient({
-    apiKey: env('SARVAM_API_KEY', { required: opts.requireKey ?? true }),
-    sttModel: env('SARVAM_STT_MODEL') || 'saaras:v3',
-    ttsModel: env('SARVAM_TTS_MODEL') || 'bulbul:v4-flash',
-    speaker: env('SARVAM_TTS_SPEAKER') || 'roopa_hi_companion',
-    speakerByLang: parseSpeakerMap(env('SARVAM_TTS_SPEAKER_BY_LANG').split(',').map((s) => s.trim()).filter(Boolean)),
-    translateModel: env('SARVAM_TRANSLATE_MODEL') || 'sarvam-translate:v1',
+/** Build an ElevenLabs TTS client from root .env (dry run needs models/voices but no key). */
+export function ttsFromEnv(opts: { requireKey?: boolean } = {}): ElevenLabsClient {
+  return new ElevenLabsClient({
+    apiKey: env('ELEVENLABS_API_KEY', { required: opts.requireKey ?? true }),
+    sttModel: env('ELEVENLABS_STT_MODEL') || 'scribe_v2',
+    ttsModel: env('ELEVENLABS_TTS_MODEL') || 'eleven_flash_v2_5',
+    voiceId: env('ELEVENLABS_VOICE_ID') || 'EXAVITQu4vr4xnSDxMaL',
+    voiceByLang: parseSpeakerMap(env('ELEVENLABS_VOICE_BY_LANG').split(',').map((s) => s.trim()).filter(Boolean)),
     retryDelayMs: 2000,
   });
 }
 
-/** Rupees per 1,000 characters (Sarvam price list, 2026-12). */
+/** Approximate rupees per 1,000 characters (ElevenLabs Flash v2.5). */
 export const PRICE_PER_1K: Record<string, number> = {
-  'bulbul:v4-flash': 2, 'bulbul:v3': 3, 'bulbul:v2': 1.5, 'sarvam-translate:v1': 2, 'mayura:v1': 2,
+  eleven_flash_v2_5: 5, eleven_multilingual_v2: 10,
 };
-export const rupees = (chars: number, model: string) => `₹${((chars / 1000) * (PRICE_PER_1K[model] ?? 3)).toFixed(0)}`;
+export const rupees = (chars: number, model: string) => `₹${((chars / 1000) * (PRICE_PER_1K[model] ?? 5)).toFixed(0)}`;
 
-/** Spaces out calls to at most `perMinute` (Sarvam: TTS/STT 150, translate 60 per minute). */
+/** Spaces out calls to at most `perMinute`. */
 export function pacer(perMinute: number): () => Promise<void> {
   const gap = 60_000 / perMinute;
   let next = 0;
@@ -146,7 +128,7 @@ export function pacer(perMinute: number): () => Promise<void> {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-/** Retry a Sarvam call while it is rate limited or busy (503 upstream_busy), with growing waits. */
+/** Retry a TTS/translate call while it is rate limited or busy (503 upstream_busy), with growing waits. */
 export async function whileBusy<T>(fn: () => Promise<T>, waitsMs = [15_000, 30_000, 60_000, 90_000]): Promise<T> {
   for (let i = 0; ; i++) {
     try {

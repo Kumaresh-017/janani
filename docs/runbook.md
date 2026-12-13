@@ -16,7 +16,7 @@
 - Debug screen: 5 quick taps on “Janani” on Home, or long-press the DEMO badge. It shows the log (kept across restarts), the outbox, Share log, matcher self-test and Start over.
 
 ## Before the finale (needs the team)
-1. **Sarvam credit** → `npm run audio:gen -- --dry-run`, then `npm run audio:gen` and `npm run audio:upload-call` (call clips for Twilio).
+1. **ElevenLabs credit** → `npm run audio:gen -- --dry-run`, then `npm run audio:gen` and `npm run audio:upload-call` (call clips for Twilio).
 2. **Anthropic credit** → Ask Janani uses Claude to route; without it a keyword match over the same reviewed FAQs answers (symptoms and medicines always go to the ASHA).
 3. **Expose local API**: run `npm run api:dev` and `npm run tunnel`; set `PUBLIC_API_BASE_URL` in `.env` to the `https://*.trycloudflare.com` URL and run `npm run db:vault` (enables Twilio status callbacks, the `/loc` link in SMS, and the pg_cron sweep), then rebuild the APK with `EXPO_PUBLIC_API_BASE_URL` set to it.
 4. **Real Twilio drill** with the verified phones: start the API with `TWILIO_VERIFIED_NUMBERS` set, press SOS on the Android phone, check SMS + call + `/loc` page, let it escalate (`SOS_ESCALATION_SECONDS=60`).

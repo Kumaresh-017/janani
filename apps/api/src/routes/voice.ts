@@ -3,7 +3,7 @@ import type { FastifyInstance } from 'fastify';
 import type { ZodTypeProvider } from 'fastify-type-provider-zod';
 import { z } from 'zod';
 import { HttpError } from '../lib/errors.js';
-import { canSpeak, STT_MIME_TYPES, TRANSLATE_MAX_CHARS, TTS_MAX_CHARS } from '../services/sarvam.js';
+import { canSpeak, STT_MIME_TYPES, TRANSLATE_MAX_CHARS, TTS_MAX_CHARS } from '../services/elevenlabs.js';
 import { TTS_URL_TTL_SEC } from '../services/ttsCache.js';
 
 const Lang = z.enum(LANG_CODES);
@@ -23,7 +23,7 @@ const SafetyOut = z
 /** Voice routes: every one needs a login and is rate limited per login. */
 export async function voiceRoutes(app: FastifyInstance) {
   const r = app.withTypeProvider<ZodTypeProvider>();
-  const { sarvam, tts, authenticate } = app.deps;
+  const { voice, tts, authenticate } = app.deps;
   const limit = (max: number) => ({ rateLimit: { max, timeWindow: '1 minute' } });
 
   // Raw audio bodies: the app uploads the m4a file as-is, language in the query string.
@@ -61,7 +61,7 @@ export async function voiceRoutes(app: FastifyInstance) {
       if (!Buffer.isBuffer(body)) throw new HttpError(415, 'unsupported_media', 'send the clip as audio/* (m4a, aac, wav, mp3)');
       if (body.byteLength < MIN_CLIP_BYTES) throw new HttpError(400, 'audio_too_short', `clip is ${body.byteLength} bytes`);
       const { lang, q } = req.query;
-      const out = await sarvam.stt(new Uint8Array(body), mime === 'application/octet-stream' ? 'audio/mp4' : mime, lang);
+      const out = await voice.stt(new Uint8Array(body), mime === 'application/octet-stream' ? 'audio/mp4' : mime, lang);
       // The phone checks first; this is the second net, using the language actually heard.
       const safetyLang: LangCode = out.lang ?? (lang === 'auto' ? 'en' : lang);
       const safety = out.text ? checkSafety(out.text, safetyLang, q) : null;
@@ -91,11 +91,11 @@ export async function voiceRoutes(app: FastifyInstance) {
       const { text, lang, pace } = req.body;
       if (!canSpeak(lang)) {
         // Not an error for the app: it falls back to the phone's own voice, then text.
-        throw new HttpError(422, 'no_voice', `no Sarvam voice for ${lang}`, { fallback: 'device' });
+        throw new HttpError(422, 'no_voice', `no cloud voice for ${lang}`, { fallback: 'device' });
       }
-      const m = sarvam.models;
+      const m = voice.models;
       const started = Date.now();
-      const out = await tts({ text, lang, pace, model: m.tts, speaker: sarvam.speakerFor(lang) });
+      const out = await tts({ text, lang, pace, model: m.tts, speaker: voice.speakerFor(lang) });
       req.log.info({ lang, chars: text.length, cached: out.cached, ms: Date.now() - started }, 'tts');
       return { url: out.url, cached: out.cached, expiresInSec: TTS_URL_TTL_SEC };
     },
@@ -114,7 +114,7 @@ export async function voiceRoutes(app: FastifyInstance) {
     async (req) => {
       const { text, from, to } = req.body;
       const started = Date.now();
-      const out = await sarvam.translate(text, from, to);
+      const out = await voice.translate(text, from, to);
       req.log.info({ from, to, chars: text.length, ms: Date.now() - started }, 'translate');
       return { text: out, from, to };
     },

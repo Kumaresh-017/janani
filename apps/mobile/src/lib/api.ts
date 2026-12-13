@@ -95,7 +95,7 @@ export const api = {
     request<Me>('/onboarding', json('PUT', body)),
 
   /**
-   * Voice sign-up: send a Sarvam STT transcript, get back her name and months pregnant
+   * Voice sign-up: send an STT transcript, get back her name and months pregnant
    * (strict JSON; either may be null when not clearly spoken, so the UI confirms before saving).
    */
   voiceExtract: (transcript: string) =>

@@ -1,14 +1,28 @@
 import { LANGS, type LangCode } from '@janani/shared';
 import { HttpError } from '../lib/errors.js';
-import { canSpeak, parseSpeakerMap } from './sarvam.js';
+
+/** Text limits for TTS and translation endpoints. */
+export const TTS_MAX_CHARS = 2500;
+export const TRANSLATE_MAX_CHARS = 2000;
+
+/** Languages with a cloud TTS voice. Everything else is spoken by the phone, or shown as text. */
+export const canSpeak = (lang: LangCode) => LANGS[lang].voice === 'cloud';
+
+/** "en=<voice_id>,ta=<voice_id>" → { en: …, ta: … }. Unknown languages are ignored. */
+export function parseSpeakerMap(pairs: readonly string[]): Partial<Record<LangCode, string>> {
+  const out: Partial<Record<LangCode, string>> = {};
+  for (const p of pairs) {
+    const [k, v] = p.split('=').map((s) => s?.trim());
+    if (k && v && k in LANGS) out[k as LangCode] = v;
+  }
+  return out;
+}
 
 /**
  * ElevenLabs REST client: speech-to-text (Scribe v2) and text-to-speech (Flash v2.5).
- * Implements the same interface as SarvamClient (`stt`, `tts`, `translate`, `models`, `speakerFor`)
- * so routes, TTS caching, and tests work seamlessly.
  *
- * Translation is delegated to `translateFn` (Claude by default), since ElevenLabs does not
- * provide a standalone text-to-text translation endpoint.
+ * Translation is delegated to `translateFn` (Google Translate with Claude fallback),
+ * since ElevenLabs does not provide a standalone text-to-text translation endpoint.
  */
 export type ElevenLabsOptions = {
   apiKey: string;
@@ -48,7 +62,7 @@ const AUDIO_EXT: Record<string, string> = {
   'audio/ogg': 'ogg', 'audio/webm': 'webm', 'audio/amr': 'amr', 'audio/3gpp': '3gp',
 };
 
-export { parseSpeakerMap };
+export const STT_MIME_TYPES = Object.keys(AUDIO_EXT);
 
 export class ElevenLabsClient {
   private readonly base: string;

@@ -5,7 +5,7 @@ import {
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { HttpError } from '../lib/errors.js';
 import type { Claude } from './claude.js';
-import type { SarvamClient } from './sarvam.js';
+import type { ElevenLabsClient } from './elevenlabs.js';
 
 export type VisitI18nMap = {
   nearbyHospital?: Partial<Record<LangCode, string>>;
@@ -39,14 +39,14 @@ export type VerifyVisitResult = {
 };
 
 type TranslateDeps = {
-  sarvam: Pick<SarvamClient, 'translate'>;
+  voice: Pick<ElevenLabsClient, 'translate'>;
   claude: Pick<Claude, 'translate'> | null;
   warn?: (msg: string, meta?: Record<string, unknown>) => void;
 };
 
 /**
  * Translates a free-text visit field (hospital name or emergency contact name) from the ASHA's
- * language into the mother's language using Sarvam, falling back to Claude, then original text.
+ * language into the mother's language using the primary translator, falling back to Claude, then original text.
  */
 export async function translateVisitField(
   text: string,
@@ -57,10 +57,10 @@ export async function translateVisitField(
   const clean = text.trim();
   if (!clean || from === to) return clean;
   try {
-    const t = (await deps.sarvam.translate(clean, from, to)).trim();
+    const t = (await deps.voice.translate(clean, from, to)).trim();
     if (t) return t;
   } catch (err) {
-    deps.warn?.('sarvam visit translate failed, trying claude fallback', { err: String(err).slice(0, 200), from, to });
+    deps.warn?.('visit translate failed, trying claude fallback', { err: String(err).slice(0, 200), from, to });
   }
   if (deps.claude) {
     try {

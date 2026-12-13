@@ -13,7 +13,7 @@ import { CLIPS, TILE_CLIPS } from './audioManifest.generated';
  * Janani's voice. Every line plays from the best source available (docs/architecture.md §5):
  *   1. bundled clip (offline; only if its hash matches the current text)
  *   2. a clip already downloaded to this phone
- *   3. live Sarvam speech from the API (lines with her name, ASHA messages), saved for next time
+ *   3. live ElevenLabs speech from the API (lines with her name, ASHA messages), saved for next time
  *   4. the phone's own text-to-speech
  *   5. nothing to hear: the text is on screen (it always is)
  * One line plays at a time; a new line or stop() cuts the current one.
@@ -127,7 +127,7 @@ async function speakIn(gen: number, text: string, lang: LangCode, opts: SpeakOpt
     hasClip: clip?.hash === hash,
     cached: cached.exists,
     online: true, // M10 adds real connectivity; a failed live call falls through quickly
-    sarvamVoice: LANGS[lang].voice === 'sarvam',
+    cloudVoice: LANGS[lang].voice === 'cloud',
     deviceVoice: await hasDeviceVoice(lang),
   });
   for (const source of plan) {

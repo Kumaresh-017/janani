@@ -140,7 +140,7 @@ afterEach(async () => { await app?.close(); });
 async function makeApp(opts: {
   dbState?: Partial<FakeDbState>;
   claude?: Deps['claude'];
-  sarvam?: Partial<Deps['sarvam']>;
+  voice?: Partial<Deps['voice']>;
   user?: AuthUser;
 } = {}) {
   const { config } = loadConfig({ NODE_ENV: 'test', JOBS_SECRET: 'jobs-secret-123456' });
@@ -158,6 +158,7 @@ async function makeApp(opts: {
     claude: opts.claude !== undefined ? opts.claude : {
       ask: async () => ({ faq: null, escalate: false, category: 'unknown' }),
       answerScheme: async () => ({ reply: '', handoffToAsha: false }),
+      answerGeneral: async () => ({ reply: '' }),
       summarize: async (n) => n.join(' '),
       extractOnboarding: async () => ({ name: null, months: null, phone: null }),
       extractAshaVisit: async (transcript, o) => {
@@ -185,16 +186,16 @@ async function makeApp(opts: {
         return `[claude-${to}] ${text}`;
       },
     },
-    sarvam: {
-      models: { stt: 'saaras:v3', tts: 'bulbul:v4-flash', speaker: 'roopa_hi_companion', translate: 'sarvam-translate:v1' },
-      speakerFor: () => 'roopa_hi_companion',
+    voice: {
+      models: { stt: 'scribe_v2', tts: 'eleven_flash_v2_5', speaker: 'EXAVITQu4vr4xnSDxMaL', translate: 'google' },
+      speakerFor: () => 'EXAVITQu4vr4xnSDxMaL',
       stt: async () => ({ text: '', lang: 'ta' }),
       tts: async () => new Uint8Array([1]),
       translate: async (text, from, to) => {
-        translations.push(`sarvam:${from}>${to}:${text}`);
-        return `[sarvam-${to}] ${text}`;
+        translations.push(`voice:${from}>${to}:${text}`);
+        return `[tr-${to}] ${text}`;
       },
-      ...opts.sarvam,
+      ...opts.voice,
     },
   });
 
@@ -211,7 +212,7 @@ describe('POST /asha/mothers/:id/visit-extract', () => {
       payload: { transcript: 'RCH 123456789012, 09876543210, மேலூர் அரசு ஆஸ்பத்திரி, இரண்டாவது கர்ப்பம்', lang: 'ta' },
     });
     expect(res.statusCode).toBe(200);
-    expect(translations).toContain('sarvam:ta>en:RCH 123456789012, 09876543210, மேலூர் அரசு ஆஸ்பத்திரி, இரண்டாவது கர்ப்பம்');
+    expect(translations).toContain('voice:ta>en:RCH 123456789012, 09876543210, மேலூர் அரசு ஆஸ்பத்திரி, இரண்டாவது கர்ப்பம்');
     expect(res.json()).toMatchObject({
       extracted: {
         rchNumber: '123456789012',
@@ -224,7 +225,7 @@ describe('POST /asha/mothers/:id/visit-extract', () => {
       missingFields: [],
       capturedFields: ['rchNumber', 'emergencyContactPhone', 'nearbyHospital', 'gravida'],
       filledFields: ['rchNumber', 'emergencyContactPhone', 'nearbyHospital', 'gravida'],
-      englishTranscript: '[sarvam-en] RCH 123456789012, 09876543210, மேலூர் அரசு ஆஸ்பத்திரி, இரண்டாவது கர்ப்பம்',
+      englishTranscript: '[tr-en] RCH 123456789012, 09876543210, மேலூர் அரசு ஆஸ்பத்திரி, இரண்டாவது கர்ப்பம்',
     });
   });
 
@@ -317,13 +318,13 @@ describe('POST /asha/mothers/:id/close (kind: verify_visit)', () => {
       rchType: 'new',
       gravida: 1,
       emergencyContactPhone: '+919876543210',
-      motherNearbyHospital: '[sarvam-hi] மேலூர் அரசு ஆஸ்பத்திரி',
-      motherEmergencyContactName: '[sarvam-hi] முருகன்',
+      motherNearbyHospital: '[tr-hi] மேலூர் அரசு ஆஸ்பத்திரி',
+      motherEmergencyContactName: '[tr-hi] முருகன்',
     });
     expect(translations).toEqual(
       expect.arrayContaining([
-        'sarvam:ta>hi:மேலூர் அரசு ஆஸ்பத்திரி',
-        'sarvam:ta>hi:முருகன்',
+        'voice:ta>hi:மேலூர் அரசு ஆஸ்பத்திரி',
+        'voice:ta>hi:முருகன்',
       ]),
     );
     expect(events).toContain('asha.verify_visit');
@@ -339,8 +340,8 @@ describe('POST /asha/mothers/:id/close (kind: verify_visit)', () => {
     });
     expect((m.facts as Record<string, unknown>).rchType).toBe('new');
     expect((m.facts as Record<string, unknown>).visitI18n).toEqual({
-      nearbyHospital: { ta: 'மேலூர் அரசு ஆஸ்பத்திரி', hi: '[sarvam-hi] மேலூர் அரசு ஆஸ்பத்திரி' },
-      emergencyContactName: { ta: 'முருகன்', hi: '[sarvam-hi] முருகன்' },
+      nearbyHospital: { ta: 'மேலூர் அரசு ஆஸ்பத்திரி', hi: '[tr-hi] மேலூர் அரசு ஆஸ்பத்திரி' },
+      emergencyContactName: { ta: 'முருகன்', hi: '[tr-hi] முருகன்' },
     });
 
     expect(state.birth_plan).toEqual([
@@ -348,13 +349,13 @@ describe('POST /asha/mothers/:id/close (kind: verify_visit)', () => {
         mother_id: MOTHER_ID,
         item: 'hospital',
         status: 'confirmed',
-        value: '[sarvam-hi] மேலூர் அரசு ஆஸ்பத்திரி',
+        value: '[tr-hi] மேலூர் அரசு ஆஸ்பத்திரி',
       }),
     ]);
     expect(state.emergency_contacts).toEqual([
       expect.objectContaining({
         mother_id: MOTHER_ID,
-        name: '[sarvam-hi] முருகன்',
+        name: '[tr-hi] முருகன்',
         phone: '+919876543210',
         priority: 1,
       }),
@@ -402,9 +403,9 @@ describe('POST /asha/mothers/:id/close (kind: verify_visit)', () => {
       asha: { id: ASHA_ID, name: 'Selvi', phone: '+919999900002', photo_url: null, phc_id: null },
       facilities: [],
       checkups: [],
-      plan: [{ item: 'hospital', status: 'confirmed', value: '[sarvam-hi] மேலூர் அரசு ஆஸ்பத்திரி' }],
+      plan: [{ item: 'hospital', status: 'confirmed', value: '[tr-hi] மேலூர் அரசு ஆஸ்பத்திரி' }],
       schemes: [],
-      contacts: [{ name: '[sarvam-hi] முருகன்', relation: null, phone: '+919876543210', priority: 1 }],
+      contacts: [{ name: '[tr-hi] முருகன்', relation: null, phone: '+919876543210', priority: 1 }],
       insurance: [],
       numbers: null,
     } as HomeRaw);
@@ -415,20 +416,20 @@ describe('POST /asha/mothers/:id/close (kind: verify_visit)', () => {
       rchType: 'new',
       gravida: 1,
     });
-    expect(bundle.plan.hospital).toEqual({ status: 'confirmed', value: '[sarvam-hi] மேலூர் அரசு ஆஸ்பத்திரி' });
-    expect(bundle.contacts[0]).toMatchObject({ name: '[sarvam-hi] முருகன்', phone: '+919876543210' });
+    expect(bundle.plan.hospital).toEqual({ status: 'confirmed', value: '[tr-hi] மேலூர் அரசு ஆஸ்பத்திரி' });
+    expect(bundle.contacts[0]).toMatchObject({ name: '[tr-hi] முருகன்', phone: '+919876543210' });
   });
 
-  it('falls back to Claude translate when Sarvam fails and updates existing priority-1 contact in place', async () => {
+  it('falls back to Claude translate when primary translator fails and updates existing priority-1 contact in place', async () => {
     const { state, translations } = await makeApp({
       dbState: {
         emergency_contacts: [
           { id: 'ec-1', mother_id: MOTHER_ID, name: 'Old Name', phone: '+919000000000', priority: 1 },
         ],
       },
-      sarvam: {
+      voice: {
         translate: async () => {
-          throw new Error('sarvam down');
+          throw new Error('translator down');
         },
       },
     });
@@ -507,18 +508,18 @@ describe('POST /asha/mothers/:id/close (kind: verify_visit)', () => {
     expect(res.statusCode).toBe(200);
     const body = res.json();
     expect(body.mothers[0]).toMatchObject({
-      name: '[sarvam-ta] प्रिया',
-      village: '[sarvam-ta] रामपुर',
+      name: '[tr-ta] प्रिया',
+      village: '[tr-ta] रामपुर',
     });
     expect(body.unreadChats[0]).toMatchObject({
-      name: '[sarvam-ta] प्रिया',
-      lastText: '[sarvam-ta] मुझे दर्द हो रहा है',
+      name: '[tr-ta] प्रिया',
+      lastText: '[tr-ta] मुझे दर्द हो रहा है',
     });
     expect(translations).toEqual(
       expect.arrayContaining([
-        'sarvam:hi>ta:प्रिया',
-        'sarvam:hi>ta:रामपुर',
-        'sarvam:hi>ta:मुझे दर्द हो रहा है',
+        'voice:hi>ta:प्रिया',
+        'voice:hi>ta:रामपुर',
+        'voice:hi>ta:मुझे दर्द हो रहा है',
       ]),
     );
   });

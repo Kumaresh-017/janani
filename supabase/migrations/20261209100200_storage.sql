@@ -2,7 +2,7 @@
 --   voice       private  her recordings (landmark, chat, visit notes); deleted after transcription
 --   papers      private  MCP card, reports, insurance photos
 --   tts         private  /tts cache by text hash; the API hands out signed URLs
---   call-audio  public   pre-made Sarvam clips that Twilio <Play>s (no personal data)
+--   call-audio  public   pre-made ElevenLabs clips that Twilio <Play>s (no personal data)
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values
   ('voice',      'voice',      false,  5242880, array['audio/mp4', 'audio/m4a', 'audio/x-m4a', 'audio/aac', 'audio/mpeg', 'audio/wav']),

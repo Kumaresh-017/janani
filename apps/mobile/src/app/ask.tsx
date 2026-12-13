@@ -136,7 +136,7 @@ export default function Ask() {
           const replyText = lineText('checkin.selfHarm', lang);
           appendTurn({ id: `j-${Date.now()}`, role: 'janani', text: replyText, lineId: 'checkin.selfHarm' });
           void speakAndThenListen({ text: replyText, lineId: 'checkin.selfHarm', shouldListen: false });
-        } else if (r.category === 'scheme' && r.reply) {
+        } else if (r.reply) {
           appendTurn({
             id: `j-${Date.now()}`,
             role: 'janani',
@@ -177,7 +177,7 @@ export default function Ask() {
 
   // Primary voice input: streaming SpeechRecognizer with live word-by-word transcript in Field.
   const live = useLiveSpeech({
-    locale: LANGS[lang].sarvam,
+    locale: LANGS[lang].locale,
     noSpeechMs: ENDPOINT_DEFAULTS.noSpeechMs,
     silenceMs: ENDPOINT_DEFAULTS.silenceMs,
     onPartial: (text) => setDraft(text),

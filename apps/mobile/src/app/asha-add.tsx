@@ -47,7 +47,7 @@ const COUNT_FROM = 25; // guardrail 3: countdown shown to the ASHA
 
 /**
  * ASHA adds a mother (docs §1 ONB-03). Primary path: "Add Mother (Voice)" — she taps the mic and
- * says e.g. "Lakshmi, 5 months pregnant, phone 9876543210"; Sarvam STT → /onboarding/voice-extract
+ * says e.g. "Lakshmi, 5 months pregnant, phone 9876543210"; ElevenLabs STT → /onboarding/voice-extract
  * fills ONE preview card. Five guardrails: spaced phone digits + tap-to-edit; a pre-checked
  * "save my location as her home"; a 25 s countdown with hint chips; amber highlight + a mini-mic on
  * each still-missing field (no full re-record); and a language chip wired to the lang sent to the

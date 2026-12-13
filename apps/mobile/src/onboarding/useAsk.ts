@@ -91,7 +91,7 @@ export function useAsk<T>(o: {
     if (!parse) return;
     setThinking(true);
     try {
-      const r = await api.stt(rec.uri, LANGS[lang].voice === 'sarvam' ? lang : 'auto', question);
+      const r = await api.stt(rec.uri, LANGS[lang].voice === 'cloud' ? lang : 'auto', question);
       setHeard(r.text);
       const v = r.text.trim() ? parse(r.text) : null;
       logger.info('voice', 'heard', { chars: r.text.length, understood: v != null });

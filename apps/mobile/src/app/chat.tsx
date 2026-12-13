@@ -99,7 +99,7 @@ export default function Chat() {
 
   // Primary voice input: on-device streaming SpeechRecognizer with live word-by-word transcript.
   const live = useLiveSpeech({
-    locale: LANGS[lang].sarvam,
+    locale: LANGS[lang].locale,
     noSpeechMs: 10_000,
     silenceMs: 2_000,
     onPartial: (text) => setDraft(text),
